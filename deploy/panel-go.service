@@ -1,0 +1,14 @@
+[Unit]
+Description=Panel backend
+After=network.target nginx.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/panel-go
+Environment=PANEL_REQUIRE_AUTH=1
+ExecStart=/opt/panel-go/panel-go
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

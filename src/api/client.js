@@ -1,0 +1,51 @@
+/**
+ * 统一请求层：默认走 mock，VITE_USE_MOCK=false 时切换到真实 /api 后端
+ * 鉴权：localStorage.Authorization（与面板安全入口 token 模型一致）
+ */
+export const USE_MOCK = import.meta.env.VITE_USE_MOCK !== 'false'
+
+export function getToken() {
+  return localStorage.getItem('Authorization') || ''
+}
+
+export function setToken(token) {
+  if (token) localStorage.setItem('Authorization', token)
+  else localStorage.removeItem('Authorization')
+}
+
+export async function request(method, path, data, extraHeaders) {
+  if (!USE_MOCK) {
+    let url = `/api${path}`
+    let body
+    if (data !== undefined && data !== null) {
+      if (method === 'GET' || method === 'HEAD') {
+        const params = new URLSearchParams()
+        Object.entries(data).forEach(([k, v]) => {
+          if (v !== undefined && v !== null && v !== '') params.set(k, String(v))
+        })
+        const qs = params.toString()
+        if (qs) url += (url.includes('?') ? '&' : '?') + qs
+      } else {
+        body = JSON.stringify(data)
+      }
+    }
+    const res = await fetch(url, {
+      method,
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: getToken(),
+        ...(extraHeaders || {})
+      },
+      body
+    })
+    const json = await res.json()
+    if (json.code !== 0) throw new Error(json.msg || '请求失败')
+    return json.data
+  }
+  throw new Error(`Mock 路由未实现：${method} ${path}`)
+}
+
+/** 模拟网络延迟，便于观察 loading 态 */
+export function delay(ms = 180) {
+  return new Promise((resolve) => setTimeout(resolve, ms))
+}

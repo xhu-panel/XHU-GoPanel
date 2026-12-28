@@ -1,0 +1,18 @@
+# 依赖与构建产物
+node_modules/
+dist/
+backend/panel-go
+*.exe
+*.test
+
+# 本地环境与日志
+.env
+.env.*
+*.log
+
+# 项目内部资料（不得公开）
+.workbuddy/
+开发续接方案表.md
+复刻公网面板的方案.miora
+searched-images/
+GitHub发布操作手册.md
