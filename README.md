@@ -1,4 +1,4 @@
-# <YOUR_PANEL>
+# GoPanel
 
 > 🚧 **开发中 · v0.7 Preview（约 70% 完成）· 不建议用于生产环境**
 
@@ -34,8 +34,8 @@
 
 ```bash
 # 1. 克隆并编译后端
-git clone https://github.com/<账号>/<YOUR_PANEL>.git
-cd <YOUR_PANEL>/backend
+git clone https://github.com/<your-username>/GoPanel.git
+cd GoPanel/backend
 GOOS=linux GOARCH=amd64 go build -o panel-go .
 
 # 2. 构建前端
@@ -83,7 +83,7 @@ sudo nginx -t && sudo systemctl reload nginx
 
 ## English
 
-**<YOUR_PANEL>** is a lightweight Linux server management panel built with Go (single static binary, standard library only) and Vue 3 + Ant Design Vue. Currently in active development (~70% complete, preview release, not recommended for production).
+**GoPanel** is a lightweight Linux server management panel built with Go (single static binary, standard library only) and Vue 3 + Ant Design Vue. Currently in active development (~70% complete, preview release, not recommended for production).
 
 Implemented: overview monitoring, site & Nginx management with ACME SSL, databases, file manager, operation logs, web terminal (local bash & SSH), cron jobs, and software store. Planned: Docker, security hardening, firewall, WAF, and settings.
 
