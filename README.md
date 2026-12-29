@@ -1,8 +1,8 @@
-# XHU-GoPanel
+# 熙弧面板 · XHU-GoPanel
 
 > 🚧 **开发中 · v0.7 Preview（约 70% 完成）· 不建议用于生产环境**
 
-一个基于 **Go + Vue 3** 的轻量 Linux 服务器运维面板：单二进制后端、零第三方 Go 依赖，前端使用 Vite + Ant Design Vue + ECharts，提供网站、数据库、文件、日志、Web 终端、计划任务等常用运维能力。
+**熙弧（XHU = Xi Hu）** 是一个基于 **Go + Vue 3** 的轻量 Linux 服务器运维面板：单二进制后端、零第三方 Go 依赖，前端使用 Vite + Ant Design Vue + ECharts，提供网站、数据库、文件、日志、Web 终端、计划任务等常用运维能力。
 
 [English](#english) | [快速开始](#快速开始) | [功能清单](#功能清单) | [路线图](#路线图)
 
@@ -83,7 +83,7 @@ sudo nginx -t && sudo systemctl reload nginx
 
 ## English
 
-**XHU-GoPanel** is a lightweight Linux server management panel built with Go (single static binary, standard library only) and Vue 3 + Ant Design Vue. Currently in active development (~70% complete, preview release, not recommended for production).
+**XHU-GoPanel (熙弧面板, "Xi Hu")** is a lightweight Linux server management panel built with Go (single static binary, standard library only) and Vue 3 + Ant Design Vue. Currently in active development (~70% complete, preview release, not recommended for production).
 
 Implemented: overview monitoring, site & Nginx management with ACME SSL, databases, file manager, operation logs, web terminal (local bash & SSH), cron jobs, and software store. Planned: Docker, security hardening, firewall, WAF, and settings.
 
