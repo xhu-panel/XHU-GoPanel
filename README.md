@@ -34,7 +34,7 @@
 
 ```bash
 # 1. 克隆并编译后端
-git clone https://github.com/ssb85326-eng/XHU-GoPanel.git
+git clone https://github.com/xhu-panel/XHU-GoPanel.git
 cd XHU-GoPanel/backend
 GOOS=linux GOARCH=amd64 go build -o panel-go .
 
