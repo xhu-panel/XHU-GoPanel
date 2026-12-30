@@ -1,12 +1,1 @@
-import { request } from './client'
-
-export const fetchSettings = () => request('GET', '/settings')
-export const updateSettings = (payload) => request('PUT', '/settings', payload)
-export const changeAdminPassword = (payload) => request('POST', '/settings/password', payload)
-export const clearOtherSessions = () => request('POST', '/settings/sessions')
-export const fetchBackups = () => request('GET', '/settings/backups')
-export const createBackup = () => request('POST', '/settings/backup')
-export const restoreBackup = (name) => request('POST', '/settings/backup/restore', { name })
-export const deleteBackup = (name) => request('DELETE', '/settings/backup/' + encodeURIComponent(name))
-export const restartPanel = () => request('POST', '/settings/restart')
-export const backupDownloadUrl = (name) => '/api/settings/backup/download?name=' + encodeURIComponent(name)
+aW1wb3J0IHsgYXBpVXJsLCByZXF1ZXN0IH0gZnJvbSAnLi9jbGllbnQnCgpleHBvcnQgY29uc3QgZmV0Y2hTZXR0aW5ncyA9ICgpID0+IHJlcXVlc3QoJ0dFVCcsICcvc2V0dGluZ3MnKQpleHBvcnQgY29uc3QgdXBkYXRlU2V0dGluZ3MgPSAocGF5bG9hZCkgPT4gcmVxdWVzdCgnUFVUJywgJy9zZXR0aW5ncycsIHBheWxvYWQpCmV4cG9ydCBjb25zdCBjaGFuZ2VBZG1pblBhc3N3b3JkID0gKHBheWxvYWQpID0+IHJlcXVlc3QoJ1BPU1QnLCAnL3NldHRpbmdzL3Bhc3N3b3JkJywgcGF5bG9hZCkKZXhwb3J0IGNvbnN0IGNsZWFyT3RoZXJTZXNzaW9ucyA9ICgpID0+IHJlcXVlc3QoJ1BPU1QnLCAnL3NldHRpbmdzL3Nlc3Npb25zJykKZXhwb3J0IGNvbnN0IGZldGNoQmFja3VwcyA9ICgpID0+IHJlcXVlc3QoJ0dFVCcsICcvc2V0dGluZ3MvYmFja3VwcycpCmV4cG9ydCBjb25zdCBjcmVhdGVCYWNrdXAgPSAoKSA9PiByZXF1ZXN0KCdQT1NUJywgJy9zZXR0aW5ncy9iYWNrdXAnKQpleHBvcnQgY29uc3QgcmVzdG9yZUJhY2t1cCA9IChuYW1lKSA9PiByZXF1ZXN0KCdQT1NUJywgJy9zZXR0aW5ncy9iYWNrdXAvcmVzdG9yZScsIHsgbmFtZSB9KQpleHBvcnQgY29uc3QgZGVsZXRlQmFja3VwID0gKG5hbWUpID0+IHJlcXVlc3QoJ0RFTEVURScsICcvc2V0dGluZ3MvYmFja3VwLycgKyBlbmNvZGVVUklDb21wb25lbnQobmFtZSkpCmV4cG9ydCBjb25zdCByZXN0YXJ0UGFuZWwgPSAoKSA9PiByZXF1ZXN0KCdQT1NUJywgJy9zZXR0aW5ncy9yZXN0YXJ0JykKZXhwb3J0IGNvbnN0IGJhY2t1cERvd25sb2FkVXJsID0gKG5hbWUpID0+IGFwaVVybCgnL3NldHRpbmdzL2JhY2t1cC9kb3dubG9hZD9uYW1lPScpICsgZW5jb2RlVVJJQ29tcG9uZW50KG5hbWUpCg==
