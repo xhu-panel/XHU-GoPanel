@@ -1,3 +1,5 @@
+# 可选示例：面板本体不安装 Nginx，请先自行安装 Nginx，再按需参考本文件配置反向代理。
+# 生产环境请启用 HTTPS 并设置 server_name，然后执行 nginx -t && systemctl reload nginx。
 server {
     listen 80;
     server_name your-domain.com;

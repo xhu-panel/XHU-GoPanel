@@ -1,8 +1,10 @@
 # 熙弧面板 · XHU-GoPanel
 
-> ✅ **v1.0.0 · 12/12 模块完整交付 · 稳定版**
+> ✅ **v1.0.1 · 12/12 模块完整交付 · 稳定版（环境自备，仅安装面板本体）**
 
 **熙弧（XHU = Xi Hu）** 是一个基于 **Go + Vue 3** 的轻量 Linux 服务器运维面板：单二进制后端、零第三方 Go 依赖，前端使用 Vite + Ant Design Vue + ECharts，把网站、数据库、文件、日志、Web 终端、计划任务、Docker、防火墙、安全与系统设置收进一个界面。
+
+面板**只提供管理能力**：不预装、不捆绑 Nginx / MySQL / PHP / Docker 等运行环境，也不代为建站；用户名下需要什么环境，由用户自行安装、自行创建站点，再在面板中管理。
 
 [English](#english) | [快速开始](#快速开始) | [功能清单](#功能清单) | [安全说明](#安全说明)
 
@@ -34,38 +36,40 @@
 
 ## 快速开始
 
-环境要求：Linux（Debian / Ubuntu / CentOS 等）、Go 1.19+、Node.js 18+、Nginx。
+环境要求：Linux x86_64（Debian / Ubuntu / CentOS 等）+ systemd + `curl` / `tar`。**面板不安装任何运行环境**，Nginx、MySQL、PHP、Docker 等请按需自行安装。
+
+### 1. 安装面板本体（下载预编译版本，推荐）
 
 ```bash
-# 1. 克隆并编译后端
-git clone https://github.com/xhu-panel/XHU-GoPanel.git
-cd XHU-GoPanel/backend
-GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -o panel-go .
-
-# 2. 构建前端
-cd ..
-npm ci
-npm run build
-
-# 3. 部署（示例路径，可按实际调整）
-sudo mkdir -p /opt/panel-go/ui
-sudo cp -r dist/* /opt/panel-go/ui/
-sudo cp backend/panel-go /opt/panel-go/panel-go
-sudo chmod +x /opt/panel-go/panel-go
+curl -fsSL https://raw.githubusercontent.com/xhu-panel/XHU-GoPanel/main/scripts/install.sh -o install.sh
+sudo bash install.sh
 ```
 
-一键安装脚本（可选）：`sudo bash scripts/install.sh`。
+脚本只下载 Release 中的 `panel-go-linux-amd64` 与 `dist.tar.gz`，安装到 `/opt/panel-go` 并注册 `panel-go.service`；**不会安装任何环境、不会改动现有站点与 Nginx 配置**。首次安装会生成随机管理员密码并打印，也可用 `PANEL_ADMIN_USER` / `PANEL_ADMIN_PASSWORD` 指定。
 
-Nginx 反代示例见 [`deploy/nginx.conf.example`](deploy/nginx.conf.example)，systemd 服务示例见 [`deploy/panel-go.service`](deploy/panel-go.service)：
+### 2. 自行安装所需环境与站点
+
+按你的实际需要安装 Nginx / MySQL / PHP / Docker 等，然后自行创建站点与数据库，再到面板中管理。面板不替你安装环境，也不替你建站。
+
+### 3. 可选：自行安装 Nginx 并配置反向代理
+
+面板后端默认只监听 `127.0.0.1:8777`。如需通过域名访问，请自行安装 Nginx，再参考 [`deploy/nginx.conf.example`](deploy/nginx.conf.example) 配置反代与 HTTPS：
 
 ```bash
-sudo cp deploy/panel-go.service /etc/systemd/system/panel-go.service
-sudo systemctl daemon-reload
-sudo systemctl enable --now panel-go
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
-首次登录：通过 systemd drop-in 设置 `PANEL_REQUIRE_AUTH=1` 与管理员账号（推荐 PBKDF2 哈希，可在面板「设置」中在线改密），然后访问 Nginx 对外地址进入登录页。
+systemd 服务示例见 [`deploy/panel-go.service`](deploy/panel-go.service)。首次登录请保持 `PANEL_REQUIRE_AUTH=1`，并在面板「设置」中在线改密（自动保存为 PBKDF2 哈希）。
+
+### 4. 从源码编译（可选）
+
+需自行安装 Go 1.19+ 与 Node.js 18+：
+
+```bash
+git clone https://github.com/xhu-panel/XHU-GoPanel.git
+cd XHU-GoPanel/backend && GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -o /opt/panel-go/panel-go .
+cd .. && npm ci && npm run build && sudo cp -r dist/. /opt/panel-go/ui/
+```
 
 ## 安全说明
 
@@ -88,6 +92,6 @@ sudo nginx -t && sudo systemctl reload nginx
 
 ## English
 
-**XHU-GoPanel (熙弧面板, "Xi Hu")** is a lightweight Linux server management panel built with Go (single static binary, standard library only) and Vue 3 + Ant Design Vue. v1.0.0 ships all 12 modules: overview monitoring, site & Nginx management with ACME SSL, databases, file manager, operation logs, web terminal (local bash & SSH), cron jobs, software store, authentication & SSH hardening, Docker containers, nftables firewall, and system settings with backup/restore.
+**XHU-GoPanel (熙弧面板, "Xi Hu")** is a lightweight Linux server management panel built with Go (single static binary, standard library only) and Vue 3 + Ant Design Vue. v1.0.1 ships all 12 modules: overview monitoring, site & Nginx management with ACME SSL, databases, file manager, operation logs, web terminal (local bash & SSH), cron jobs, software store, authentication & SSH hardening, Docker containers, nftables firewall, and system settings with backup/restore. The installer ships **only the panel itself** — Nginx, MySQL, PHP, Docker and other runtimes are installed by you, not bundled.
 
 Licensed under Apache-2.0.
