@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
-# 熙弧面板 · XHU-GoPanel —— 一键安装脚本（静默安装 + 进度条 + 每次随机凭据）
-# 安装面板本体 + 自动配置 Nginx 入口（随机 5 位数字端口 + 8 位安全入口）
+# 熙弧面板 · XHU-GoPanel —— 一键安装脚本
+# 只安装面板本体（自带随机端口 + 8 位安全入口），不安装任何运行环境；
+# Nginx / MySQL / PHP / Docker 等请登录面板后在「软件商店」自行选择安装。
 # 用法：sudo bash install.sh
-# 可选：sudo VERSION=v1.1.0 PANEL_ADMIN_USER=admin PANEL_ADMIN_PASSWORD='your-pass' bash install.sh
+# 可选：sudo VERSION=v1.2.0 PANEL_ADMIN_USER=admin PANEL_ADMIN_PASSWORD='your-pass' bash install.sh
 # 可选：sudo PANEL_PORT=38271 PANEL_ENTRY=a7Kp9Qm2 bash install.sh（手动指定入口，不推荐）
 set -euo pipefail
 
-VERSION="${VERSION:-v1.1.0}"
+VERSION="${VERSION:-v1.2.0}"
 REPO="xhu-panel/XHU-GoPanel"
 INSTALL_DIR="${INSTALL_DIR:-/opt/panel-go}"
 BASE_URL="https://github.com/${REPO}/releases/download/${VERSION}"
@@ -159,27 +160,92 @@ detect_public_ip() {
   printf '%s' "${ip:-<服务器IP>}"
 }
 
+os_get() {
+  [ -f /etc/os-release ] || return 0
+  grep -E "^$1=" /etc/os-release | head -n 1 | cut -d= -f2- | tr -d '"'
+}
+
+# 安装前识别系统并执行对应的软件源索引更新（不安装任何环境；失败不阻断面板安装）
+preflight_system() {
+  OS_PRETTY="$(os_get PRETTY_NAME)"
+  [ -n "$OS_PRETTY" ] || OS_PRETTY="$(uname -s)"
+  OS_ID="$(os_get ID)"
+  OS_VERSION="$(os_get VERSION_ID)"
+  OS_CODENAME="$(os_get VERSION_CODENAME)"
+  UPDATE_CMD=""
+  UPDATE_STATUS=""
+  UPDATE_FIX=""
+
+  case "$OS_ID" in
+    debian|ubuntu|anduinos|linuxmint|raspbian|kali)
+      UPDATE_CMD="apt-get update"
+      if apt-get update -qq; then
+        UPDATE_STATUS="已更新（${UPDATE_CMD}）"
+      else
+        if [ "$OS_CODENAME" = "bullseye" ] || [ "$OS_CODENAME" = "buster" ] || [ "$OS_CODENAME" = "stretch" ]; then
+          UPDATE_STATUS="需要修复（系统已过维护期）"
+          UPDATE_FIX="printf 'deb [check-valid-until=no] http://archive.debian.org/debian ${OS_CODENAME} main\\ndeb [check-valid-until=no] http://archive.debian.org/debian-security ${OS_CODENAME}-security main\\n' > /etc/apt/sources.list && apt-get -o Acquire::Check-Valid-Until=false update"
+        else
+          UPDATE_STATUS="更新失败（不影响面板安装）"
+          UPDATE_FIX="${UPDATE_CMD}"
+        fi
+      fi
+      ;;
+    centos|rhel|rocky|almalinux|ol|fedora)
+      if command -v dnf >/dev/null 2>&1; then
+        UPDATE_CMD="dnf makecache"
+      elif command -v yum >/dev/null 2>&1; then
+        UPDATE_CMD="yum makecache"
+      fi
+      if [ -n "$UPDATE_CMD" ]; then
+        if $UPDATE_CMD -q >/dev/null 2>&1; then
+          UPDATE_STATUS="已更新（${UPDATE_CMD}）"
+        else
+          UPDATE_STATUS="更新失败（不影响面板安装）"
+          UPDATE_FIX="${UPDATE_CMD}"
+        fi
+      fi
+      ;;
+    alpine)
+      UPDATE_CMD="apk update"
+      if apk update -q >/dev/null 2>&1; then
+        UPDATE_STATUS="已更新（${UPDATE_CMD}）"
+      else
+        UPDATE_STATUS="更新失败（不影响面板安装）"
+        UPDATE_FIX="${UPDATE_CMD}"
+      fi
+      ;;
+    *)
+      UPDATE_STATUS="未识别发行版，已跳过"
+      ;;
+  esac
+}
+
 # ---------- 安装主流程（日志静默） ----------
 install_main() {
   ENV_FILE="${INSTALL_DIR}/data/panel.env"
 
-  # 1. 下载面板本体
-  set_stage 0 6 "准备安装环境"
-  set_stage 6 18 "下载面板本体"
+  # 1. 系统预检与软件源索引更新
+  set_stage 0 10 "识别系统并更新软件源"
+  preflight_system
+  set_stage 10 12 "识别系统并更新软件源"
+
+  # 2. 下载面板本体
+  set_stage 12 26 "下载面板本体"
   curl -fsSL --retry 3 -o "$TMP_DIR/panel-go" "${BASE_URL}/panel-go-linux-amd64"
   curl -fsSL --retry 3 -o "$TMP_DIR/ui.tar.gz" "${BASE_URL}/dist.tar.gz"
-  set_stage 18 20 "下载面板本体"
+  set_stage 26 30 "下载面板本体"
 
-  # 2. 安装面板文件
-  set_stage 20 30 "安装面板文件"
+  # 3. 安装面板文件
+  set_stage 30 42 "安装面板文件"
   systemctl disable --now panel-go >/dev/null 2>&1 || true
   mkdir -p "${INSTALL_DIR}/ui" "${INSTALL_DIR}/data"
   tar -xzf "$TMP_DIR/ui.tar.gz" -C "${INSTALL_DIR}/ui"
   install -m 0755 "$TMP_DIR/panel-go" "${INSTALL_DIR}/panel-go"
-  set_stage 30 34 "安装面板文件"
+  set_stage 42 46 "安装面板文件"
 
-  # 3. 每次安装都重新随机生成账号、密码、端口、安全入口
-  set_stage 34 44 "生成随机凭据与安全入口"
+  # 4. 每次安装都重新随机生成账号、密码、端口、安全入口
+  set_stage 46 58 "生成随机凭据与安全入口"
   if [ -n "${PANEL_ADMIN_USER:-}" ]; then
     ADMIN_USER="$PANEL_ADMIN_USER"
   else
@@ -208,10 +274,10 @@ install_main() {
   fi
   env_set PANEL_PORT "$PANEL_PORT"
   env_set PANEL_ENTRY "$PANEL_ENTRY"
-  set_stage 44 48 "生成随机凭据与安全入口"
+  set_stage 58 62 "生成随机凭据与安全入口"
 
-  # 4. 安装 systemd 服务
-  set_stage 48 56 "配置系统服务"
+  # 5. 安装 systemd 服务
+  set_stage 62 74 "配置系统服务"
   cat > /etc/systemd/system/panel-go.service <<EOF
 [Unit]
 Description=XHU-GoPanel (熙弧面板) backend
@@ -235,97 +301,24 @@ EOF
   systemctl daemon-reload
   systemctl enable --now panel-go
   sleep 1
-  set_stage 56 58 "配置系统服务"
+  set_stage 74 78 "配置系统服务"
 
-  # 5. 自动安装并配置 Nginx 安全入口
-  set_stage 58 72 "安装 Web 服务"
-  if ! command -v nginx >/dev/null 2>&1; then
-    if command -v apt-get >/dev/null 2>&1; then
-      APT_OPTS=()
-      if ! apt-get update -qq; then
-        # Debian bullseye 等已过维护期的版本：官方源不再提供 Release，
-        # 使用临时归档源安装 Nginx，不修改系统 /etc/apt/sources.list
-        CODENAME="$(grep '^VERSION_CODENAME=' /etc/os-release 2>/dev/null | cut -d= -f2 | tr -d '"')"
-        if [ "$CODENAME" = "bullseye" ] || [ "$CODENAME" = "buster" ] || [ "$CODENAME" = "stretch" ]; then
-          TMP_SOURCES="${TMP_DIR}/apt-sources.list"
-          TMP_LISTS="${TMP_DIR}/apt-lists"
-          mkdir -p "${TMP_LISTS}/partial"
-          cat > "$TMP_SOURCES" <<EOF
-deb [check-valid-until=no] http://archive.debian.org/debian ${CODENAME} main
-deb [check-valid-until=no] http://archive.debian.org/debian-security ${CODENAME}-security main
-EOF
-          APT_OPTS=(-o "Dir::Etc::sourcelist=${TMP_SOURCES}" -o "Dir::Etc::sourceparts=-" -o "Dir::State::lists=${TMP_LISTS}" -o "Acquire::Check-Valid-Until=false")
-          apt-get "${APT_OPTS[@]}" update -qq
-        else
-          # 其他发行版：重试一次 apt 更新
-          apt-get update -qq
-        fi
-      fi
-      DEBIAN_FRONTEND=noninteractive apt-get "${APT_OPTS[@]}" install -y -qq nginx
-    elif command -v yum >/dev/null 2>&1; then
-      yum install -y -q nginx
-    elif command -v dnf >/dev/null 2>&1; then
-      dnf install -y -q nginx
-    else
-      echo "无法自动安装 Nginx，请手动安装后重新执行 sudo bash setup_nginx.sh" >&2
-      exit 1
+  # 6. 移除旧版安装器生成的 Nginx 面板入口配置（新版由面板自带入口，避免端口冲突）
+  set_stage 78 86 "清理旧入口配置"
+  if [ -f /etc/nginx/conf.d/panel.conf ] && grep -q 'XHU-GoPanel install.sh' /etc/nginx/conf.d/panel.conf; then
+    rm -f /etc/nginx/conf.d/panel.conf
+    if command -v nginx >/dev/null 2>&1 && systemctl is-active --quiet nginx; then
+      nginx -t >/dev/null 2>&1 && systemctl reload nginx >/dev/null 2>&1 || true
     fi
   fi
-  set_stage 72 76 "安装 Web 服务"
+  set_stage 86 88 "清理旧入口配置"
 
-  set_stage 76 86 "写入安全入口配置"
-  mkdir -p /etc/nginx/conf.d
-  cat > /etc/nginx/conf.d/panel.conf <<EOF
-# 由 XHU-GoPanel install.sh 生成；如需查看访问地址请执行 xhu-panel
-server {
-    listen ${PANEL_PORT} default_server;
-    server_name _;
-    root ${INSTALL_DIR}/ui;
-    index index.html;
-
-    # 仅 /${PANEL_ENTRY}/ 可进入面板，其余路径一律 404
-    location = /${PANEL_ENTRY} {
-        return 302 /${PANEL_ENTRY}/;
-    }
-
-    location ^~ /${PANEL_ENTRY}/api/ {
-        proxy_pass ${UPSTREAM}/api/;
-        proxy_http_version 1.1;
-        proxy_set_header Host \$host;
-        proxy_set_header X-Real-IP \$remote_addr;
-        proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto \$scheme;
-        proxy_set_header Upgrade \$http_upgrade;
-        proxy_set_header Connection "upgrade";
-        proxy_connect_timeout 60s;
-        proxy_send_timeout 3600s;
-        proxy_read_timeout 3600s;
-    }
-
-    # 前端为 hash 路由，alias 直接映射静态目录即可；避免 alias + try_files 的路径歧义
-    location ^~ /${PANEL_ENTRY}/ {
-        alias ${INSTALL_DIR}/ui/;
-    }
-
-    location / {
-        return 404;
-    }
-
-    gzip on;
-    gzip_types text/plain text/css application/json application/javascript text/xml application/xml image/svg+xml image/webp;
-}
-EOF
-  nginx -t
-  systemctl enable --now nginx
-  systemctl reload nginx
-  set_stage 86 90 "写入安全入口配置"
-
-  # 6. 放行防火墙端口
-  set_stage 90 94 "放行防火墙端口"
+  # 7. 放行防火墙端口
+  set_stage 88 92 "放行防火墙端口"
   allow_firewall_port "$PANEL_PORT"
-  set_stage 94 96 "放行防火墙端口"
+  set_stage 92 94 "放行防火墙端口"
 
-  # 7. 安装查看入口命令
+  # 8. 安装查看入口命令
   cat > /usr/local/bin/xhu-panel <<EOF
 #!/usr/bin/env bash
 # 查看熙弧面板访问入口
@@ -340,15 +333,16 @@ echo "凭据文件：\${ENV_FILE}（0600）"
 EOF
   chmod 0755 /usr/local/bin/xhu-panel
 
-  # 8. 本地验证
-  set_stage 96 99 "校验面板服务"
+  # 9. 本地验证（面板自带入口 + 后端 API 反代）
+  set_stage 94 99 "校验面板服务"
   curl -fsS -m 5 "${UPSTREAM}/api/health" >/dev/null
   [ "$(curl -sS -m 5 -o /dev/null -w '%{http_code}' "http://127.0.0.1:${PANEL_PORT}/${PANEL_ENTRY}/")" = "200" ]
+  curl -fsS -m 5 "http://127.0.0.1:${PANEL_PORT}/${PANEL_ENTRY}/api/auth/status" >/dev/null
   set_stage 99 100 "校验面板服务"
 }
 
 # 启动进度条并静默执行安装
-set_stage 0 2 "准备安装环境"
+set_stage 0 2 "识别系统并更新软件源"
 progress_loop &
 BAR_PID=$!
 install_main > "$LOG_FILE" 2>&1
@@ -364,6 +358,8 @@ PANEL_STATUS="$(systemctl is-active panel-go 2>/dev/null || echo unknown)"
 cat >&3 <<EOF
 
 ==================== 熙弧面板 · 安装完成 ====================
+系统识别：${OS_PRETTY}
+软件源  ：${UPDATE_STATUS}
 面板状态：${PANEL_STATUS}
 访问地址：http://${PUBLIC_IP}:${PANEL_PORT}/${PANEL_ENTRY}/
 面板端口：${PANEL_PORT}（随机 5 位数字）
@@ -372,6 +368,15 @@ cat >&3 <<EOF
 管理密码：${ADMIN_PWD}（每次安装随机生成）
 查询命令：xhu-panel
 ------------------------------------------------------------
-请登录后立即在「设置 → 管理员账号」修改密码（在线改密会自动转为 PBKDF2 哈希）。
+仅安装面板本体；Nginx / MySQL / PHP / Docker 等环境请登录后
+在「软件商店」自行选择安装。请登录后立即在「设置 → 管理员账号」
+修改密码（在线改密会自动转为 PBKDF2 哈希）。
 ============================================================
 EOF
+if [ -n "$UPDATE_FIX" ]; then
+  cat >&3 <<EOF
+
+[环境提示] 安装环境前请先执行软件源更新命令：
+${UPDATE_FIX}
+EOF
+fi

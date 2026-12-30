@@ -107,6 +107,8 @@ func main() {
 
 	addr := "127.0.0.1:8777"
 	log.Printf("panel-go ready on %s", addr)
+	// 随机端口与安全入口由面板后端直接对外提供，无需依赖 Nginx
+	startPanelEntryServer(os.Getenv("PANEL_PORT"), os.Getenv("PANEL_ENTRY"), "/opt/panel-go/ui")
 	log.Fatal(http.ListenAndServe(addr, mux))
 }
 
