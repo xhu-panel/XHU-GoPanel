@@ -324,18 +324,191 @@ EOF
   allow_firewall_port "$PANEL_PORT"
   set_stage 92 94 "放行防火墙端口"
 
-  # 8. 安装查看入口命令
-  cat > /usr/local/bin/xhu-panel <<EOF
+  # 8. 安装 xhu 管理命令（xhu gopanel ...），并保留 xhu-panel 兼容入口
+  cat > /usr/local/bin/xhu <<'XHU_CLI'
 #!/usr/bin/env bash
-# 查看熙弧面板访问入口
-ENV_FILE="${ENV_FILE}"
-PORT="\$(grep '^PANEL_PORT=' "\$ENV_FILE" 2>/dev/null | tail -n 1 | cut -d= -f2- || true)"
-ENTRY="\$(grep '^PANEL_ENTRY=' "\$ENV_FILE" 2>/dev/null | tail -n 1 | cut -d= -f2- || true)"
-USER="\$(grep '^PANEL_ADMIN_USER=' "\$ENV_FILE" 2>/dev/null | tail -n 1 | cut -d= -f2- || echo admin)"
-echo "面板状态：\$(systemctl is-active panel-go 2>/dev/null || echo unknown)"
-echo "访问地址：http://\$(hostname -I 2>/dev/null | awk '{print \$1}'):\${PORT:-未配置}/\${ENTRY:-未配置}/"
-echo "管理账号：\${USER}"
-echo "凭据文件：\${ENV_FILE}（0600）"
+# 熙弧面板 · XHU-GoPanel 命令行管理入口
+set -uo pipefail
+
+ENV_FILE="${XHU_GOPANEL_ENV:-XHU_DEFAULT_ENV_FILE}"
+SERVICE="panel-go"
+INSTALL_DIR="$(dirname "$(dirname "$ENV_FILE")")"
+LOG_FILE="/var/log/xhu-panel-install.log"
+
+env_get() {
+  [ -f "$ENV_FILE" ] || return 0
+  grep -E "^${1}=" "$ENV_FILE" | tail -n 1 | cut -d= -f2- || true
+}
+env_set() {
+  local key="$1" val="$2" tmp
+  mkdir -p "$(dirname "$ENV_FILE")"
+  tmp="$(mktemp)"
+  if [ -f "$ENV_FILE" ]; then
+    awk -v k="$key" -v v="$val" '
+      BEGIN { found = 0 }
+      index($0, k "=") == 1 { if (!found) { print k "=" v; found = 1 } next }
+      { print }
+      END { if (!found) print k "=" v }
+    ' "$ENV_FILE" > "$tmp"
+  else
+    printf '%s=%s\n' "$key" "$val" > "$tmp"
+  fi
+  cat "$tmp" > "$ENV_FILE"
+  chmod 0600 "$ENV_FILE"
+  rm -f "$tmp"
+}
+env_unset() {
+  local key="$1" tmp
+  [ -f "$ENV_FILE" ] || return 0
+  tmp="$(mktemp)"
+  awk -v k="$key" 'index($0, k "=") != 1 { print }' "$ENV_FILE" > "$tmp"
+  cat "$tmp" > "$ENV_FILE"
+  chmod 0600 "$ENV_FILE"
+  rm -f "$tmp"
+}
+panel_ip() {
+  local ip
+  ip="$(hostname -I 2>/dev/null | awk '{print $1}' || true)"
+  [ -n "$ip" ] || ip="$(ip -4 addr show scope global 2>/dev/null | awk '/inet /{print $2;exit}' | cut -d/ -f1 || true)"
+  printf '%s' "${ip:-<服务器IP>}"
+}
+panel_url() {
+  local port entry
+  port="$(env_get PANEL_PORT)"
+  entry="$(env_get PANEL_ENTRY)"
+  printf 'http://%s:%s/%s/\n' "$(panel_ip)" "${port:-未配置}" "${entry:-未配置}"
+}
+show_info() {
+  local status port entry user
+  status="$(systemctl is-active "$SERVICE" 2>/dev/null || echo unknown)"
+  port="$(env_get PANEL_PORT)"
+  entry="$(env_get PANEL_ENTRY)"
+  user="$(env_get PANEL_ADMIN_USER)"
+  [ -n "$user" ] || user="admin"
+  cat <<EOF
+
+==================== 熙弧面板 · 面板信息 ====================
+面板状态：${status}
+访问地址：$(panel_url)
+面板端口：${port:-未配置}
+安全入口：/${entry:-未配置}/
+管理账号：${user}
+凭据文件：${ENV_FILE}（0600）
+安装日志：${LOG_FILE}
+============================================================
+EOF
+}
+usage() {
+  cat <<EOF
+熙弧面板 · XHU-GoPanel 管理命令
+
+用法：xhu [gopanel] <子命令> [参数]
+
+  info                     查看面板信息（默认）
+  url                      仅输出访问地址
+  start|stop|restart       启动 / 停止 / 重启面板服务
+  status                   查看面板服务状态
+  log [-n N]               查看面板运行日志（默认 50 行）
+  passwd <新密码>          修改管理员密码（至少 8 位）
+  uninstall [--keep-data]  卸载面板（--keep-data 保留数据目录）
+
+示例：
+  xhu gopanel
+  xhu gopanel restart
+  xhu gopanel passwd 'MyNewPass123'
+  xhu gopanel uninstall --keep-data
+EOF
+}
+
+cmd="${1:-}"
+[ $# -gt 0 ] && shift || true
+if [ "$cmd" = "gopanel" ] || [ "$cmd" = "panel" ]; then
+  if [ $# -gt 0 ]; then cmd="$1"; shift; else cmd="info"; fi
+elif [ -z "$cmd" ]; then
+  cmd="menu"
+fi
+
+case "$cmd" in
+  menu)
+    show_info
+    echo
+    usage
+    ;;
+  info)
+    show_info
+    ;;
+  url)
+    panel_url
+    ;;
+  start|stop|restart|status)
+    systemctl "$cmd" "$SERVICE"
+    ;;
+  log)
+    lines=50
+    if [ "${1:-}" = "-n" ]; then lines="${2:-50}"; fi
+    if command -v journalctl >/dev/null 2>&1; then
+      journalctl -u "$SERVICE" -n "$lines" --no-pager 2>/dev/null || tail -n "$lines" "$LOG_FILE"
+    else
+      tail -n "$lines" "$LOG_FILE" 2>/dev/null || echo "日志文件不存在：${LOG_FILE}"
+    fi
+    ;;
+  passwd)
+    new="${1:-}"
+    if [ -z "$new" ] || [ "${#new}" -lt 8 ]; then
+      echo "用法：xhu gopanel passwd <新密码>（至少 8 位）" >&2
+      exit 1
+    fi
+    if [ ! -f "$ENV_FILE" ]; then
+      echo "未找到凭据文件：${ENV_FILE}" >&2
+      exit 1
+    fi
+    env_set PANEL_ADMIN_PASSWORD "$new"
+    env_unset PANEL_ADMIN_PASSWORD_HASH
+    systemctl restart "$SERVICE"
+    echo "管理员密码已更新，请使用新密码登录面板。"
+    ;;
+  uninstall)
+    keep_data=0
+    [ "${1:-}" = "--keep-data" ] && keep_data=1
+    if [ "$keep_data" -eq 0 ] && [ "${1:-}" != "--yes" ]; then
+      echo "警告：将停止并删除面板服务、命令与面板文件，数据目录 ${INSTALL_DIR}/data 也会被删除且不可恢复。" >&2
+      printf '确认卸载请输入 yes：'
+      read -r confirm || true
+      [ "$confirm" = "yes" ] || { echo "已取消"; exit 0; }
+    fi
+    systemctl disable --now "$SERVICE" >/dev/null 2>&1 || true
+    rm -f "/etc/systemd/system/${SERVICE}.service" /usr/local/bin/xhu /usr/local/bin/xhu-panel
+    systemctl daemon-reload >/dev/null 2>&1 || true
+    if [ "$keep_data" -eq 0 ]; then
+      rm -rf "$INSTALL_DIR"
+    else
+      rm -f "${INSTALL_DIR}/panel-go"
+      rm -rf "${INSTALL_DIR}/ui"
+      echo "已保留数据目录：${INSTALL_DIR}/data"
+    fi
+    if [ -f /etc/nginx/conf.d/panel.conf ] && grep -q 'XHU-GoPanel install.sh' /etc/nginx/conf.d/panel.conf; then
+      rm -f /etc/nginx/conf.d/panel.conf
+      if command -v nginx >/dev/null 2>&1 && nginx -t >/dev/null 2>&1; then
+        systemctl reload nginx >/dev/null 2>&1 || true
+      fi
+    fi
+    echo "熙弧面板已卸载。"
+    ;;
+  help|-h|--help)
+    usage
+    ;;
+  *)
+    echo "未知子命令：${cmd}" >&2
+    usage >&2
+    exit 1
+    ;;
+esac
+XHU_CLI
+  sed -i "s#XHU_DEFAULT_ENV_FILE#${ENV_FILE}#g" /usr/local/bin/xhu
+  chmod 0755 /usr/local/bin/xhu
+  cat > /usr/local/bin/xhu-panel <<'EOF'
+#!/usr/bin/env bash
+exec /usr/local/bin/xhu gopanel info "$@"
 EOF
   chmod 0755 /usr/local/bin/xhu-panel
 
@@ -370,6 +543,6 @@ cat >&3 <<EOF
 安全入口：/${PANEL_ENTRY}/（随机 8 位字母数字）
 管理账号：${ADMIN_USER}（每次安装随机生成）
 管理密码：${ADMIN_PWD}（每次安装随机生成）
-查询命令：xhu-panel
+查询命令：xhu gopanel
 ============================================================
 EOF
