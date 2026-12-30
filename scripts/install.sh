@@ -241,8 +241,27 @@ EOF
   set_stage 58 72 "安装 Web 服务"
   if ! command -v nginx >/dev/null 2>&1; then
     if command -v apt-get >/dev/null 2>&1; then
-      DEBIAN_FRONTEND=noninteractive apt-get update -qq
-      DEBIAN_FRONTEND=noninteractive apt-get install -y -qq nginx
+      APT_OPTS=()
+      if ! apt-get update -qq; then
+        # Debian bullseye 等已过维护期的版本：官方源不再提供 Release，
+        # 使用临时归档源安装 Nginx，不修改系统 /etc/apt/sources.list
+        CODENAME="$(grep '^VERSION_CODENAME=' /etc/os-release 2>/dev/null | cut -d= -f2 | tr -d '"')"
+        if [ "$CODENAME" = "bullseye" ] || [ "$CODENAME" = "buster" ] || [ "$CODENAME" = "stretch" ]; then
+          TMP_SOURCES="${TMP_DIR}/apt-sources.list"
+          TMP_LISTS="${TMP_DIR}/apt-lists"
+          mkdir -p "${TMP_LISTS}/partial"
+          cat > "$TMP_SOURCES" <<EOF
+deb [check-valid-until=no] http://archive.debian.org/debian ${CODENAME} main
+deb [check-valid-until=no] http://archive.debian.org/debian-security ${CODENAME}-security main
+EOF
+          APT_OPTS=(-o "Dir::Etc::sourcelist=${TMP_SOURCES}" -o "Dir::Etc::sourceparts=-" -o "Dir::State::lists=${TMP_LISTS}" -o "Acquire::Check-Valid-Until=false")
+          apt-get "${APT_OPTS[@]}" update -qq
+        else
+          # 其他发行版：重试一次 apt 更新
+          apt-get update -qq
+        fi
+      fi
+      DEBIAN_FRONTEND=noninteractive apt-get "${APT_OPTS[@]}" install -y -qq nginx
     elif command -v yum >/dev/null 2>&1; then
       yum install -y -q nginx
     elif command -v dnf >/dev/null 2>&1; then
