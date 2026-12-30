@@ -31,6 +31,7 @@ type AppCatalogItem struct {
 	Versions       []string `json:"versions,omitempty"`
 	VersionDefault string   `json:"version_default,omitempty"`
 	SubCategory    string   `json:"sub_category,omitempty"`
+	Installer      string   `json:"installer,omitempty"`
 }
 
 type AppItem struct {
@@ -113,7 +114,7 @@ func appCategories() []AppCategory {
 			{Key: "lang:nodejs", Label: "Node.js", Icon: "VideoPlay"},
 			{Key: "lang:golang", Label: "Go", Icon: "Cpu"},
 		}},
-		{Key: "tool", Label: "系统工具", Icon: "Box", Desc: "Docker 等系统级工具"},
+		{Key: "tool", Label: "系统工具", Icon: "Box", Desc: "Docker、fail2ban 等系统级工具"},
 	}
 }
 
@@ -255,21 +256,35 @@ func (s *AppStore) Tasks() []AppTask {
 	return s.tasks
 }
 
-func (s *AppStore) AddTask(key, action, version string) (AppTask, error) {
+func (s *AppStore) AddTask(key, action, version, clientIP string) (AppTask, error) {
 	it, found := s.catByKey[key]
 	if !found {
 		return AppTask{}, fmt.Errorf("应用不存在")
 	}
+	real := appInstallerAvailable(it)
 	s.mu.Lock()
-	defer s.mu.Unlock()
+	if real {
+		for _, old := range s.tasks {
+			if old.Key == key && old.Status == "running" {
+				s.mu.Unlock()
+				return AppTask{}, fmt.Errorf("%s 有任务正在执行，请稍候", it.Name)
+			}
+		}
+	}
+	msg := "任务已登记，安装执行器将在下一阶段接入"
+	status := "pending"
+	if real {
+		msg = "任务已提交，正在执行…"
+		status = "running"
+	}
 	t := AppTask{
 		ID:        time.Now().UnixMilli(),
 		Key:       key,
 		Name:      it.Name,
 		Action:    action,
 		Version:   version,
-		Status:    "pending",
-		Message:   "任务已登记，安装执行器将在下一阶段接入",
+		Status:    status,
+		Message:   msg,
 		CreatedAt: time.Now().UnixMilli(),
 	}
 	s.tasks = append([]AppTask{t}, s.tasks...)
@@ -277,7 +292,11 @@ func (s *AppStore) AddTask(key, action, version string) (AppTask, error) {
 		s.tasks = s.tasks[:100]
 	}
 	s.saveTasks()
+	s.mu.Unlock()
 	appendAppLog(key, fmt.Sprintf("[%s] %s %s: %s", action, it.Name, version, t.Message))
+	if real {
+		go runAppInstaller(s, t, clientIP)
+	}
 	return t, nil
 }
 
@@ -293,10 +312,17 @@ func handleAppAction(w http.ResponseWriter, r *http.Request, store *AppStore, ac
 		fail(w, "参数错误")
 		return
 	}
+	routeAction := action
 	if body.Action != "" {
 		action = body.Action
 	}
-	t, err := store.AddTask(body.Key, action, body.Version)
+	if routeAction == "service" {
+		action = "service"
+		if body.Action != "" {
+			body.Version = body.Action
+		}
+	}
+	t, err := store.AddTask(body.Key, action, body.Version, authClientIP(r))
 	if err != nil {
 		fail(w, err.Error())
 		return
@@ -316,6 +342,13 @@ func handleApps(w http.ResponseWriter, r *http.Request, store *AppStore) {
 		ok(w, store.List())
 	case p == "apps/tasks" && method == http.MethodGet:
 		ok(w, store.Tasks())
+	case p == "apps/task-log" && method == http.MethodGet:
+		key := q.Get("key")
+		if !appKeyRe.MatchString(key) {
+			fail(w, "参数错误")
+			return
+		}
+		ok(w, map[string]interface{}{"key": key, "log": readAppLog(key, 40)})
 	case p == "apps/service/status" && method == http.MethodGet:
 		res, err := store.ServiceStatus(q.Get("key"))
 		if err != nil {

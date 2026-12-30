@@ -712,9 +712,12 @@ func serveTerminalWS(w http.ResponseWriter, r *http.Request, hosts *terminalHost
 		_ = terminalSend(c, 0x81, []byte("认证参数无效"))
 		return
 	}
-	if auth.Token != "" && os.Getenv("PANEL_REQUIRE_AUTH") == "1" && auth.Token != sessionToken.Load().(string) {
-		_ = terminalSend(c, 0x81, []byte("终端连接失败，请确认已登录"))
-		return
+	if authEnabled() {
+		_, authed := authCheckRequest(r)
+		if !authed && !authSessionValid(auth.Token) {
+			_ = terminalSend(c, 0x81, []byte("终端连接失败，请确认已登录"))
+			return
+		}
 	}
 	cmd, sessionName, cleanup, err := terminalBuildCmd(auth, hosts)
 	if err != nil {

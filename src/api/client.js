@@ -13,6 +13,11 @@ export function setToken(token) {
   else localStorage.removeItem('Authorization')
 }
 
+function handleUnauthorized() {
+  setToken('')
+  if (location.hash !== '#/login') location.hash = '#/login'
+}
+
 export async function request(method, path, data, extraHeaders) {
   if (!USE_MOCK) {
     let url = `/api${path}`
@@ -31,6 +36,7 @@ export async function request(method, path, data, extraHeaders) {
     }
     const res = await fetch(url, {
       method,
+      credentials: 'same-origin',
       headers: {
         'Content-Type': 'application/json',
         Authorization: getToken(),
@@ -38,7 +44,16 @@ export async function request(method, path, data, extraHeaders) {
       },
       body
     })
-    const json = await res.json()
+    let json
+    try {
+      json = await res.json()
+    } catch (e) {
+      throw new Error(`服务响应异常 (${res.status})`)
+    }
+    if (res.status === 401 || json.code === 401) {
+      if (path !== '/login') handleUnauthorized()
+      throw new Error(json.msg || '未登录或会话已失效')
+    }
     if (json.code !== 0) throw new Error(json.msg || '请求失败')
     return json.data
   }

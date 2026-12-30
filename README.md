@@ -1,23 +1,27 @@
 # 熙弧面板 · XHU-GoPanel
 
-> 🚧 **开发中 · v0.7 Preview（约 70% 完成）· 不建议用于生产环境**
+> ✅ **v1.0.0 · 12/12 模块完整交付 · 稳定版**
 
-**熙弧（XHU = Xi Hu）** 是一个基于 **Go + Vue 3** 的轻量 Linux 服务器运维面板：单二进制后端、零第三方 Go 依赖，前端使用 Vite + Ant Design Vue + ECharts，提供网站、数据库、文件、日志、Web 终端、计划任务等常用运维能力。
+**熙弧（XHU = Xi Hu）** 是一个基于 **Go + Vue 3** 的轻量 Linux 服务器运维面板：单二进制后端、零第三方 Go 依赖，前端使用 Vite + Ant Design Vue + ECharts，把网站、数据库、文件、日志、Web 终端、计划任务、Docker、防火墙、安全与系统设置收进一个界面。
 
-[English](#english) | [快速开始](#快速开始) | [功能清单](#功能清单) | [路线图](#路线图)
+[English](#english) | [快速开始](#快速开始) | [功能清单](#功能清单) | [安全说明](#安全说明)
 
 ## 功能清单
 
 | 模块 | 已实现能力 |
 | --- | --- |
-| 概览 | CPU / 内存 / 磁盘 / 网络实时监控、历史曲线、WS 实时推送 |
+| 概览 | CPU / 内存 / 磁盘 / 网络实时监控、历史曲线、WS 实时推送、top 进程 |
 | 网站 | 建站与删除、Nginx 配置编辑与预览、伪静态、PHP 版本切换、站点启停、SSL 证书（ACME HTTP-01 / DNS-01、续订、商用 CSR）、站点备份恢复 |
 | 数据库 | MySQL / MariaDB / PostgreSQL / Redis 管理与备份 |
 | 文件 | 网站目录（`/www/wwwroot`）与系统根目录双作用域切换、上传下载、编辑、回收站 |
 | 日志 | 面板操作日志、接口与 MCP 调用日志、面板日志、应用安装日志、保留策略与 CSV 导出 |
 | 终端 | 本机 bash 与 SSH 多标签会话、主机指纹校验、凭据加密存储、主题与常用命令、会话记录回放 |
 | 计划任务 | 5 段 Cron 解析与调度、Shell / 备份网站 / 备份数据库 / 备份目录 / 清理旧文件、执行日志 |
-| 软件商店 | 应用目录与安装任务日志 |
+| 软件商店 | 应用目录、真实服务状态、安装卸载任务与安装日志 |
+| 登录与安全 | PBKDF2 管理员凭据、HttpOnly Cookie + Bearer 双通道、24h 会话与自动登录、在线改密、会话踢出、SSH 加固项与 root 公钥管理、fail2ban 状态 |
+| Docker | 容器与镜像列表、容器启停/创建/删除、容器 Web 终端 |
+| 防火墙 | nftables 独立表管理、INPUT 默认 drop 模式、规则增删改与快照、SSH 端口保护 |
+| 系统设置 | 面板名称与主题持久化、管理员改密、会话管理、数据备份/下载/恢复、自动备份、平滑重启 |
 
 ## 截图
 
@@ -36,7 +40,7 @@
 # 1. 克隆并编译后端
 git clone https://github.com/xhu-panel/XHU-GoPanel.git
 cd XHU-GoPanel/backend
-GOOS=linux GOARCH=amd64 go build -o panel-go .
+GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -o panel-go .
 
 # 2. 构建前端
 cd ..
@@ -61,21 +65,22 @@ sudo systemctl enable --now panel-go
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
+首次登录：通过 systemd drop-in 设置 `PANEL_REQUIRE_AUTH=1` 与管理员账号（推荐 PBKDF2 哈希，可在面板「设置」中在线改密），然后访问 Nginx 对外地址进入登录页。
+
 ## 安全说明
 
-- 后端默认只监听 `127.0.0.1:8777`，**必须由 Nginx 反向代理对外提供访问**。
-- 生产使用务必设置 `PANEL_REQUIRE_AUTH=1` 开启接口鉴权，并使用 HTTPS 访问。
+- 后端默认只监听 `127.0.0.1:8777`，**必须由 Nginx 反向代理对外提供访问**，并启用 HTTPS。
+- 生产环境务必设置 `PANEL_REQUIRE_AUTH=1` 开启接口鉴权；管理员凭据以 PBKDF2 哈希保存（文件权限 0600），会话默认 24 小时。
 - 面板包含终端、文件与管理系统配置的能力，等同于服务器 root 权限，请仅部署在可信网络或做好访问控制。
-- 当前为预览版，数据结构与配置格式可能调整，升级前请备份 `/opt/panel-go/data/`。
+- 防火墙模块涉及 nftables 规则变更，默认 drop 模式下请务必先放行 SSH 端口，避免把自己锁在外面。
+- 升级或恢复备份前请备份 `/opt/panel-go/data/`。
 
-## 路线图
+## 后续演进
 
-- [ ] Docker 容器管理
-- [ ] 安全与登录加固
-- [ ] 防火墙管理
-- [ ] WAF
-- [ ] 系统设置
-- [ ] 稳定性测试、文档与一键安装脚本
+- [ ] WAF 与访问控制策略
+- [ ] Docker Compose、镜像加速与在线更新
+- [ ] 多服务器纳管与批量操作
+- [ ] 国际化与主题扩展
 
 ## 参与贡献
 
@@ -83,8 +88,6 @@ sudo nginx -t && sudo systemctl reload nginx
 
 ## English
 
-**XHU-GoPanel (熙弧面板, "Xi Hu")** is a lightweight Linux server management panel built with Go (single static binary, standard library only) and Vue 3 + Ant Design Vue. Currently in active development (~70% complete, preview release, not recommended for production).
-
-Implemented: overview monitoring, site & Nginx management with ACME SSL, databases, file manager, operation logs, web terminal (local bash & SSH), cron jobs, and software store. Planned: Docker, security hardening, firewall, WAF, and settings.
+**XHU-GoPanel (熙弧面板, "Xi Hu")** is a lightweight Linux server management panel built with Go (single static binary, standard library only) and Vue 3 + Ant Design Vue. v1.0.0 ships all 12 modules: overview monitoring, site & Nginx management with ACME SSL, databases, file manager, operation logs, web terminal (local bash & SSH), cron jobs, software store, authentication & SSH hardening, Docker containers, nftables firewall, and system settings with backup/restore.
 
 Licensed under Apache-2.0.

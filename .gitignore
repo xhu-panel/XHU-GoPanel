@@ -17,3 +17,10 @@ backend/panel-go
 searched-images/
 GitHub发布操作手册.md
 release/
+# 本地部署脚本含生产服务器地址，仅工作区使用
+scripts/deploy_ui_only.py
+scripts/deploy_backend.py
+scripts/local_http_proxy.py
+pages-site/
+__pycache__/
+*.pyc

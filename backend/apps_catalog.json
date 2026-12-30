@@ -563,6 +563,18 @@
     "color": "#F56C6C"
   },
   {
+    "key": "fail2ban",
+    "name": "fail2ban",
+    "category": "tool",
+    "description": "SSH 暴力破解防护工具，自动封禁反复登录失败的来源 IP",
+    "icon": "SafetyCertificate",
+    "remarks": "一键安装后自动启用 sshd jail（读取 systemd 日志，兼容无 auth.log 的系统），并把当前登录 IP 加入白名单；安装后可在「系统-安全」页查看 jail 与封禁清单",
+    "service": "fail2ban",
+    "version_cmd": "fail2ban-client version",
+    "color": "#67C23A",
+    "installer": "apt-fail2ban"
+  },
+  {
     "key": "site-migrate",
     "name": "网站搬家",
     "category": "tool",

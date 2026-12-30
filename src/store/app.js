@@ -20,6 +20,9 @@ export function useAppStore() {
     toggleDark() {
       state.dark = !state.dark
     },
+    setDark(v) {
+      state.dark = !!v
+    },
     setTaskCount(n) {
       state.taskCount = n
     }

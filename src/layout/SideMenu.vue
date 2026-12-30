@@ -1,5 +1,5 @@
 <script setup>
-import { message } from 'ant-design-vue'
+import { useRouter } from 'vue-router'
 import { LogoutOutlined } from '@ant-design/icons-vue'
 import {
   DashboardOutlined, GlobalOutlined, DatabaseOutlined, BlockOutlined,
@@ -7,9 +7,12 @@ import {
   FileTextOutlined, CodeOutlined, ScheduleOutlined,
   AppstoreOutlined, SettingOutlined
 } from '@ant-design/icons-vue'
-import { menuItems } from '../router'
+import { menuItems, markAuthChanged } from '../router'
 import { useAppStore } from '../store/app'
+import { logout } from '../api/auth'
+import { setToken } from '../api/client'
 
+const router = useRouter()
 const { state } = useAppStore()
 
 const icons = {
@@ -19,8 +22,11 @@ const icons = {
   AppstoreOutlined, SettingOutlined
 }
 
-function onLogout() {
-  message.info('当前为演示模式，登录鉴权尚未启用')
+async function onLogout() {
+  try { await logout() } catch (e) { /* 会话已失效时直接跳转 */ }
+  setToken('')
+  markAuthChanged()
+  router.replace('/login')
 }
 </script>
 

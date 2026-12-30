@@ -10,7 +10,6 @@ import (
 	"net/http"
 	"os"
 	"strings"
-	"sync/atomic"
 	"time"
 )
 
@@ -28,8 +27,6 @@ func writeJSON(w http.ResponseWriter, code int, msg string, data interface{}) {
 func ok(w http.ResponseWriter, data interface{}) { writeJSON(w, 0, "ok", data) }
 func fail(w http.ResponseWriter, msg string)     { writeJSON(w, 1, msg, nil) }
 
-var sessionToken atomic.Value
-
 func newToken() string {
 	b := make([]byte, 24)
 	_, _ = rand.Read(b)
@@ -41,8 +38,9 @@ func main() {
 		fmt.Print(os.Getenv("PANEL_SSH_ASKPASS"))
 		return
 	}
-	sessionToken.Store(newToken())
 	_ = os.MkdirAll("/opt/panel-go/data", 0755)
+	loadAuthConfig()
+	log.Printf("auth: require=%v, %s", authEnabled(), authStatusLine())
 	if lf, err := os.OpenFile(panelLogRunFile, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0644); err == nil {
 		log.SetOutput(io.MultiWriter(os.Stderr, lf))
 	}
@@ -89,16 +87,22 @@ func main() {
 		log.Fatalf("init cron scheduler: %v", err)
 	}
 	crons.Start()
+	startAutoBackup()
+	fw := newFirewallManager()
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("/api/", func(w http.ResponseWriter, r *http.Request) {
-		if os.Getenv("PANEL_REQUIRE_AUTH") == "1" && r.URL.Path != "/api/login" && r.URL.Path != "/api/terminal" {
-			if r.Header.Get("Authorization") != sessionToken.Load().(string) {
-				writeJSON(w, 401, "未登录或会话已失效", nil)
-				return
+		if authEnabled() {
+			path := r.URL.Path
+			public := path == "/api/health" || path == "/api/login" || path == "/api/logout" || path == "/api/auth/status"
+			if !public {
+				if _, ok := authCheckRequest(r); !ok {
+					writeJSON(w, 401, "未登录或会话已失效", nil)
+					return
+				}
 			}
 		}
-		dispatch(w, r, col, hub, store, apps, dbs, certs, logs, termHosts, termRecords, crons)
+		dispatch(w, r, col, hub, store, apps, dbs, certs, logs, termHosts, termRecords, crons, fw)
 	})
 
 	addr := "127.0.0.1:8777"
@@ -106,7 +110,7 @@ func main() {
 	log.Fatal(http.ListenAndServe(addr, mux))
 }
 
-func dispatch(w http.ResponseWriter, r *http.Request, col *Collector, hub *Hub, store *SiteStore, apps *AppStore, dbs *DBStore, certs *CertStore, logs *OpLogStore, termHosts *terminalHostStore, termRecords *terminalRecordStore, crons *CronScheduler) {
+func dispatch(w http.ResponseWriter, r *http.Request, col *Collector, hub *Hub, store *SiteStore, apps *AppStore, dbs *DBStore, certs *CertStore, logs *OpLogStore, termHosts *terminalHostStore, termRecords *terminalRecordStore, crons *CronScheduler, fw *firewallManager) {
 	p := strings.Trim(strings.TrimPrefix(r.URL.Path, "/api"), "/")
 	seg := strings.Split(p, "/")
 	method := r.Method
@@ -128,9 +132,8 @@ func dispatch(w http.ResponseWriter, r *http.Request, col *Collector, hub *Hub, 
 		handleSiteSSL(w, r, store, certs)
 	case p == "health":
 		ok(w, map[string]interface{}{"status": "up", "time": time.Now().UnixMilli()})
-	case p == "login" && method == http.MethodPost:
-		tok := sessionToken.Load().(string)
-		ok(w, map[string]string{"token": tok})
+	case p == "login" || p == "logout" || p == "auth/status":
+		handleAuth(w, r, p)
 	case p == "system/live":
 		hub.ServeWS(w, r)
 	case p == "overview/metrics" && method == http.MethodGet:
@@ -227,6 +230,16 @@ func dispatch(w http.ResponseWriter, r *http.Request, col *Collector, hub *Hub, 
 		handleDatabases(w, r, dbs)
 	case strings.HasPrefix(p, "apps/"):
 		handleApps(w, r, apps)
+	case strings.HasPrefix(p, "firewall"):
+		fw.handle(w, r)
+	case strings.HasPrefix(p, "security"):
+		handleSecurity(w, r, fw)
+	case strings.HasPrefix(p, "settings"):
+		handleSettings(w, r)
+	case p == "docker/terminal" && method == http.MethodGet:
+		serveDockerTerminalWS(w, r)
+	case strings.HasPrefix(p, "docker"):
+		handleDocker(w, r, apps, fw)
 	default:
 		fail(w, "接口不存在: "+method+" /api/"+p)
 	}

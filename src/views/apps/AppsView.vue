@@ -1,15 +1,15 @@
 <script setup>
-import { computed, onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, onUnmounted, reactive, ref } from 'vue'
 import { message, Modal } from 'ant-design-vue'
 import {
   CloudServerOutlined, HddOutlined, DatabaseOutlined, LineChartOutlined,
   BarChartOutlined, FileTextOutlined, FileOutlined, CoffeeOutlined,
   RiseOutlined, PlayCircleOutlined, ContainerOutlined, UploadOutlined,
   SwapOutlined, InfoCircleOutlined, SearchOutlined, ReloadOutlined,
-  AppstoreOutlined, UnorderedListOutlined
+  AppstoreOutlined, UnorderedListOutlined, SafetyCertificateOutlined
 } from '@ant-design/icons-vue'
 import {
-  fetchAppCategories, fetchApps, refreshApps,
+  fetchAppCategories, fetchApps, refreshApps, fetchAppTasks,
   installApp, uninstallApp, operateAppService
 } from '../../api/apps'
 
@@ -26,7 +26,8 @@ const iconMap = {
   VideoPlay: PlayCircleOutlined,
   Box: ContainerOutlined,
   Upload: UploadOutlined,
-  Switch: SwapOutlined
+  Switch: SwapOutlined,
+  SafetyCertificate: SafetyCertificateOutlined
 }
 
 const categories = ref([])
@@ -36,6 +37,43 @@ const keyword = ref('')
 const loading = ref(false)
 const viewMode = ref(localStorage.getItem('apps_view_mode') === 'table' ? 'table' : 'card')
 const versionDialog = reactive({ open: false, app: null, version: '' })
+const runningKeys = ref([])
+let pollTimer = null
+
+function isRunning(key) {
+  return runningKeys.value.includes(key)
+}
+
+async function syncTasks() {
+  try {
+    const list = await fetchAppTasks()
+    runningKeys.value = (list || []).filter((t) => t.status === 'running').map((t) => t.key)
+    return list || []
+  } catch (_) {
+    return []
+  }
+}
+
+function watchTask(key, label) {
+  clearInterval(pollTimer)
+  let tries = 0
+  const tick = async () => {
+    tries += 1
+    const list = await syncTasks()
+    const latest = (list || []).find((t) => t.key === key)
+    if (!isRunning(key) || tries >= 150) {
+      clearInterval(pollTimer)
+      if (latest?.status === 'success') message.success(`${label}：${latest.message}`)
+      else if (latest?.status === 'failed') message.error(`${label}失败：${latest.message}`)
+      else if (tries >= 150) message.warning(`${label}仍在执行，请稍后点击刷新查看结果`)
+      await loadAll(true)
+    }
+  }
+  tick()
+  pollTimer = setInterval(tick, 2000)
+}
+
+onUnmounted(() => clearInterval(pollTimer))
 
 const tableColumns = [
   { title: '应用', key: 'name', width: 280 },
@@ -83,7 +121,8 @@ async function loadAll(refresh = false) {
   try {
     const [cats, list] = await Promise.all([
       categories.value.length ? Promise.resolve(categories.value) : fetchAppCategories(),
-      refresh ? refreshApps() : fetchApps()
+      refresh ? refreshApps() : fetchApps(),
+      syncTasks()
     ])
     categories.value = cats
     apps.value = list || []
@@ -109,8 +148,14 @@ function onInstall(app, version) {
     onOk: async () => {
       try {
         await installApp(app.key, version)
-        message.success('安装任务已登记，执行器将在下一阶段接入')
-        await loadAll(true)
+        if (app.installer) {
+          message.info(`${app.name} 安装已开始，正在后台执行…`)
+          await loadAll(true)
+          watchTask(app.key, `安装 ${app.name}`)
+        } else {
+          message.success('安装任务已登记，执行器将在下一阶段接入')
+          await loadAll(true)
+        }
       } catch (e) {
         message.error(e.message || '提交安装任务失败')
       }
@@ -128,9 +173,15 @@ function confirmVersion() {
 function onService(app, action) {
   const labels = { stop: '停止', restart: '重启', start: '启动' }
   operateAppService(app.key, action)
-    .then(() => {
-      message.success(`${labels[action] || action}任务已登记`)
-      loadAll(true)
+    .then(async () => {
+      if (app.installer) {
+        message.info(`${app.name} ${labels[action] || action}中…`)
+        await loadAll(true)
+        watchTask(app.key, `${labels[action] || action} ${app.name}`)
+      } else {
+        message.success(`${labels[action] || action}任务已登记`)
+        loadAll(true)
+      }
     })
     .catch((e) => message.error(e.message || '操作失败'))
 }
@@ -145,8 +196,14 @@ function onUninstall(app) {
     onOk: async () => {
       try {
         await uninstallApp(app.key)
-        message.success('卸载任务已登记，执行器将在下一阶段接入')
-        await loadAll(true)
+        if (app.installer) {
+          message.info(`${app.name} 卸载已开始，正在后台执行…`)
+          await loadAll(true)
+          watchTask(app.key, `卸载 ${app.name}`)
+        } else {
+          message.success('卸载任务已登记，执行器将在下一阶段接入')
+          await loadAll(true)
+        }
       } catch (e) {
         message.error(e.message || '提交卸载任务失败')
       }
@@ -220,7 +277,8 @@ onMounted(() => loadAll())
         </div>
 
         <div class="app-actions">
-          <template v-if="app.status === 'installed'">
+          <span v-if="isRunning(app.key)" class="run-state run-busy">执行中…</span>
+          <template v-else-if="app.status === 'installed'">
             <span class="run-state" :class="app.running ? 'run-on' : 'run-off'">
               {{ app.running ? '运行中' : '已停止' }}
             </span>
@@ -286,7 +344,8 @@ onMounted(() => loadAll())
           </template>
           <template v-else-if="column.key === 'action'">
             <div class="app-actions">
-              <template v-if="record.status === 'installed'">
+              <span v-if="isRunning(record.key)" class="run-state run-busy">执行中…</span>
+              <template v-else-if="record.status === 'installed'">
                 <button class="app-btn" @click="onService(record, record.running ? 'stop' : 'start')">
                   {{ record.running ? '停止' : '启动' }}
                 </button>
@@ -428,6 +487,7 @@ onMounted(() => loadAll())
 .app-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-height: 26px; }
 .run-on { color: var(--p-success); background: color-mix(in srgb, var(--p-success) 12%, transparent); border: 1px solid color-mix(in srgb, var(--p-success) 32%, transparent); }
 .run-off { color: var(--p-text-secondary); background: var(--p-surface-hover); border: 1px solid var(--p-border); }
+.run-busy { color: var(--p-primary); background: color-mix(in srgb, var(--p-primary) 12%, transparent); border: 1px solid color-mix(in srgb, var(--p-primary) 32%, transparent); }
 .app-btn {
   height: 24px; padding: 0 9px; border-radius: 4px; cursor: pointer;
   border: 1px solid var(--p-border-strong); background: var(--p-surface);

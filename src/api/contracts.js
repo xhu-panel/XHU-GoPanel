@@ -81,3 +81,57 @@ export function createEmptySiteConfig() {
     maxBodySize: '50m'
   }
 }
+
+/**
+ * 认证契约（backend/auth.go）：
+ *   POST /api/login {username,password} -> {token,username,expiresAt} + Set-Cookie panel_session(HttpOnly,SameSite=Lax,24h)
+ *   POST /api/logout -> true；GET /api/auth/status -> {requireAuth,authenticated,username}
+ *   PANEL_REQUIRE_AUTH=1 时除 health/login/logout/auth/status 外均要求 Cookie 或 Authorization，401 前端跳转 #/login
+ *
+ * 防火墙契约（backend/firewall.go，nftables 独立表 inet panel_fw）：
+ *   GET /api/firewall/status  -> {available,tableActive,policy,ruleCount,sshPort,listening,appliedAt,snapshots}
+ *   GET /api/firewall/rules   -> {items,policy,appliedAt}
+ *   POST/PUT/DELETE /api/firewall/rules[/*] -> firewallRule 对象
+ *   GET /api/firewall/preview?policy= -> {policy,ruleset}
+ *   POST /api/firewall/apply {policy} / rollback {snapshot} / block-ip {ip,action,remark}
+ *   firewallRule: {id,port,protocol(tcp|udp|icmp|all),src(CIDR/IP),action(accept|drop),enabled,remark,builtin,createdAt}
+ *
+ * 安全契约（backend/security.go）：
+ *   GET /api/security/overview -> {score,items,sshPort,pubkeyReady,loginStats,fail2ban,sshBackups}
+ *   GET/PUT /api/security/ssh-config -> {items,backups,pubkeyReady} / PUT {changes,confirm} -> {backup,warning}
+ *   POST /api/security/ssh-harden {item,confirm} / ssh-rollback {backup} / block-ip {ip,action,remark}
+ *   GET /api/security/login-records?limit=&result=&ip= -> {items,stats,total}
+ *   GET /api/security/fail2ban -> {installed,active,jails:[{name,banned,total}]}
+ *   GET /api/security/ssh-pubkeys -> {items:[{index,type,fingerprint,comment}],count,ready}
+ *   POST /api/security/ssh-pubkey {pubkey} -> {added,fingerprint,count,items}（格式校验+去重追加，600 权限原子写）
+ *   DELETE /api/security/ssh-pubkey {fingerprint} -> {removed,count,items}（密码认证关闭时禁止删最后一把）
+ *
+ * 软件商店执行器契约（backend/app_installer.go）：
+ *   目录项带 installer="apt-fail2ban" 时走真实异步执行；其余应用仍仅登记任务
+ *   POST /api/apps/install|uninstall {key} / service {key,action:start|stop|restart}
+ *   GET /api/apps/tasks -> [{id,key,name,action,status(pending|running|success|failed),message,createdAt}]
+ *   GET /api/apps/task-log?key= -> {key,log}；顶栏 taskCount = running/pending 任务数，浮层分「正在处理 / 已完成」并可展开日志
+ *   fail2ban 安装自动启用 [sshd] backend=systemd，ignoreip 含当前登录 IP，失败自动回滚 jail.local
+ *
+ * Docker 契约（backend/docker.go，第一期）：
+ *   GET /api/docker/status|overview|containers|images|networks|volumes
+ *   POST /api/docker/install（异步复用顶栏任务中心，日志 app_logs/docker.log）
+ *   POST /api/docker/containers（exec 参数数组构造，openPorts=true 时联动 fw.ensureAllowPort）
+ *   POST /api/docker/containers/{name}/{start|stop|restart|pause|unpause|delete}
+ *   GET /api/docker/containers/{name}/logs；POST /api/docker/images/pull
+ *   DELETE /api/docker/images/{id}|networks/{name}|volumes/{name}
+ *   GET /api/docker/terminal?name=<container>（WebSocket：首帧 {type:'auth',token,cols,rows}，
+ *     0x82 输出、0x1/0x2 输入、JSON resize、0x81 错误/关闭；复用 startPTY 执行 docker exec -it）
+ *
+ * 设置契约（backend/settings.go，配置存 /opt/panel-go/data/settings.json 0600）：
+ *   GET /api/settings -> {panelName,theme,autoBackup,backupKeep,lastBackupAt,adminUser,authEnabled,
+ *     credentialMode,sessionTTLHours,onlineSessions,httpPort,backendAddr,serviceStatus,nginxStatus,
+ *     dataDir,backupDir,backupCount,version,goVersion,hostname,uptimeSeconds}
+ *   PUT /api/settings {panelName?,theme?,autoBackup?,backupKeep?}（增量更新）
+ *   POST /api/settings/password {oldPassword,newPassword} -> {updated,sessionsCleared}
+ *   POST /api/settings/sessions -> {sessionsCleared,remaining}
+ *   GET /api/settings/backups -> {items,autoBackup,backupKeep}
+ *   POST /api/settings/backup -> {name,items}；POST /api/settings/backup/restore {name}（恢复前自动安全备份，排除 panel.env）
+ *   GET /api/settings/backup/download?name= -> tar.gz 下载；DELETE /api/settings/backup/{name}
+ *   POST /api/settings/restart -> {restarting}（异步重启 panel-go）
+ */

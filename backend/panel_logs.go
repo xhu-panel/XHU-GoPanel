@@ -304,6 +304,66 @@ func opActionFor(method, path string) (source, action, detail string) {
 	switch {
 	case method == http.MethodPost && path == "login":
 		return "operation", "auth.login", "登录面板"
+	case method == http.MethodPost && path == "logout":
+		return "operation", "auth.logout", "退出登录"
+	case strings.HasPrefix(path, "firewall"):
+		if method == http.MethodGet {
+			return "operation", "firewall.view", ""
+		}
+		switch {
+		case strings.HasSuffix(path, "/rollback"):
+			return "operation", "firewall.rollback", "回滚防火墙规则"
+		case strings.Contains(path, "block-ip"):
+			return "operation", "firewall.block_ip", "封禁/放行 IP"
+		case strings.HasSuffix(path, "/apply"):
+			return "operation", "firewall.apply", "应用防火墙规则"
+		case method == http.MethodPost:
+			return "operation", "firewall.create", "新增防火墙规则"
+		case method == http.MethodPut:
+			return "operation", "firewall.update", "修改防火墙规则"
+		case method == http.MethodDelete:
+			return "operation", "firewall.delete", "删除防火墙规则"
+		}
+		return "operation", "firewall.op", "防火墙操作"
+	case strings.HasPrefix(path, "security"):
+		if method == http.MethodGet {
+			return "operation", "security.view", ""
+		}
+		switch {
+		case strings.Contains(path, "block-ip"):
+			return "operation", "security.block_ip", "安全封禁 IP"
+		case strings.Contains(path, "rollback"):
+			return "operation", "security.rollback", "回滚 SSH 配置"
+		case strings.Contains(path, "harden"):
+			return "operation", "security.harden", "SSH 安全加固"
+		case strings.Contains(path, "ssh-config"):
+			return "operation", "security.ssh_config", "修改 SSH 配置"
+		case strings.Contains(path, "ssh-pubkey"):
+			if method == http.MethodDelete {
+				return "operation", "security.pubkey_delete", "删除 root 公钥"
+			}
+			return "operation", "security.pubkey_add", "录入 root 公钥"
+		}
+		return "operation", "security.op", "安全设置操作"
+	case strings.HasPrefix(path, "docker"):
+		if method == http.MethodGet {
+			return "operation", "docker.view", ""
+		}
+		switch {
+		case strings.Contains(path, "/install"):
+			return "operation", "docker.install", "安装 Docker"
+		case strings.Contains(path, "/pull"):
+			return "operation", "docker.pull", "拉取镜像"
+		case strings.Contains(path, "/logs"):
+			return "operation", "docker.logs", "查看容器日志"
+		case strings.Contains(path, "/terminal"):
+			return "operation", "docker.terminal", "连接容器终端"
+		case method == http.MethodDelete:
+			return "operation", "docker.delete", "删除 Docker 资源"
+		case method == http.MethodPost:
+			return "operation", "docker.create", "创建或操作 Docker 资源"
+		}
+		return "operation", "docker.op", "Docker 操作"
 	case path == "logs" || strings.HasPrefix(path, "logs/"):
 		if method == http.MethodPost && (strings.Contains(path, "clear") || strings.Contains(path, "policy")) {
 			if strings.Contains(path, "clear") {

@@ -1,9 +1,12 @@
 <script setup>
 import { computed } from 'vue'
+import { useRoute } from 'vue-router'
 import { theme } from 'ant-design-vue'
 import AppLayout from './layout/AppLayout.vue'
+import LoginView from './views/auth/LoginView.vue'
 import { useAppStore } from './store/app'
 
+const route = useRoute()
 const { state } = useAppStore()
 
 const themeConfig = computed(() => {
@@ -44,6 +47,7 @@ const themeConfig = computed(() => {
 
 <template>
   <a-config-provider :theme="themeConfig">
-    <AppLayout />
+    <LoginView v-if="route.path === '/login'" />
+    <AppLayout v-else />
   </a-config-provider>
 </template>
