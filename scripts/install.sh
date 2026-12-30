@@ -219,6 +219,12 @@ preflight_system() {
       UPDATE_STATUS="未识别发行版，已跳过"
       ;;
   esac
+  # 预检与修复建议仅写入安装日志，不在终端展示
+  echo "[preflight] OS=${OS_PRETTY} update=${UPDATE_STATUS}"
+  if [ -n "$UPDATE_FIX" ]; then
+    echo "[preflight] fix=${UPDATE_FIX}"
+  fi
+  return 0
 }
 
 # ---------- 安装主流程（日志静默） ----------
@@ -358,8 +364,6 @@ PANEL_STATUS="$(systemctl is-active panel-go 2>/dev/null || echo unknown)"
 cat >&3 <<EOF
 
 ==================== 熙弧面板 · 安装完成 ====================
-系统识别：${OS_PRETTY}
-软件源  ：${UPDATE_STATUS}
 面板状态：${PANEL_STATUS}
 访问地址：http://${PUBLIC_IP}:${PANEL_PORT}/${PANEL_ENTRY}/
 面板端口：${PANEL_PORT}（随机 5 位数字）
@@ -367,16 +371,5 @@ cat >&3 <<EOF
 管理账号：${ADMIN_USER}（每次安装随机生成）
 管理密码：${ADMIN_PWD}（每次安装随机生成）
 查询命令：xhu-panel
-------------------------------------------------------------
-仅安装面板本体；Nginx / MySQL / PHP / Docker 等环境请登录后
-在「软件商店」自行选择安装。请登录后立即在「设置 → 管理员账号」
-修改密码（在线改密会自动转为 PBKDF2 哈希）。
 ============================================================
 EOF
-if [ -n "$UPDATE_FIX" ]; then
-  cat >&3 <<EOF
-
-[环境提示] 安装环境前请先执行软件源更新命令：
-${UPDATE_FIX}
-EOF
-fi
