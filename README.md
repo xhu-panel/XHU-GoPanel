@@ -53,9 +53,22 @@ sudo bash install.sh
 - **随机 8 位字母数字安全入口**（如 `/a7Kp9Qm2`），其他路径一律返回 404
 - 后端在 `127.0.0.1:8777` 处理 API，并同时在随机端口提供 `/<入口>/` 静态 UI 与 `/<入口>/api/` 反代（含 WebSocket），无需 Nginx
 - 每次安装重新生成随机管理员账号与密码，也可用 `PANEL_ADMIN_USER` / `PANEL_ADMIN_PASSWORD` 指定
-- 端口、入口与凭据写入 `/opt/panel-go/data/panel.env`（0600），随时执行 `xhu-panel` 查看访问地址
+- 端口、入口与凭据写入 `/opt/panel-go/data/panel.env`（0600），随时执行 `xhu gopanel` 查看访问地址
 
 安装完成后终端会打印完整地址，例如 `http://1.2.3.4:38271/a7Kp9Qm2/`。全程静默进度条，细节见 `/var/log/xhu-panel-install.log`。
+
+#### 面板管理命令
+
+安装后自带 `xhu` 命令（旧命令 `xhu-panel` 保留兼容）：
+
+| 命令 | 说明 |
+| --- | --- |
+| `xhu` / `xhu gopanel` | 查看面板状态、访问地址、端口、安全入口、管理账号（并附帮助） |
+| `xhu gopanel url` | 仅输出访问地址，便于脚本调用 |
+| `xhu gopanel start\|stop\|restart\|status` | 启动 / 停止 / 重启 / 查看服务状态 |
+| `xhu gopanel log [-n 50]` | 查看面板运行日志 |
+| `xhu gopanel passwd <新密码>` | 修改管理员密码（至少 8 位，自动清除旧哈希） |
+| `xhu gopanel uninstall [--keep-data]` | 卸载面板（`--keep-data` 保留数据目录） |
 
 ### 2. 自行安装所需环境与站点
 
