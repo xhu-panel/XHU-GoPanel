@@ -1,1 +1,41 @@
-IyDpnaLmnb/mnKzkvZPnlLEgaW5zdGFsbC5zaCDoh6rliqjphY3nva4gTmdpbngg5YWl5Y+j77yI6ZqP5py6IDUg5L2N5pWw5a2X56uv5Y+jICsgOCDkvY3lronlhajlhaXlj6PvvInjgIIKIyDmnKzmlofku7bku4XkvZzkuLrmiYvliqjphY3nva7lj4LogIPvvJvor7flsIYgUEFORUxfUE9SVCAvIFBBTkVMX0VOVFJZIOabv+aNouS4uiAvb3B0L3BhbmVsLWdvL2RhdGEvcGFuZWwuZW52IOS4reeahOWunumZheWAvOOAggojIOWJjeerr+S9v+eUqOebuOWvuei1hOa6kOi3r+W+hO+8jOi/kOihjOaXtuS7jiBsb2NhdGlvbi5wYXRobmFtZSDor4bliKvlhaXlj6PliY3nvIDvvIzml6DpnIDph43mlrDmiZPljIXjgIIKc2VydmVyIHsKICAgIGxpc3RlbiAzODI3MSBkZWZhdWx0X3NlcnZlcjsgICAgICAgICAgIyDnpLrkvovvvJrlrp7pmYXkuLrpmo/mnLogNSDkvY3mlbDlrZfnq6/lj6MKICAgIHNlcnZlcl9uYW1lIF87CiAgICByb290IC9vcHQvcGFuZWwtZ28vdWk7CiAgICBpbmRleCBpbmRleC5odG1sOwoKICAgICMg56S65L6L5YWl5Y+jIGE3S3A5UW0y77yIOCDkvY3lrZfmr43mlbDlrZfvvIzlrp7pmYXop4EgcGFuZWwuZW52IOeahCBQQU5FTF9FTlRSWe+8iQogICAgbG9jYXRpb24gPSAvYTdLcDlRbTIgewogICAgICAgIHJldHVybiAzMDIgL2E3S3A5UW0yLzsKICAgIH0KCiAgICBsb2NhdGlvbiBefiAvYTdLcDlRbTIvYXBpLyB7CiAgICAgICAgcHJveHlfcGFzcyBodHRwOi8vMTI3LjAuMC4xOjg3NzcvYXBpLzsKICAgICAgICBwcm94eV9odHRwX3ZlcnNpb24gMS4xOwogICAgICAgIHByb3h5X3NldF9oZWFkZXIgSG9zdCAkaG9zdDsKICAgICAgICBwcm94eV9zZXRfaGVhZGVyIFgtUmVhbC1JUCAkcmVtb3RlX2FkZHI7CiAgICAgICAgcHJveHlfc2V0X2hlYWRlciBYLUZvcndhcmRlZC1Gb3IgJHByb3h5X2FkZF94X2ZvcndhcmRlZF9mb3I7CiAgICAgICAgcHJveHlfc2V0X2hlYWRlciBYLUZvcndhcmRlZC1Qcm90byAkc2NoZW1lOwogICAgICAgIHByb3h5X3NldF9oZWFkZXIgVXBncmFkZSAkaHR0cF91cGdyYWRlOwogICAgICAgIHByb3h5X3NldF9oZWFkZXIgQ29ubmVjdGlvbiAidXBncmFkZSI7CiAgICAgICAgcHJveHlfY29ubmVjdF90aW1lb3V0IDYwczsKICAgICAgICBwcm94eV9zZW5kX3RpbWVvdXQgMzYwMHM7CiAgICAgICAgcHJveHlfcmVhZF90aW1lb3V0IDM2MDBzOwogICAgfQoKICAgICMg5YmN56uv5Li6IGhhc2gg6Lev55Sx77yMYWxpYXMg55u05o6l5pig5bCE6Z2Z5oCB55uu5b2V5Y2z5Y+v77yb6YG/5YWNIGFsaWFzICsgdHJ5X2ZpbGVzIOeahOi3r+W+hOatp+S5iQogICAgbG9jYXRpb24gXn4gL2E3S3A5UW0yLyB7CiAgICAgICAgYWxpYXMgL29wdC9wYW5lbC1nby91aS87CiAgICB9CgogICAgIyDlhbbku5bot6/lvoTkuIDlvosgNDA077yM5LiN5pq06Zyy6Z2i5p2/5a2Y5ZyoCiAgICBsb2NhdGlvbiAvIHsKICAgICAgICByZXR1cm4gNDA0OwogICAgfQoKICAgIGd6aXAgb247CiAgICBnemlwX3R5cGVzIHRleHQvcGxhaW4gdGV4dC9jc3MgYXBwbGljYXRpb24vanNvbiBhcHBsaWNhdGlvbi9qYXZhc2NyaXB0IHRleHQveG1sIGFwcGxpY2F0aW9uL3htbCBpbWFnZS9zdmcreG1sIGltYWdlL3dlYnA7Cn0K
+# 面板本体由 install.sh 自动配置 Nginx 入口（随机 5 位数字端口 + 8 位安全入口）。
+# 本文件仅作为手动配置参考；请将 PANEL_PORT / PANEL_ENTRY 替换为 /opt/panel-go/data/panel.env 中的实际值。
+# 前端使用相对资源路径，运行时从 location.pathname 识别入口前缀，无需重新打包。
+server {
+    listen 38271 default_server;          # 示例：实际为随机 5 位数字端口
+    server_name _;
+    root /opt/panel-go/ui;
+    index index.html;
+
+    # 示例入口 a7Kp9Qm2（8 位字母数字，实际见 panel.env 的 PANEL_ENTRY）
+    location = /a7Kp9Qm2 {
+        return 302 /a7Kp9Qm2/;
+    }
+
+    location ^~ /a7Kp9Qm2/api/ {
+        proxy_pass http://127.0.0.1:8777/api/;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_connect_timeout 60s;
+        proxy_send_timeout 3600s;
+        proxy_read_timeout 3600s;
+    }
+
+    # 前端为 hash 路由，alias 直接映射静态目录即可；避免 alias + try_files 的路径歧义
+    location ^~ /a7Kp9Qm2/ {
+        alias /opt/panel-go/ui/;
+    }
+
+    # 其他路径一律 404，不暴露面板存在
+    location / {
+        return 404;
+    }
+
+    gzip on;
+    gzip_types text/plain text/css application/json application/javascript text/xml application/xml image/svg+xml image/webp;
+}

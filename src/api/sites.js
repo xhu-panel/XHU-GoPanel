@@ -1,1 +1,384 @@
-aW1wb3J0IHsgYXBpVXJsLCBkZWxheSwgcmVxdWVzdCwgVVNFX01PQ0sgfSBmcm9tICcuL2NsaWVudCcKaW1wb3J0IHsgY3JlYXRlRW1wdHlTaXRlQ29uZmlnIH0gZnJvbSAnLi9jb250cmFjdHMnCgpjb25zdCBEQVkgPSA4NjQwMDAwMApjb25zdCBub3cgPSBEYXRlLm5vdygpCgpsZXQgbW9ja1NpdGVzID0gWwogIHsKICAgIGlkOiAxLAogICAgbmFtZTogJ+S4u+ermemXqOaItycsCiAgICBkb21haW5zOiBbJ3d3dy5leGFtcGxlLmNvbScsICdleGFtcGxlLmNvbSddLAogICAgcm9vdDogJy93d3cvd3d3cm9vdC9leGFtcGxlLmNvbScsCiAgICBydW50aW1lOiAncGhwJywKICAgIHJ1bnRpbWVWZXJzaW9uOiAnOC4yJywKICAgIHByb3h5VGFyZ2V0OiAnJywKICAgIHNzbDogdHJ1ZSwKICAgIHNzbEV4cGlyZUF0OiBub3cgKyA4MiAqIERBWSwKICAgIHN0YXR1czogJ3J1bm5pbmcnLAogICAgZW5hYmxlZDogdHJ1ZSwKICAgIGV4cGlyZUF0OiBub3cgKyAxODAgKiBEQVksCiAgICBjcmVhdGVkQXQ6IG5vdyAtIDEyMCAqIERBWSwKICAgIHJlbWFyazogJ+S4u+S4muWKoeermeeCuScKICB9LAogIHsKICAgIGlkOiAyLAogICAgbmFtZTogJ+euoeeQhuWQjuWPsCcsCiAgICBkb21haW5zOiBbJ2FkbWluLmV4YW1wbGUuY29tJ10sCiAgICByb290OiAnL3d3dy93d3dyb290L2FkbWluLmV4YW1wbGUuY29tJywKICAgIHJ1bnRpbWU6ICdub2RlJywKICAgIHJ1bnRpbWVWZXJzaW9uOiAnMjAnLAogICAgcHJveHlUYXJnZXQ6ICcnLAogICAgc3NsOiB0cnVlLAogICAgc3NsRXhwaXJlQXQ6IG5vdyArIDQ1ICogREFZLAogICAgc3RhdHVzOiAncnVubmluZycsCiAgICBlbmFibGVkOiB0cnVlLAogICAgZXhwaXJlQXQ6IG5vdyArIDE4MCAqIERBWSwKICAgIGNyZWF0ZWRBdDogbm93IC0gOTAgKiBEQVksCiAgICByZW1hcms6ICdOb2RlIEFQSSDmnI3liqEnCiAgfSwKICB7CiAgICBpZDogMywKICAgIG5hbWU6ICflrqLmiLfmoYjkvovnq5knLAogICAgZG9tYWluczogWydjYXNlLmV4YW1wbGUuY29tJ10sCiAgICByb290OiAnL3d3dy93d3dyb290L2Nhc2UuZXhhbXBsZS5jb20nLAogICAgcnVudGltZTogJ3N0YXRpYycsCiAgICBydW50aW1lVmVyc2lvbjogJycsCiAgICBwcm94eVRhcmdldDogJycsCiAgICBzc2w6IGZhbHNlLAogICAgc3NsRXhwaXJlQXQ6IG51bGwsCiAgICBzdGF0dXM6ICdydW5uaW5nJywKICAgIGVuYWJsZWQ6IHRydWUsCiAgICBleHBpcmVBdDogbm93ICsgNjAgKiBEQVksCiAgICBjcmVhdGVkQXQ6IG5vdyAtIDQ1ICogREFZLAogICAgcmVtYXJrOiAnJwogIH0sCiAgewogICAgaWQ6IDQsCiAgICBuYW1lOiAn5paH5qGj5Lit5b+DJywKICAgIGRvbWFpbnM6IFsnZG9jcy5leGFtcGxlLmNvbSddLAogICAgcm9vdDogJy93d3cvd3d3cm9vdC9kb2NzLmV4YW1wbGUuY29tJywKICAgIHJ1bnRpbWU6ICdwcm94eScsCiAgICBydW50aW1lVmVyc2lvbjogJycsCiAgICBwcm94eVRhcmdldDogJ2h0dHA6Ly8xMjcuMC4wLjE6ODA4OCcsCiAgICBzc2w6IHRydWUsCiAgICBzc2xFeHBpcmVBdDogbm93ICsgMjAgKiBEQVksCiAgICBzdGF0dXM6ICdydW5uaW5nJywKICAgIGVuYWJsZWQ6IHRydWUsCiAgICBleHBpcmVBdDogbm93ICsgMzAgKiBEQVksCiAgICBjcmVhdGVkQXQ6IG5vdyAtIDMwICogREFZLAogICAgcmVtYXJrOiAn5Y+N5ZCR5Luj55CG5Yiw5YaF6YOo5pyN5YqhJwogIH0sCiAgewogICAgaWQ6IDUsCiAgICBuYW1lOiAn5pen54mI5ZWG5Z+OJywKICAgIGRvbWFpbnM6IFsnc2hvcC1vbGQuZXhhbXBsZS5jb20nXSwKICAgIHJvb3Q6ICcvd3d3L3d3d3Jvb3Qvc2hvcC1vbGQuZXhhbXBsZS5jb20nLAogICAgcnVudGltZTogJ3BocCcsCiAgICBydW50aW1lVmVyc2lvbjogJzcuNCcsCiAgICBwcm94eVRhcmdldDogJycsCiAgICBzc2w6IGZhbHNlLAogICAgc3NsRXhwaXJlQXQ6IG51bGwsCiAgICBzdGF0dXM6ICdzdG9wcGVkJywKICAgIGVuYWJsZWQ6IGZhbHNlLAogICAgZXhwaXJlQXQ6IG5vdyArIDEyICogREFZLAogICAgY3JlYXRlZEF0OiBub3cgLSAyMDAgKiBEQVksCiAgICByZW1hcms6ICfnrYnlvoXov4Hnp7snCiAgfSwKICB7CiAgICBpZDogNiwKICAgIG5hbWU6ICfmtLvliqjokL3lnLDpobUnLAogICAgZG9tYWluczogWydwcm9tby5leGFtcGxlLmNvbSddLAogICAgcm9vdDogJy93d3cvd3d3cm9vdC9wcm9tby5leGFtcGxlLmNvbScsCiAgICBydW50aW1lOiAnc3RhdGljJywKICAgIHJ1bnRpbWVWZXJzaW9uOiAnJywKICAgIHByb3h5VGFyZ2V0OiAnJywKICAgIHNzbDogZmFsc2UsCiAgICBzc2xFeHBpcmVBdDogbnVsbCwKICAgIHN0YXR1czogJ2V4cGlyZWQnLAogICAgZW5hYmxlZDogZmFsc2UsCiAgICBleHBpcmVBdDogbm93IC0gMyAqIERBWSwKICAgIGNyZWF0ZWRBdDogbm93IC0gMTAwICogREFZLAogICAgcmVtYXJrOiAn56uZ54K55bey5Yiw5pyf77yM562J5b6F57ut6LS55oiW5aSH5Lu9JwogIH0KXQoKY29uc3QgbW9ja0NvbmZpZ3MgPSBuZXcgTWFwKCkKCmZ1bmN0aW9uIGNsb25lKHYpIHsKICByZXR1cm4gSlNPTi5wYXJzZShKU09OLnN0cmluZ2lmeSh2KSkKfQoKLyoqIOWIl+ihqO+8mkdFVCAvYXBpL3NpdGVzP3E9JnN0YXR1cz0mcnVudGltZT0gKi8KZXhwb3J0IGFzeW5jIGZ1bmN0aW9uIGZldGNoU2l0ZXMocGFyYW1zID0ge30pIHsKICBpZiAoIVVTRV9NT0NLKSByZXR1cm4gcmVxdWVzdCgnR0VUJywgJy9zaXRlcycsIHBhcmFtcykKICBhd2FpdCBkZWxheSgpCiAgbGV0IGl0ZW1zID0gY2xvbmUobW9ja1NpdGVzKQogIGNvbnN0IHEgPSAocGFyYW1zLnEgfHwgJycpLnRyaW0oKS50b0xvd2VyQ2FzZSgpCiAgaWYgKHEpIHsKICAgIGl0ZW1zID0gaXRlbXMuZmlsdGVyKChzKSA9PgogICAgICBzLm5hbWUudG9Mb3dlckNhc2UoKS5pbmNsdWRlcyhxKSB8fAogICAgICBzLmRvbWFpbnMuc29tZSgoZCkgPT4gZC50b0xvd2VyQ2FzZSgpLmluY2x1ZGVzKHEpKQogICAgKQogIH0KICBpZiAocGFyYW1zLnN0YXR1cyAmJiBwYXJhbXMuc3RhdHVzICE9PSAnYWxsJykgewogICAgaXRlbXMgPSBpdGVtcy5maWx0ZXIoKHMpID0+IHMuc3RhdHVzID09PSBwYXJhbXMuc3RhdHVzKQogIH0KICBpZiAocGFyYW1zLnJ1bnRpbWUgJiYgcGFyYW1zLnJ1bnRpbWUgIT09ICdhbGwnKSB7CiAgICBpdGVtcyA9IGl0ZW1zLmZpbHRlcigocykgPT4gcy5ydW50aW1lID09PSBwYXJhbXMucnVudGltZSkKICB9CiAgcmV0dXJuIHsgaXRlbXMsIHRvdGFsOiBpdGVtcy5sZW5ndGggfQp9CgovKiog57uf6K6h77yaR0VUIC9hcGkvc2l0ZXMvc3RhdHVzICovCmV4cG9ydCBhc3luYyBmdW5jdGlvbiBmZXRjaFNpdGVTdGF0dXMoKSB7CiAgaWYgKCFVU0VfTU9DSykgcmV0dXJuIHJlcXVlc3QoJ0dFVCcsICcvc2l0ZXMvc3RhdHVzJykKICBhd2FpdCBkZWxheSg4MCkKICByZXR1cm4gewogICAgdG90YWw6IG1vY2tTaXRlcy5sZW5ndGgsCiAgICBydW5uaW5nOiBtb2NrU2l0ZXMuZmlsdGVyKChzKSA9PiBzLnN0YXR1cyA9PT0gJ3J1bm5pbmcnKS5sZW5ndGgsCiAgICBzdG9wcGVkOiBtb2NrU2l0ZXMuZmlsdGVyKChzKSA9PiBzLnN0YXR1cyA9PT0gJ3N0b3BwZWQnKS5sZW5ndGgsCiAgICBleHBpcmVkOiBtb2NrU2l0ZXMuZmlsdGVyKChzKSA9PiBzLnN0YXR1cyA9PT0gJ2V4cGlyZWQnKS5sZW5ndGgKICB9Cn0KCi8qKiDmlrDlu7rvvJpQT1NUIC9hcGkvc2l0ZXMgKi8KZXhwb3J0IGFzeW5jIGZ1bmN0aW9uIGNyZWF0ZVNpdGUocGF5bG9hZCkgewogIGlmICghVVNFX01PQ0spIHJldHVybiByZXF1ZXN0KCdQT1NUJywgJy9zaXRlcycsIHBheWxvYWQpCiAgYXdhaXQgZGVsYXkoKQogIGNvbnN0IHNpdGUgPSB7CiAgICBpZDogTWF0aC5tYXgoMCwgLi4ubW9ja1NpdGVzLm1hcCgocykgPT4gcy5pZCkpICsgMSwKICAgIC4uLmNsb25lKHBheWxvYWQpLAogICAgZG9tYWluczogcGF5bG9hZC5kb21haW5zLmZpbHRlcihCb29sZWFuKSwKICAgIHNzbDogISFwYXlsb2FkLnNzbCwKICAgIHNzbEV4cGlyZUF0OiBwYXlsb2FkLnNzbCA/IERhdGUubm93KCkgKyA5MCAqIERBWSA6IG51bGwsCiAgICBzdGF0dXM6ICdzdG9wcGVkJywKICAgIGVuYWJsZWQ6IGZhbHNlLAogICAgZXhwaXJlQXQ6IG51bGwsCiAgICBjcmVhdGVkQXQ6IERhdGUubm93KCksCiAgICByZW1hcms6IHBheWxvYWQucmVtYXJrIHx8ICcnCiAgfQogIG1vY2tTaXRlcy51bnNoaWZ0KHNpdGUpCiAgcmV0dXJuIHNpdGUKfQoKLyoqIOS/ruaUue+8mlBVVCAvYXBpL3NpdGVzLzppZCAqLwpleHBvcnQgYXN5bmMgZnVuY3Rpb24gdXBkYXRlU2l0ZShpZCwgcGF5bG9hZCkgewogIGlmICghVVNFX01PQ0spIHJldHVybiByZXF1ZXN0KCdQVVQnLCBgL3NpdGVzLyR7aWR9YCwgcGF5bG9hZCkKICBhd2FpdCBkZWxheSgpCiAgY29uc3QgaWR4ID0gbW9ja1NpdGVzLmZpbmRJbmRleCgocykgPT4gcy5pZCA9PT0gaWQpCiAgaWYgKGlkeCA8IDApIHRocm93IG5ldyBFcnJvcign56uZ54K55LiN5a2Y5ZyoJykKICBtb2NrU2l0ZXNbaWR4XSA9IHsKICAgIC4uLm1vY2tTaXRlc1tpZHhdLAogICAgLi4uY2xvbmUocGF5bG9hZCksCiAgICBkb21haW5zOiBwYXlsb2FkLmRvbWFpbnMuZmlsdGVyKEJvb2xlYW4pCiAgfQogIHJldHVybiBjbG9uZShtb2NrU2l0ZXNbaWR4XSkKfQoKLyoqIOWIoOmZpO+8mkRFTEVURSAvYXBpL3NpdGVzLzppZCAqLwpleHBvcnQgYXN5bmMgZnVuY3Rpb24gZGVsZXRlU2l0ZShpZCkgewogIGlmICghVVNFX01PQ0spIHJldHVybiByZXF1ZXN0KCdERUxFVEUnLCBgL3NpdGVzLyR7aWR9YCkKICBhd2FpdCBkZWxheSgpCiAgbW9ja1NpdGVzID0gbW9ja1NpdGVzLmZpbHRlcigocykgPT4gcy5pZCAhPT0gaWQpCiAgbW9ja0NvbmZpZ3MuZGVsZXRlKGlkKQogIHJldHVybiB0cnVlCn0KCi8qKiDlkK/lgZzvvJpQT1NUIC9hcGkvc2l0ZXMvOmlkL3RvZ2dsZSAqLwpleHBvcnQgYXN5bmMgZnVuY3Rpb24gdG9nZ2xlU2l0ZShpZCwgZW5hYmxlZCkgewogIGlmICghVVNFX01PQ0spIHJldHVybiByZXF1ZXN0KCdQT1NUJywgYC9zaXRlcy8ke2lkfS90b2dnbGVgLCB7IGVuYWJsZWQgfSkKICBhd2FpdCBkZWxheSgpCiAgY29uc3Qgc2l0ZSA9IG1vY2tTaXRlcy5maW5kKChzKSA9PiBzLmlkID09PSBpZCkKICBpZiAoIXNpdGUpIHRocm93IG5ldyBFcnJvcign56uZ54K55LiN5a2Y5ZyoJykKICBpZiAoc2l0ZS5zdGF0dXMgPT09ICdleHBpcmVkJykgdGhyb3cgbmV3IEVycm9yKCfnq5nngrnlt7LliLDmnJ/vvIzml6Dms5XlkK/liqgnKQogIHNpdGUuZW5hYmxlZCA9IGVuYWJsZWQKICBzaXRlLnN0YXR1cyA9IGVuYWJsZWQgPyAncnVubmluZycgOiAnc3RvcHBlZCcKICByZXR1cm4gY2xvbmUoc2l0ZSkKfQoKLyoqIOermeeCuemFjee9ru+8mkdFVCAvYXBpL3NpdGVzLzppZC9jb25maWcgKi8KZXhwb3J0IGFzeW5jIGZ1bmN0aW9uIGZldGNoU2l0ZUNvbmZpZyhpZCkgewogIGlmICghVVNFX01PQ0spIHJldHVybiByZXF1ZXN0KCdHRVQnLCBgL3NpdGVzLyR7aWR9L2NvbmZpZ2ApCiAgYXdhaXQgZGVsYXkoMTIwKQogIGlmICghbW9ja0NvbmZpZ3MuaGFzKGlkKSkgbW9ja0NvbmZpZ3Muc2V0KGlkLCBjcmVhdGVFbXB0eVNpdGVDb25maWcoKSkKICByZXR1cm4gY2xvbmUobW9ja0NvbmZpZ3MuZ2V0KGlkKSkKfQoKLyoqIOS/neWtmOmFjee9ru+8mlBVVCAvYXBpL3NpdGVzLzppZC9jb25maWcgKi8KZXhwb3J0IGFzeW5jIGZ1bmN0aW9uIHNhdmVTaXRlQ29uZmlnKGlkLCBwYXlsb2FkKSB7CiAgaWYgKCFVU0VfTU9DSykgcmV0dXJuIHJlcXVlc3QoJ1BVVCcsIGAvc2l0ZXMvJHtpZH0vY29uZmlnYCwgcGF5bG9hZCkKICBhd2FpdCBkZWxheSgxNTApCiAgbW9ja0NvbmZpZ3Muc2V0KGlkLCBjbG9uZShwYXlsb2FkKSkKICByZXR1cm4gY2xvbmUocGF5bG9hZCkKfQoKLyoqIOivu+WPluWujOaVtCBOZ2lueCDphY3nva7vvJpHRVQgL2FwaS9zaXRlcy86aWQvbmdpbnggKi8KZXhwb3J0IGZ1bmN0aW9uIGZldGNoU2l0ZU5naW54KGlkKSB7CiAgcmV0dXJuIHJlcXVlc3QoJ0dFVCcsIGAvc2l0ZXMvJHtpZH0vbmdpbnhgKQp9CgovKiog5L+d5a2Y5a6M5pW0IE5naW54IOmFjee9ru+8mlBVVCAvYXBpL3NpdGVzLzppZC9uZ2lueCAqLwpleHBvcnQgZnVuY3Rpb24gc2F2ZVNpdGVOZ2lueChpZCwgY29udGVudCkgewogIHJldHVybiByZXF1ZXN0KCdQVVQnLCBgL3NpdGVzLyR7aWR9L25naW54YCwgeyBjb250ZW50IH0pCn0KCi8qKiDph43lkK/nq5nngrnmnI3liqHvvJpQT1NUIC9hcGkvc2l0ZXMvOmlkL3Jlc3RhcnQgKi8KZXhwb3J0IGZ1bmN0aW9uIHJlc3RhcnRTaXRlKGlkKSB7CiAgcmV0dXJuIHJlcXVlc3QoJ1BPU1QnLCBgL3NpdGVzLyR7aWR9L3Jlc3RhcnRgKQp9CgovKiog6K+75Y+W56uZ54K55pel5b+X77yaR0VUIC9hcGkvc2l0ZXMvOmlkL2xvZ3M/dHlwZT1hY2Nlc3N8ZXJyb3IgKi8KZXhwb3J0IGZ1bmN0aW9uIGZldGNoU2l0ZUxvZ3MoaWQsIHR5cGUgPSAnYWNjZXNzJykgewogIHJldHVybiByZXF1ZXN0KCdHRVQnLCBgL3NpdGVzLyR7aWR9L2xvZ3NgLCB7IHR5cGUgfSkKfQoKLyoqIFdlYiDmnI3liqHlmajmo4DmtYvvvJpHRVQgL2FwaS9zaXRlcy93ZWJzZXJ2ZXIgKi8KZXhwb3J0IGZ1bmN0aW9uIGZldGNoV2ViU2VydmVyKCkgewogIHJldHVybiByZXF1ZXN0KCdHRVQnLCAnL3NpdGVzL3dlYnNlcnZlcicpCn0KCi8qKiDmibnph4/mk43kvZzvvJpQT1NUIC9hcGkvc2l0ZXMvYmF0Y2ggKi8KZXhwb3J0IGZ1bmN0aW9uIGJhdGNoU2l0ZXMoYWN0aW9uLCBpZHMpIHsKICByZXR1cm4gcmVxdWVzdCgnUE9TVCcsICcvc2l0ZXMvYmF0Y2gnLCB7IGFjdGlvbiwgaWRzIH0pCn0KCi8qKiDlpIfku73liJfooajvvJpHRVQgL2FwaS9zaXRlcy86aWQvYmFja3VwcyAqLwpleHBvcnQgZnVuY3Rpb24gZmV0Y2hTaXRlQmFja3VwcyhpZCkgewogIHJldHVybiByZXF1ZXN0KCdHRVQnLCBgL3NpdGVzLyR7aWR9L2JhY2t1cHNgKQp9CgovKiog5Yib5bu65aSH5Lu977yaUE9TVCAvYXBpL3NpdGVzLzppZC9iYWNrdXBzICovCmV4cG9ydCBmdW5jdGlvbiBjcmVhdGVTaXRlQmFja3VwKGlkKSB7CiAgcmV0dXJuIHJlcXVlc3QoJ1BPU1QnLCBgL3NpdGVzLyR7aWR9L2JhY2t1cHNgLCB7fSkKfQoKLyoqIOaBouWkjeWkh+S7ve+8mlBPU1QgL2FwaS9zaXRlcy86aWQvcmVzdG9yZSAqLwpleHBvcnQgZnVuY3Rpb24gcmVzdG9yZVNpdGVCYWNrdXAoaWQsIGZpbGUpIHsKICByZXR1cm4gcmVxdWVzdCgnUE9TVCcsIGAvc2l0ZXMvJHtpZH0vcmVzdG9yZWAsIHsgZmlsZSB9KQp9CgovKiog5ZCO56uv5om56YeP5bu656uZ77yaUE9TVCAvYXBpL3NpdGVzL2JhdGNoLWNyZWF0ZSAqLwpleHBvcnQgZnVuY3Rpb24gYmF0Y2hDcmVhdGVTaXRlcyh0ZXh0LCByZXdyaXRlID0gJycpIHsKICByZXR1cm4gcmVxdWVzdCgnUE9TVCcsICcvc2l0ZXMvYmF0Y2gtY3JlYXRlJywgeyB0ZXh0LCByZXdyaXRlIH0pCn0KCi8qKiDpq5jnuqforr7nva7vvJpHRVQgL2FwaS9zaXRlcy9nbG9iYWxzICovCmV4cG9ydCBmdW5jdGlvbiBmZXRjaFNpdGVHbG9iYWxzKCkgewogIHJldHVybiByZXF1ZXN0KCdHRVQnLCAnL3NpdGVzL2dsb2JhbHMnKQp9CgovKiog5L+d5a2Y6auY57qn6K6+572u77yaUFVUIC9hcGkvc2l0ZXMvZ2xvYmFscyAqLwpleHBvcnQgZnVuY3Rpb24gc2F2ZVNpdGVHbG9iYWxzKHBheWxvYWQpIHsKICByZXR1cm4gcmVxdWVzdCgnUFVUJywgJy9zaXRlcy9nbG9iYWxzJywgcGF5bG9hZCkKfQoKLyoqIOi/kOihjOeOr+Wig+WIl+ihqO+8mkdFVCAvYXBpL3NpdGVzL3J1bnRpbWVzICovCmV4cG9ydCBmdW5jdGlvbiBmZXRjaFNpdGVSdW50aW1lcygpIHsKICByZXR1cm4gcmVxdWVzdCgnR0VUJywgJy9zaXRlcy9ydW50aW1lcycpCn0KCi8qKiDorr7nva7pu5jorqTov5DooYznjq/looPniYjmnKwgKi8KZXhwb3J0IGZ1bmN0aW9uIHNldERlZmF1bHRSdW50aW1lKGtpbmQsIHZlcnNpb24pIHsKICByZXR1cm4gcmVxdWVzdCgnUE9TVCcsICcvc2l0ZXMvcnVudGltZXMvZGVmYXVsdCcsIHsga2luZCwgdmVyc2lvbiB9KQp9CgovKiog5Yib5bu6IFB5dGhvbiDomZrmi5/njq/looMgKi8KZXhwb3J0IGZ1bmN0aW9uIGNyZWF0ZVZlbnYobmFtZSwgcGFja2FnZXMgPSAnJykgewogIHJldHVybiByZXF1ZXN0KCdQT1NUJywgJy9zaXRlcy9ydW50aW1lcy92ZW52JywgeyBuYW1lLCBwYWNrYWdlcyB9KQp9CgovKiog5Yig6ZmkIFB5dGhvbiDomZrmi5/njq/looMgKi8KZXhwb3J0IGZ1bmN0aW9uIHJlbW92ZVZlbnYobmFtZSkgewogIHJldHVybiByZXF1ZXN0KCdERUxFVEUnLCAnL3NpdGVzL3J1bnRpbWVzL3ZlbnY/bmFtZT0nICsgZW5jb2RlVVJJQ29tcG9uZW50KG5hbWUpKQp9CgovKiog6K+75Y+W5a655Zmo5bey5Y+R5biD56uv5Y+jICovCmV4cG9ydCBmdW5jdGlvbiBmZXRjaENvbnRhaW5lcnMoKSB7CiAgcmV0dXJuIHJlcXVlc3QoJ0dFVCcsICcvc2l0ZXMvY29udGFpbmVycycpCn0KCi8qKiDpg6jnvbIgU1NMIOivgeS5piAqLwpleHBvcnQgZnVuY3Rpb24gc2F2ZVNpdGVDZXJ0KGlkLCBwYXlsb2FkKSB7CiAgcmV0dXJuIHJlcXVlc3QoJ1BPU1QnLCBgL3NpdGVzLyR7aWR9L2NlcnRgLCBwYXlsb2FkKQp9CgovKiog56uZ54K56K6+572u6IGa5ZCI5pWw5o2u77yI5piG5LuRIFNpdGVDb25mTW9kYWzvvIkgKi8KZXhwb3J0IGZ1bmN0aW9uIGZldGNoU2l0ZVNldHRpbmdzKGlkKSB7CiAgcmV0dXJuIHJlcXVlc3QoJ0dFVCcsIGAvc2l0ZXMvJHtpZH0vc2V0dGluZ3NgKQp9CgovKiog5YiH5o2iIFBIUCDniYjmnKwgLyDnuq/pnZnmgIEgLyDoh6rlrprkuYkgRlBNICovCmV4cG9ydCBmdW5jdGlvbiBzYXZlU2l0ZVBIUFZlcnNpb24oaWQsIHBheWxvYWQpIHsKICByZXR1cm4gcmVxdWVzdCgnUE9TVCcsIGAvc2l0ZXMvJHtpZH0vcGhwLXZlcnNpb25gLCBwYXlsb2FkKQp9CgovKiog5omn6KGMIENvbXBvc2VyIOWRveS7pCAqLwpleHBvcnQgZnVuY3Rpb24gcnVuU2l0ZUNvbXBvc2VyKGlkLCBwYXlsb2FkKSB7CiAgcmV0dXJuIHJlcXVlc3QoJ1BPU1QnLCBgL3NpdGVzLyR7aWR9L2NvbXBvc2VyYCwgcGF5bG9hZCkKfQoKLyoqIOmhueebruacjeWKoeWQr+WBnOmHjeWQryAvIOaYoOWwhCAqLwpleHBvcnQgZnVuY3Rpb24gc2l0ZVByb2plY3RBY3Rpb24oaWQsIGFjdGlvbikgewogIHJldHVybiByZXF1ZXN0KCdQT1NUJywgYC9zaXRlcy8ke2lkfS9wcm9qZWN0LWFjdGlvbmAsIHsgYWN0aW9uIH0pCn0KCi8qKiDlronoo4Xpobnnm67kvp3otZYgKi8KZXhwb3J0IGZ1bmN0aW9uIGluc3RhbGxTaXRlUHJvamVjdERlcHMoaWQpIHsKICByZXR1cm4gcmVxdWVzdCgnUE9TVCcsIGAvc2l0ZXMvJHtpZH0vcHJvamVjdC1kZXBzYCwge30pCn0KCi8qKiBTU0wg6K+B5Lmm5ZOB54mM5YiX6KGoICovCmV4cG9ydCBmdW5jdGlvbiBmZXRjaFNTTEJyYW5kcygpIHsKICByZXR1cm4gcmVxdWVzdCgnR0VUJywgJy9zc2wvYnJhbmRzJykKfQoKLyoqIFNTTCDor4HkuablpLkgKi8KZXhwb3J0IGZ1bmN0aW9uIGZldGNoU1NMQ2VydHMoKSB7CiAgcmV0dXJuIHJlcXVlc3QoJ0dFVCcsICcvc3NsL2NlcnRzJykKfQoKLyoqIOWfn+WQjeiHquajgO+8iEROUyDop6PmnpAgLyA4MCDnq6/lj6PvvIkgKi8KZXhwb3J0IGZ1bmN0aW9uIHNzbFNlbGZDaGVjayhkb21haW4pIHsKICByZXR1cm4gcmVxdWVzdCgnR0VUJywgJy9zc2wvY2hlY2snLCB7IGRvbWFpbiB9KQp9CgovKiog55Sz6K+35YWN6LS56K+B5Lmm77yISFRUUC0wMSDlkIzmraXnrb7lj5EgLyBETlMtMDEg6L+U5ZueIFRYVCDorrDlvZXvvIkgKi8KZXhwb3J0IGZ1bmN0aW9uIGFwcGx5RnJlZVNTTChpZCwgcGF5bG9hZCkgewogIHJldHVybiByZXF1ZXN0KCdQT1NUJywgYC9zaXRlcy8ke2lkfS9zc2wvYXBwbHlgLCBwYXlsb2FkKQp9CgovKiog5a6M5oiQ5omL5YqoIEROUyBUWFQg6aqM6K+B5bm2562+5Y+RICovCmV4cG9ydCBmdW5jdGlvbiB2ZXJpZnlTU0xETlMoaWQpIHsKICByZXR1cm4gcmVxdWVzdCgnUE9TVCcsIGAvc2l0ZXMvJHtpZH0vc3NsL2Rucy12ZXJpZnlgLCB7fSkKfQoKLyoqIOe7reiuouermeeCueivgeS5piAqLwpleHBvcnQgZnVuY3Rpb24gcmVuZXdTaXRlU1NMKGlkKSB7CiAgcmV0dXJuIHJlcXVlc3QoJ1BPU1QnLCBgL3NpdGVzLyR7aWR9L3NzbC9yZW5ld2AsIHt9KQp9CgovKiog55Sz6K+35ZWG55So6K+B5Lmm77yI55Sf5oiQIENTUiDkuI7lvoXnrb7lj5Hlt6XljZXvvIkgKi8KZXhwb3J0IGZ1bmN0aW9uIGFwcGx5Q29tbWVyY2lhbFNTTChwYXlsb2FkKSB7CiAgcmV0dXJuIHJlcXVlc3QoJ1BPU1QnLCAnL3NzbC9jb21tZXJjaWFsJywgcGF5bG9hZCkKfQoKLyoqIOS7juivgeS5puWkuemDqOe9suWIsOermeeCuSAqLwpleHBvcnQgZnVuY3Rpb24gZGVwbG95U1NMQ2VydChjZXJ0SWQsIHNpdGVJZCkgewogIHJldHVybiByZXF1ZXN0KCdQT1NUJywgYC9zc2wvY2VydHMvJHtjZXJ0SWR9L2RlcGxveWAsIHsgc2l0ZUlkIH0pCn0KCi8qKiDliKDpmaTor4HkuablpLnorrDlvZUgKi8KZXhwb3J0IGZ1bmN0aW9uIGRlbGV0ZVNTTENlcnQoY2VydElkKSB7CiAgcmV0dXJuIHJlcXVlc3QoJ0RFTEVURScsICcvc3NsL2NlcnRzJywgeyBpZDogY2VydElkIH0pCn0KCi8qKiDor4Hkuabmlofku7bkuIvovb3lnLDlnYAgKi8KZXhwb3J0IGZ1bmN0aW9uIHNzbENlcnREb3dubG9hZFVybChjZXJ0SWQsIHR5cGUgPSAnY2VydCcpIHsKICByZXR1cm4gYXBpVXJsKGAvc3NsL2NlcnRzLyR7Y2VydElkfS9kb3dubG9hZD90eXBlPSR7dHlwZX1gKQp9CgovKiog5pyN5Yqh5Zmo55uu5b2V5rWP6KeI77yI572R56uZ55uu5b2VIC8g6L+Q6KGM55uu5b2V6YCJ5oup77yJICovCmV4cG9ydCBmdW5jdGlvbiBmZXRjaERpckJyb3dzZXIocGFyYW1zID0ge30pIHsKICByZXR1cm4gcmVxdWVzdCgnR0VUJywgJy9zaXRlcy9kaXItYnJvd3NlcicsIHBhcmFtcykKfQo=
+import { apiUrl, delay, request, USE_MOCK } from './client'
+import { createEmptySiteConfig } from './contracts'
+
+const DAY = 86400000
+const now = Date.now()
+
+let mockSites = [
+  {
+    id: 1,
+    name: '主站门户',
+    domains: ['www.example.com', 'example.com'],
+    root: '/www/wwwroot/example.com',
+    runtime: 'php',
+    runtimeVersion: '8.2',
+    proxyTarget: '',
+    ssl: true,
+    sslExpireAt: now + 82 * DAY,
+    status: 'running',
+    enabled: true,
+    expireAt: now + 180 * DAY,
+    createdAt: now - 120 * DAY,
+    remark: '主业务站点'
+  },
+  {
+    id: 2,
+    name: '管理后台',
+    domains: ['admin.example.com'],
+    root: '/www/wwwroot/admin.example.com',
+    runtime: 'node',
+    runtimeVersion: '20',
+    proxyTarget: '',
+    ssl: true,
+    sslExpireAt: now + 45 * DAY,
+    status: 'running',
+    enabled: true,
+    expireAt: now + 180 * DAY,
+    createdAt: now - 90 * DAY,
+    remark: 'Node API 服务'
+  },
+  {
+    id: 3,
+    name: '客户案例站',
+    domains: ['case.example.com'],
+    root: '/www/wwwroot/case.example.com',
+    runtime: 'static',
+    runtimeVersion: '',
+    proxyTarget: '',
+    ssl: false,
+    sslExpireAt: null,
+    status: 'running',
+    enabled: true,
+    expireAt: now + 60 * DAY,
+    createdAt: now - 45 * DAY,
+    remark: ''
+  },
+  {
+    id: 4,
+    name: '文档中心',
+    domains: ['docs.example.com'],
+    root: '/www/wwwroot/docs.example.com',
+    runtime: 'proxy',
+    runtimeVersion: '',
+    proxyTarget: 'http://127.0.0.1:8088',
+    ssl: true,
+    sslExpireAt: now + 20 * DAY,
+    status: 'running',
+    enabled: true,
+    expireAt: now + 30 * DAY,
+    createdAt: now - 30 * DAY,
+    remark: '反向代理到内部服务'
+  },
+  {
+    id: 5,
+    name: '旧版商城',
+    domains: ['shop-old.example.com'],
+    root: '/www/wwwroot/shop-old.example.com',
+    runtime: 'php',
+    runtimeVersion: '7.4',
+    proxyTarget: '',
+    ssl: false,
+    sslExpireAt: null,
+    status: 'stopped',
+    enabled: false,
+    expireAt: now + 12 * DAY,
+    createdAt: now - 200 * DAY,
+    remark: '等待迁移'
+  },
+  {
+    id: 6,
+    name: '活动落地页',
+    domains: ['promo.example.com'],
+    root: '/www/wwwroot/promo.example.com',
+    runtime: 'static',
+    runtimeVersion: '',
+    proxyTarget: '',
+    ssl: false,
+    sslExpireAt: null,
+    status: 'expired',
+    enabled: false,
+    expireAt: now - 3 * DAY,
+    createdAt: now - 100 * DAY,
+    remark: '站点已到期，等待续费或备份'
+  }
+]
+
+const mockConfigs = new Map()
+
+function clone(v) {
+  return JSON.parse(JSON.stringify(v))
+}
+
+/** 列表：GET /api/sites?q=&status=&runtime= */
+export async function fetchSites(params = {}) {
+  if (!USE_MOCK) return request('GET', '/sites', params)
+  await delay()
+  let items = clone(mockSites)
+  const q = (params.q || '').trim().toLowerCase()
+  if (q) {
+    items = items.filter((s) =>
+      s.name.toLowerCase().includes(q) ||
+      s.domains.some((d) => d.toLowerCase().includes(q))
+    )
+  }
+  if (params.status && params.status !== 'all') {
+    items = items.filter((s) => s.status === params.status)
+  }
+  if (params.runtime && params.runtime !== 'all') {
+    items = items.filter((s) => s.runtime === params.runtime)
+  }
+  return { items, total: items.length }
+}
+
+/** 统计：GET /api/sites/status */
+export async function fetchSiteStatus() {
+  if (!USE_MOCK) return request('GET', '/sites/status')
+  await delay(80)
+  return {
+    total: mockSites.length,
+    running: mockSites.filter((s) => s.status === 'running').length,
+    stopped: mockSites.filter((s) => s.status === 'stopped').length,
+    expired: mockSites.filter((s) => s.status === 'expired').length
+  }
+}
+
+/** 新建：POST /api/sites */
+export async function createSite(payload) {
+  if (!USE_MOCK) return request('POST', '/sites', payload)
+  await delay()
+  const site = {
+    id: Math.max(0, ...mockSites.map((s) => s.id)) + 1,
+    ...clone(payload),
+    domains: payload.domains.filter(Boolean),
+    ssl: !!payload.ssl,
+    sslExpireAt: payload.ssl ? Date.now() + 90 * DAY : null,
+    status: 'stopped',
+    enabled: false,
+    expireAt: null,
+    createdAt: Date.now(),
+    remark: payload.remark || ''
+  }
+  mockSites.unshift(site)
+  return site
+}
+
+/** 修改：PUT /api/sites/:id */
+export async function updateSite(id, payload) {
+  if (!USE_MOCK) return request('PUT', `/sites/${id}`, payload)
+  await delay()
+  const idx = mockSites.findIndex((s) => s.id === id)
+  if (idx < 0) throw new Error('站点不存在')
+  mockSites[idx] = {
+    ...mockSites[idx],
+    ...clone(payload),
+    domains: payload.domains.filter(Boolean)
+  }
+  return clone(mockSites[idx])
+}
+
+/** 删除：DELETE /api/sites/:id */
+export async function deleteSite(id) {
+  if (!USE_MOCK) return request('DELETE', `/sites/${id}`)
+  await delay()
+  mockSites = mockSites.filter((s) => s.id !== id)
+  mockConfigs.delete(id)
+  return true
+}
+
+/** 启停：POST /api/sites/:id/toggle */
+export async function toggleSite(id, enabled) {
+  if (!USE_MOCK) return request('POST', `/sites/${id}/toggle`, { enabled })
+  await delay()
+  const site = mockSites.find((s) => s.id === id)
+  if (!site) throw new Error('站点不存在')
+  if (site.status === 'expired') throw new Error('站点已到期，无法启动')
+  site.enabled = enabled
+  site.status = enabled ? 'running' : 'stopped'
+  return clone(site)
+}
+
+/** 站点配置：GET /api/sites/:id/config */
+export async function fetchSiteConfig(id) {
+  if (!USE_MOCK) return request('GET', `/sites/${id}/config`)
+  await delay(120)
+  if (!mockConfigs.has(id)) mockConfigs.set(id, createEmptySiteConfig())
+  return clone(mockConfigs.get(id))
+}
+
+/** 保存配置：PUT /api/sites/:id/config */
+export async function saveSiteConfig(id, payload) {
+  if (!USE_MOCK) return request('PUT', `/sites/${id}/config`, payload)
+  await delay(150)
+  mockConfigs.set(id, clone(payload))
+  return clone(payload)
+}
+
+/** 读取完整 Nginx 配置：GET /api/sites/:id/nginx */
+export function fetchSiteNginx(id) {
+  return request('GET', `/sites/${id}/nginx`)
+}
+
+/** 保存完整 Nginx 配置：PUT /api/sites/:id/nginx */
+export function saveSiteNginx(id, content) {
+  return request('PUT', `/sites/${id}/nginx`, { content })
+}
+
+/** 重启站点服务：POST /api/sites/:id/restart */
+export function restartSite(id) {
+  return request('POST', `/sites/${id}/restart`)
+}
+
+/** 读取站点日志：GET /api/sites/:id/logs?type=access|error */
+export function fetchSiteLogs(id, type = 'access') {
+  return request('GET', `/sites/${id}/logs`, { type })
+}
+
+/** Web 服务器检测：GET /api/sites/webserver */
+export function fetchWebServer() {
+  return request('GET', '/sites/webserver')
+}
+
+/** 批量操作：POST /api/sites/batch */
+export function batchSites(action, ids) {
+  return request('POST', '/sites/batch', { action, ids })
+}
+
+/** 备份列表：GET /api/sites/:id/backups */
+export function fetchSiteBackups(id) {
+  return request('GET', `/sites/${id}/backups`)
+}
+
+/** 创建备份：POST /api/sites/:id/backups */
+export function createSiteBackup(id) {
+  return request('POST', `/sites/${id}/backups`, {})
+}
+
+/** 恢复备份：POST /api/sites/:id/restore */
+export function restoreSiteBackup(id, file) {
+  return request('POST', `/sites/${id}/restore`, { file })
+}
+
+/** 后端批量建站：POST /api/sites/batch-create */
+export function batchCreateSites(text, rewrite = '') {
+  return request('POST', '/sites/batch-create', { text, rewrite })
+}
+
+/** 高级设置：GET /api/sites/globals */
+export function fetchSiteGlobals() {
+  return request('GET', '/sites/globals')
+}
+
+/** 保存高级设置：PUT /api/sites/globals */
+export function saveSiteGlobals(payload) {
+  return request('PUT', '/sites/globals', payload)
+}
+
+/** 运行环境列表：GET /api/sites/runtimes */
+export function fetchSiteRuntimes() {
+  return request('GET', '/sites/runtimes')
+}
+
+/** 设置默认运行环境版本 */
+export function setDefaultRuntime(kind, version) {
+  return request('POST', '/sites/runtimes/default', { kind, version })
+}
+
+/** 创建 Python 虚拟环境 */
+export function createVenv(name, packages = '') {
+  return request('POST', '/sites/runtimes/venv', { name, packages })
+}
+
+/** 删除 Python 虚拟环境 */
+export function removeVenv(name) {
+  return request('DELETE', '/sites/runtimes/venv?name=' + encodeURIComponent(name))
+}
+
+/** 读取容器已发布端口 */
+export function fetchContainers() {
+  return request('GET', '/sites/containers')
+}
+
+/** 部署 SSL 证书 */
+export function saveSiteCert(id, payload) {
+  return request('POST', `/sites/${id}/cert`, payload)
+}
+
+/** 站点设置聚合数据（昆仑 SiteConfModal） */
+export function fetchSiteSettings(id) {
+  return request('GET', `/sites/${id}/settings`)
+}
+
+/** 切换 PHP 版本 / 纯静态 / 自定义 FPM */
+export function saveSitePHPVersion(id, payload) {
+  return request('POST', `/sites/${id}/php-version`, payload)
+}
+
+/** 执行 Composer 命令 */
+export function runSiteComposer(id, payload) {
+  return request('POST', `/sites/${id}/composer`, payload)
+}
+
+/** 项目服务启停重启 / 映射 */
+export function siteProjectAction(id, action) {
+  return request('POST', `/sites/${id}/project-action`, { action })
+}
+
+/** 安装项目依赖 */
+export function installSiteProjectDeps(id) {
+  return request('POST', `/sites/${id}/project-deps`, {})
+}
+
+/** SSL 证书品牌列表 */
+export function fetchSSLBrands() {
+  return request('GET', '/ssl/brands')
+}
+
+/** SSL 证书夹 */
+export function fetchSSLCerts() {
+  return request('GET', '/ssl/certs')
+}
+
+/** 域名自检（DNS 解析 / 80 端口） */
+export function sslSelfCheck(domain) {
+  return request('GET', '/ssl/check', { domain })
+}
+
+/** 申请免费证书（HTTP-01 同步签发 / DNS-01 返回 TXT 记录） */
+export function applyFreeSSL(id, payload) {
+  return request('POST', `/sites/${id}/ssl/apply`, payload)
+}
+
+/** 完成手动 DNS TXT 验证并签发 */
+export function verifySSLDNS(id) {
+  return request('POST', `/sites/${id}/ssl/dns-verify`, {})
+}
+
+/** 续订站点证书 */
+export function renewSiteSSL(id) {
+  return request('POST', `/sites/${id}/ssl/renew`, {})
+}
+
+/** 申请商用证书（生成 CSR 与待签发工单） */
+export function applyCommercialSSL(payload) {
+  return request('POST', '/ssl/commercial', payload)
+}
+
+/** 从证书夹部署到站点 */
+export function deploySSLCert(certId, siteId) {
+  return request('POST', `/ssl/certs/${certId}/deploy`, { siteId })
+}
+
+/** 删除证书夹记录 */
+export function deleteSSLCert(certId) {
+  return request('DELETE', '/ssl/certs', { id: certId })
+}
+
+/** 证书文件下载地址 */
+export function sslCertDownloadUrl(certId, type = 'cert') {
+  return apiUrl(`/ssl/certs/${certId}/download?type=${type}`)
+}
+
+/** 服务器目录浏览（网站目录 / 运行目录选择） */
+export function fetchDirBrowser(params = {}) {
+  return request('GET', '/sites/dir-browser', params)
+}

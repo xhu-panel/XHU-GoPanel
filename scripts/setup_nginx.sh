@@ -1,1 +1,173 @@
-IyEvdXNyL2Jpbi9lbnYgYmFzaAojIOeGmeW8p+mdouadvyDCtyBYSFUtR29QYW5lbCDigJTigJQg5LiA6ZSu6YWN572uIE5naW54IOWuieWFqOWFpeWPowojIOmAgueUqO+8muW3sueUqCBpbnN0YWxsLnNoIOWuieijhemdouadv+acrOS9k++8iOWQjuerr+ebkeWQrCAxMjcuMC4wLjE6ODc3N++8ie+8jAojICAgICAgIOaIluaXp+eJiCA4MCDnq6/lj6PpnaLmnb/pnIDopoHljYfnuqfkuLrjgIzpmo/mnLogNSDkvY3nq6/lj6MgKyA4IOS9jeWuieWFqOWFpeWPo+OAjeOAggojIOiLpSBwYW5lbC5lbnYg5Lit5bey5pyJIFBBTkVMX1BPUlQgLyBQQU5FTF9FTlRSWe+8jOWImeayv+eUqOWOn+WAvOS4jeWPmOOAggojIOeUqOazle+8mnN1ZG8gYmFzaCBzZXR1cF9uZ2lueC5zaApzZXQgLWV1byBwaXBlZmFpbAoKWyAiJChpZCAtdSkiIC1lcSAwIF0gfHwgeyBlY2hvICLor7fku6Ugcm9vdCDov5DooYzvvJpzdWRvIGJhc2ggc2V0dXBfbmdpbnguc2giOyBleGl0IDE7IH0KSU5TVEFMTF9ESVI9IiR7SU5TVEFMTF9ESVI6LS9vcHQvcGFuZWwtZ299IgpVSV9ESVI9IiR7SU5TVEFMTF9ESVJ9L3VpIgpFTlZfRklMRT0iJHtJTlNUQUxMX0RJUn0vZGF0YS9wYW5lbC5lbnYiClVQU1RSRUFNPSJodHRwOi8vMTI3LjAuMC4xOjg3NzciCgplbnZfZ2V0KCkgewogIFsgLWYgIiRFTlZfRklMRSIgXSB8fCByZXR1cm4gMAogIGdyZXAgLUUgIl4kMT0iICIkRU5WX0ZJTEUiIHwgdGFpbCAtbiAxIHwgY3V0IC1kPSAtZjItIHx8IHRydWUKfQplbnZfc2V0KCkgewogIGxvY2FsIGtleT0iJDEiIHZhbD0iJDIiIHRtcAogIHRtcD0iJChta3RlbXApIgogIGlmIFsgLWYgIiRFTlZfRklMRSIgXTsgdGhlbgogICAgYXdrIC12IGs9IiRrZXkiIC12IHY9IiR2YWwiICcKICAgICAgQkVHSU4geyBmb3VuZCA9IDAgfQogICAgICBpbmRleCgkMCwgayAiPSIpID09IDEgeyBpZiAoIWZvdW5kKSB7IHByaW50IGsgIj0iIHY7IGZvdW5kID0gMSB9IG5leHQgfQogICAgICB7IHByaW50IH0KICAgICAgRU5EIHsgaWYgKCFmb3VuZCkgcHJpbnQgayAiPSIgdiB9CiAgICAnICIkRU5WX0ZJTEUiID4gIiR0bXAiCiAgZWxzZQogICAgcHJpbnRmICclcz0lc1xuJyAiJGtleSIgIiR2YWwiID4gIiR0bXAiCiAgICBjaG1vZCAwNjAwICIkdG1wIgogIGZpCiAgY2F0ICIkdG1wIiA+ICIkRU5WX0ZJTEUiCiAgY2htb2QgMDYwMCAiJEVOVl9GSUxFIgogIHJtIC1mICIkdG1wIgp9CnBvcnRfaW5fdXNlKCkgewogIGxvY2FsIHA9IiQxIgogIGlmIGNvbW1hbmQgLXYgc3MgPi9kZXYvbnVsbCAyPiYxOyB0aGVuCiAgICBzcyAtdGxuSCAyPi9kZXYvbnVsbCB8IGF3ayAne3ByaW50ICQ0fScgfCBncmVwIC1xRSAiKDp8XC4pJHtwfSQiCiAgZWxpZiBjb21tYW5kIC12IG5ldHN0YXQgPi9kZXYvbnVsbCAyPiYxOyB0aGVuCiAgICBuZXRzdGF0IC10bG4gMj4vZGV2L251bGwgfCBhd2sgJ3twcmludCAkNH0nIHwgZ3JlcCAtcUUgIig6fFwuKSR7cH0kIgogIGVsc2UKICAgIHJldHVybiAxCiAgZmkKfQpyYW5kb21fcG9ydCgpIHsKICBsb2NhbCBwIGkKICBmb3IgaSBpbiAkKHNlcSAxIDYwKTsgZG8KICAgIHA9JCgoMTAwMDAgKyAoJChvZCAtQW4gLXR1MiAtTjIgL2Rldi91cmFuZG9tIHwgdHIgLWQgJyAnKSAlIDU1NTM2KSkpCiAgICBpZiBbICIkcCIgLW5lIDg3NzcgXSAmJiAhIHBvcnRfaW5fdXNlICIkcCI7IHRoZW4KICAgICAgcHJpbnRmICclcycgIiRwIjsgcmV0dXJuIDAKICAgIGZpCiAgZG9uZQogIGVjaG8gIuaXoOazleWIhumFjeWPr+eUqOmaj+acuuerr+WPoyIgPiYyOyByZXR1cm4gMQp9CnJhbmRvbV9lbnRyeSgpIHsKICBsb2NhbCBjaGFycz0nQUJDREVGR0hKS0xNTlBRUlNUVVZXWFlaYWJjZGVmZ2hpamttbm9wcXJzdHV2d3h5ejIzNDU2Nzg5JwogIGxvY2FsIG49JHsjY2hhcnN9IG91dD0nJyBiCiAgZm9yIGIgaW4gJChvZCAtQW4gLXR1MSAtTjggL2Rldi91cmFuZG9tKTsgZG8KICAgIG91dCs9IiR7Y2hhcnM6JCgoYiAlIG4pKToxfSIKICBkb25lCiAgcHJpbnRmICclcycgIiRvdXQiCn0KYWxsb3dfZmlyZXdhbGxfcG9ydCgpIHsKICBsb2NhbCBwPSIkMSIKICBpZiBjb21tYW5kIC12IG5mdCA+L2Rldi9udWxsIDI+JjEgJiYgbmZ0IGxpc3QgdGFibGUgaW5ldCBwYW5lbF9mdyA+L2Rldi9udWxsIDI+JjE7IHRoZW4KICAgIG5mdCAiYWRkIHJ1bGUgaW5ldCBwYW5lbF9mdyBpbnB1dCB0Y3AgZHBvcnQgJHtwfSBhY2NlcHQiIDI+L2Rldi9udWxsIHx8IHRydWUKICBmaQogIGlmIGNvbW1hbmQgLXYgdWZ3ID4vZGV2L251bGwgMj4mMSAmJiB1Zncgc3RhdHVzIDI+L2Rldi9udWxsIHwgZ3JlcCAtcSAnXlN0YXR1czogYWN0aXZlJzsgdGhlbgogICAgdWZ3IGFsbG93ICIke3B9L3RjcCIgPi9kZXYvbnVsbCAyPiYxIHx8IHRydWUKICBmaQogIGlmIGNvbW1hbmQgLXYgZmlyZXdhbGwtY21kID4vZGV2L251bGwgMj4mMSAmJiBmaXJld2FsbC1jbWQgLS1zdGF0ZSA+L2Rldi9udWxsIDI+JjE7IHRoZW4KICAgIGZpcmV3YWxsLWNtZCAtLXBlcm1hbmVudCAtLWFkZC1wb3J0PSIke3B9L3RjcCIgPi9kZXYvbnVsbCAyPiYxIHx8IHRydWUKICAgIGZpcmV3YWxsLWNtZCAtLXJlbG9hZCA+L2Rldi9udWxsIDI+JjEgfHwgdHJ1ZQogIGZpCn0KCmVjaG8gIj09PiDmo4Dmn6XlubblkK/liqjpnaLmnb/lkI7nq68iCmlmICEgc3lzdGVtY3RsIGlzLWFjdGl2ZSAtLXF1aWV0IHBhbmVsLWdvOyB0aGVuCiAgc3lzdGVtY3RsIGVuYWJsZSAtLW5vdyBwYW5lbC1nbyB8fCB0cnVlCmZpCnNsZWVwIDEKaWYgISBjdXJsIC1mc1MgLW0gNSAiJHtVUFNUUkVBTX0vYXBpL2hlYWx0aCIgPi9kZXYvbnVsbCAyPiYxOyB0aGVuCiAgZWNobyAi6K2m5ZGK77yaJHtVUFNUUkVBTX0vYXBpL2hlYWx0aCDmmoLmnKrlk43lupTvvIzor7fmo4Dmn6Ugc3lzdGVtY3RsIHN0YXR1cyBwYW5lbC1nbyIKZmkKClBBTkVMX1BPUlQ9IiQoZW52X2dldCBQQU5FTF9QT1JUKSIKUEFORUxfRU5UUlk9IiQoZW52X2dldCBQQU5FTF9FTlRSWSkiCmlmIFsgLXogIiRQQU5FTF9QT1JUIiBdOyB0aGVuIFBBTkVMX1BPUlQ9IiQocmFuZG9tX3BvcnQpIjsgZW52X3NldCBQQU5FTF9QT1JUICIkUEFORUxfUE9SVCI7IGZpCmlmIFsgLXogIiRQQU5FTF9FTlRSWSIgXTsgdGhlbiBQQU5FTF9FTlRSWT0iJChyYW5kb21fZW50cnkpIjsgZW52X3NldCBQQU5FTF9FTlRSWSAiJFBBTkVMX0VOVFJZIjsgZmkKCmVjaG8gIj09PiDlronoo4UgTmdpbnjvvIjlpoLmnKrlronoo4XvvIkiCmlmICEgY29tbWFuZCAtdiBuZ2lueCA+L2Rldi9udWxsIDI+JjE7IHRoZW4KICBpZiBjb21tYW5kIC12IGFwdC1nZXQgPi9kZXYvbnVsbCAyPiYxOyB0aGVuCiAgICBhcHQtZ2V0IHVwZGF0ZSAtcXEgJiYgREVCSUFOX0ZST05URU5EPW5vbmludGVyYWN0aXZlIGFwdC1nZXQgaW5zdGFsbCAteSAtcXEgbmdpbngKICBlbGlmIGNvbW1hbmQgLXYgeXVtID4vZGV2L251bGwgMj4mMTsgdGhlbgogICAgeXVtIGluc3RhbGwgLXkgLXEgbmdpbngKICBlbGlmIGNvbW1hbmQgLXYgZG5mID4vZGV2L251bGwgMj4mMTsgdGhlbgogICAgZG5mIGluc3RhbGwgLXkgLXEgbmdpbngKICBlbHNlCiAgICBlY2hvICLml6Dms5Xoh6rliqjlronoo4UgTmdpbnjvvIzor7fmiYvliqjlronoo4XlkI7ph43or5UiOyBleGl0IDEKICBmaQpmaQoKZWNobyAiPT0+IOWGmeWFpSBOZ2lueCDlronlhajlhaXlj6PphY3nva7vvIjnq6/lj6MgJHtQQU5FTF9QT1JUfSAvIOWFpeWPoyAvJHtQQU5FTF9FTlRSWX3vvIkiCm1rZGlyIC1wIC9ldGMvbmdpbngvY29uZi5kCmNhdCA+IC9ldGMvbmdpbngvY29uZi5kL3BhbmVsLmNvbmYgPDxFT0YKIyDnlLEgWEhVLUdvUGFuZWwgc2V0dXBfbmdpbnguc2gg55Sf5oiQ77yb5aaC6ZyA5p+l55yL6K6/6Zeu5Zyw5Z2A6K+35omn6KGMIHhodS1wYW5lbApzZXJ2ZXIgewogICAgbGlzdGVuICR7UEFORUxfUE9SVH0gZGVmYXVsdF9zZXJ2ZXI7CiAgICBzZXJ2ZXJfbmFtZSBfOwogICAgcm9vdCAke1VJX0RJUn07CiAgICBpbmRleCBpbmRleC5odG1sOwoKICAgIGxvY2F0aW9uID0gLyR7UEFORUxfRU5UUll9IHsKICAgICAgICByZXR1cm4gMzAyIC8ke1BBTkVMX0VOVFJZfS87CiAgICB9CgogICAgbG9jYXRpb24gXn4gLyR7UEFORUxfRU5UUll9L2FwaS8gewogICAgICAgIHByb3h5X3Bhc3MgJHtVUFNUUkVBTX0vYXBpLzsKICAgICAgICBwcm94eV9odHRwX3ZlcnNpb24gMS4xOwogICAgICAgIHByb3h5X3NldF9oZWFkZXIgSG9zdCBcJGhvc3Q7CiAgICAgICAgcHJveHlfc2V0X2hlYWRlciBYLVJlYWwtSVAgXCRyZW1vdGVfYWRkcjsKICAgICAgICBwcm94eV9zZXRfaGVhZGVyIFgtRm9yd2FyZGVkLUZvciBcJHByb3h5X2FkZF94X2ZvcndhcmRlZF9mb3I7CiAgICAgICAgcHJveHlfc2V0X2hlYWRlciBYLUZvcndhcmRlZC1Qcm90byBcJHNjaGVtZTsKICAgICAgICBwcm94eV9zZXRfaGVhZGVyIFVwZ3JhZGUgXCRodHRwX3VwZ3JhZGU7CiAgICAgICAgcHJveHlfc2V0X2hlYWRlciBDb25uZWN0aW9uICJ1cGdyYWRlIjsKICAgICAgICBwcm94eV9jb25uZWN0X3RpbWVvdXQgNjBzOwogICAgICAgIHByb3h5X3NlbmRfdGltZW91dCAzNjAwczsKICAgICAgICBwcm94eV9yZWFkX3RpbWVvdXQgMzYwMHM7CiAgICB9CgogICAgIyDliY3nq6/kuLogaGFzaCDot6/nlLHvvIxhbGlhcyDnm7TmjqXmmKDlsITpnZnmgIHnm67lvZXljbPlj6/vvJvpgb/lhY0gYWxpYXMgKyB0cnlfZmlsZXMg55qE6Lev5b6E5q2n5LmJCiAgICBsb2NhdGlvbiBefiAvJHtQQU5FTF9FTlRSWX0vIHsKICAgICAgICBhbGlhcyAke1VJX0RJUn0vOwogICAgfQoKICAgIGxvY2F0aW9uIC8gewogICAgICAgIHJldHVybiA0MDQ7CiAgICB9CgogICAgZ3ppcCBvbjsKICAgIGd6aXBfdHlwZXMgdGV4dC9wbGFpbiB0ZXh0L2NzcyBhcHBsaWNhdGlvbi9qc29uIGFwcGxpY2F0aW9uL2phdmFzY3JpcHQgdGV4dC94bWwgYXBwbGljYXRpb24veG1sIGltYWdlL3N2Zyt4bWwgaW1hZ2Uvd2VicDsKfQpFT0YKCmVjaG8gIj09PiDmoKHpqozlubbph43ovb0gTmdpbngiCm5naW54IC10CnN5c3RlbWN0bCBlbmFibGUgLS1ub3cgbmdpbngKc3lzdGVtY3RsIHJlbG9hZCBuZ2lueAoKZWNobyAiPT0+IOaUvuihjOmYsueBq+Wimeerr+WPoyAke1BBTkVMX1BPUlR9IgphbGxvd19maXJld2FsbF9wb3J0ICIkUEFORUxfUE9SVCIKCmNhdCA+IC91c3IvbG9jYWwvYmluL3hodS1wYW5lbCA8PEVPRgojIS91c3IvYmluL2VudiBiYXNoCkVOVl9GSUxFPSIke0VOVl9GSUxFfSIKUE9SVD0iXCQoZ3JlcCAnXlBBTkVMX1BPUlQ9JyAiXCRFTlZfRklMRSIgMj4vZGV2L251bGwgfCB0YWlsIC1uIDEgfCBjdXQgLWQ9IC1mMi0gfHwgdHJ1ZSkiCkVOVFJZPSJcJChncmVwICdeUEFORUxfRU5UUlk9JyAiXCRFTlZfRklMRSIgMj4vZGV2L251bGwgfCB0YWlsIC1uIDEgfCBjdXQgLWQ9IC1mMi0gfHwgdHJ1ZSkiClVTRVI9IlwkKGdyZXAgJ15QQU5FTF9BRE1JTl9VU0VSPScgIlwkRU5WX0ZJTEUiIDI+L2Rldi9udWxsIHwgdGFpbCAtbiAxIHwgY3V0IC1kPSAtZjItIHx8IGVjaG8gYWRtaW4pIgplY2hvICLpnaLmnb/nirbmgIHvvJpcJChzeXN0ZW1jdGwgaXMtYWN0aXZlIHBhbmVsLWdvIDI+L2Rldi9udWxsIHx8IGVjaG8gdW5rbm93bikiCmVjaG8gIuiuv+mXruWcsOWdgO+8mmh0dHA6Ly9cJChob3N0bmFtZSAtSSAyPi9kZXYvbnVsbCB8IGF3ayAne3ByaW50IFwkMX0nKTpcJHtQT1JUOi3mnKrphY3nva59L1wke0VOVFJZOi3mnKrphY3nva59LyIKZWNobyAi566h55CG6LSm5Y+377yaXCR7VVNFUn0iCmVjaG8gIuWHreaNruaWh+S7tu+8mlwke0VOVl9GSUxFfe+8iDA2MDDvvIkiCkVPRgpjaG1vZCAwNzU1IC91c3IvbG9jYWwvYmluL3hodS1wYW5lbAoKZWNobyAiPT0+IOacrOWcsOmqjOivgSIKY3VybCAtZnNTIC1tIDUgIiR7VVBTVFJFQU19L2FwaS9oZWFsdGgiID4vZGV2L251bGwgJiYgZWNobyAi5ZCO56uvIEFQSe+8muato+W4uCIKY3VybCAtc1MgLW0gNSAtbyAvZGV2L251bGwgLXcgIuWFpeWPo+mmlumhtSBIVFRQPSV7aHR0cF9jb2RlfVxuIiAiaHR0cDovLzEyNy4wLjAuMToke1BBTkVMX1BPUlR9LyR7UEFORUxfRU5UUll9LyIKUFVCTElDX0lQPSIkKGN1cmwgLWZzUyAtbSAzIGh0dHBzOi8vYXBpLmlwaWZ5Lm9yZyAyPi9kZXYvbnVsbCB8fCBob3N0bmFtZSAtSSAyPi9kZXYvbnVsbCB8IGF3ayAne3ByaW50ICQxfScgfHwgZWNobyAnPOacjeWKoeWZqElQPicpIgplY2hvICLlrozmiJDvvJrmtY/op4jlmajorr/pl64gaHR0cDovLyR7UFVCTElDX0lQfToke1BBTkVMX1BPUlR9LyR7UEFORUxfRU5UUll9LyIK
+#!/usr/bin/env bash
+# 熙弧面板 · XHU-GoPanel —— 一键配置 Nginx 安全入口
+# 适用：已用 install.sh 安装面板本体（后端监听 127.0.0.1:8777），
+#       或旧版 80 端口面板需要升级为「随机 5 位端口 + 8 位安全入口」。
+# 若 panel.env 中已有 PANEL_PORT / PANEL_ENTRY，则沿用原值不变。
+# 用法：sudo bash setup_nginx.sh
+set -euo pipefail
+
+[ "$(id -u)" -eq 0 ] || { echo "请以 root 运行：sudo bash setup_nginx.sh"; exit 1; }
+INSTALL_DIR="${INSTALL_DIR:-/opt/panel-go}"
+UI_DIR="${INSTALL_DIR}/ui"
+ENV_FILE="${INSTALL_DIR}/data/panel.env"
+UPSTREAM="http://127.0.0.1:8777"
+
+env_get() {
+  [ -f "$ENV_FILE" ] || return 0
+  grep -E "^$1=" "$ENV_FILE" | tail -n 1 | cut -d= -f2- || true
+}
+env_set() {
+  local key="$1" val="$2" tmp
+  tmp="$(mktemp)"
+  if [ -f "$ENV_FILE" ]; then
+    awk -v k="$key" -v v="$val" '
+      BEGIN { found = 0 }
+      index($0, k "=") == 1 { if (!found) { print k "=" v; found = 1 } next }
+      { print }
+      END { if (!found) print k "=" v }
+    ' "$ENV_FILE" > "$tmp"
+  else
+    printf '%s=%s\n' "$key" "$val" > "$tmp"
+    chmod 0600 "$tmp"
+  fi
+  cat "$tmp" > "$ENV_FILE"
+  chmod 0600 "$ENV_FILE"
+  rm -f "$tmp"
+}
+port_in_use() {
+  local p="$1"
+  if command -v ss >/dev/null 2>&1; then
+    ss -tlnH 2>/dev/null | awk '{print $4}' | grep -qE "(:|\.)${p}$"
+  elif command -v netstat >/dev/null 2>&1; then
+    netstat -tln 2>/dev/null | awk '{print $4}' | grep -qE "(:|\.)${p}$"
+  else
+    return 1
+  fi
+}
+random_port() {
+  local p i
+  for i in $(seq 1 60); do
+    p=$((10000 + ($(od -An -tu2 -N2 /dev/urandom | tr -d ' ') % 55536)))
+    if [ "$p" -ne 8777 ] && ! port_in_use "$p"; then
+      printf '%s' "$p"; return 0
+    fi
+  done
+  echo "无法分配可用随机端口" >&2; return 1
+}
+random_entry() {
+  local chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789'
+  local n=${#chars} out='' b
+  for b in $(od -An -tu1 -N8 /dev/urandom); do
+    out+="${chars:$((b % n)):1}"
+  done
+  printf '%s' "$out"
+}
+allow_firewall_port() {
+  local p="$1"
+  if command -v nft >/dev/null 2>&1 && nft list table inet panel_fw >/dev/null 2>&1; then
+    nft "add rule inet panel_fw input tcp dport ${p} accept" 2>/dev/null || true
+  fi
+  if command -v ufw >/dev/null 2>&1 && ufw status 2>/dev/null | grep -q '^Status: active'; then
+    ufw allow "${p}/tcp" >/dev/null 2>&1 || true
+  fi
+  if command -v firewall-cmd >/dev/null 2>&1 && firewall-cmd --state >/dev/null 2>&1; then
+    firewall-cmd --permanent --add-port="${p}/tcp" >/dev/null 2>&1 || true
+    firewall-cmd --reload >/dev/null 2>&1 || true
+  fi
+}
+
+echo "==> 检查并启动面板后端"
+if ! systemctl is-active --quiet panel-go; then
+  systemctl enable --now panel-go || true
+fi
+sleep 1
+if ! curl -fsS -m 5 "${UPSTREAM}/api/health" >/dev/null 2>&1; then
+  echo "警告：${UPSTREAM}/api/health 暂未响应，请检查 systemctl status panel-go"
+fi
+
+PANEL_PORT="$(env_get PANEL_PORT)"
+PANEL_ENTRY="$(env_get PANEL_ENTRY)"
+if [ -z "$PANEL_PORT" ]; then PANEL_PORT="$(random_port)"; env_set PANEL_PORT "$PANEL_PORT"; fi
+if [ -z "$PANEL_ENTRY" ]; then PANEL_ENTRY="$(random_entry)"; env_set PANEL_ENTRY "$PANEL_ENTRY"; fi
+
+echo "==> 安装 Nginx（如未安装）"
+if ! command -v nginx >/dev/null 2>&1; then
+  if command -v apt-get >/dev/null 2>&1; then
+    apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq nginx
+  elif command -v yum >/dev/null 2>&1; then
+    yum install -y -q nginx
+  elif command -v dnf >/dev/null 2>&1; then
+    dnf install -y -q nginx
+  else
+    echo "无法自动安装 Nginx，请手动安装后重试"; exit 1
+  fi
+fi
+
+echo "==> 写入 Nginx 安全入口配置（端口 ${PANEL_PORT} / 入口 /${PANEL_ENTRY}）"
+mkdir -p /etc/nginx/conf.d
+cat > /etc/nginx/conf.d/panel.conf <<EOF
+# 由 XHU-GoPanel setup_nginx.sh 生成；如需查看访问地址请执行 xhu-panel
+server {
+    listen ${PANEL_PORT} default_server;
+    server_name _;
+    root ${UI_DIR};
+    index index.html;
+
+    location = /${PANEL_ENTRY} {
+        return 302 /${PANEL_ENTRY}/;
+    }
+
+    location ^~ /${PANEL_ENTRY}/api/ {
+        proxy_pass ${UPSTREAM}/api/;
+        proxy_http_version 1.1;
+        proxy_set_header Host \$host;
+        proxy_set_header X-Real-IP \$remote_addr;
+        proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto \$scheme;
+        proxy_set_header Upgrade \$http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_connect_timeout 60s;
+        proxy_send_timeout 3600s;
+        proxy_read_timeout 3600s;
+    }
+
+    # 前端为 hash 路由，alias 直接映射静态目录即可；避免 alias + try_files 的路径歧义
+    location ^~ /${PANEL_ENTRY}/ {
+        alias ${UI_DIR}/;
+    }
+
+    location / {
+        return 404;
+    }
+
+    gzip on;
+    gzip_types text/plain text/css application/json application/javascript text/xml application/xml image/svg+xml image/webp;
+}
+EOF
+
+echo "==> 校验并重载 Nginx"
+nginx -t
+systemctl enable --now nginx
+systemctl reload nginx
+
+echo "==> 放行防火墙端口 ${PANEL_PORT}"
+allow_firewall_port "$PANEL_PORT"
+
+cat > /usr/local/bin/xhu-panel <<EOF
+#!/usr/bin/env bash
+ENV_FILE="${ENV_FILE}"
+PORT="\$(grep '^PANEL_PORT=' "\$ENV_FILE" 2>/dev/null | tail -n 1 | cut -d= -f2- || true)"
+ENTRY="\$(grep '^PANEL_ENTRY=' "\$ENV_FILE" 2>/dev/null | tail -n 1 | cut -d= -f2- || true)"
+USER="\$(grep '^PANEL_ADMIN_USER=' "\$ENV_FILE" 2>/dev/null | tail -n 1 | cut -d= -f2- || echo admin)"
+echo "面板状态：\$(systemctl is-active panel-go 2>/dev/null || echo unknown)"
+echo "访问地址：http://\$(hostname -I 2>/dev/null | awk '{print \$1}'):\${PORT:-未配置}/\${ENTRY:-未配置}/"
+echo "管理账号：\${USER}"
+echo "凭据文件：\${ENV_FILE}（0600）"
+EOF
+chmod 0755 /usr/local/bin/xhu-panel
+
+echo "==> 本地验证"
+curl -fsS -m 5 "${UPSTREAM}/api/health" >/dev/null && echo "后端 API：正常"
+curl -sS -m 5 -o /dev/null -w "入口首页 HTTP=%{http_code}\n" "http://127.0.0.1:${PANEL_PORT}/${PANEL_ENTRY}/"
+PUBLIC_IP="$(curl -fsS -m 3 https://api.ipify.org 2>/dev/null || hostname -I 2>/dev/null | awk '{print $1}' || echo '<服务器IP>')"
+echo "完成：浏览器访问 http://${PUBLIC_IP}:${PANEL_PORT}/${PANEL_ENTRY}/"

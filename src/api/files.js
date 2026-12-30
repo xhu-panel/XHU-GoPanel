@@ -1,1 +1,84 @@
-aW1wb3J0IHsgYXBpVXJsLCBnZXRUb2tlbiwgcmVxdWVzdCB9IGZyb20gJy4vY2xpZW50JwoKLy8g5paH5Lu2566h55CG6buY6K6k5Zu65a6a5Zyo572R56uZ55uu5b2VIC93d3cvd3d3cm9vdO+8m+eUqOaIt+WPr+S4u+WKqOWIh+aNouWIsOezu+e7n+agueebruW9lSAvCmxldCBmaWxlU2NvcGUgPSAnc2l0ZScKZXhwb3J0IGZ1bmN0aW9uIHNldEZpbGVTY29wZShzY29wZSkgewogIGZpbGVTY29wZSA9IHNjb3BlID09PSAnc3lzdGVtJyA/ICdzeXN0ZW0nIDogJ3NpdGUnCn0KZXhwb3J0IGZ1bmN0aW9uIGdldEZpbGVTY29wZSgpIHsKICByZXR1cm4gZmlsZVNjb3BlCn0KY29uc3Qgc2NvcGVIZWFkZXJzID0gKCkgPT4gKHsgJ1gtRmlsZS1TY29wZSc6IGZpbGVTY29wZSB9KQpjb25zdCByZXEgPSAobWV0aG9kLCBwYXRoLCBkYXRhKSA9PiByZXF1ZXN0KG1ldGhvZCwgcGF0aCwgZGF0YSwgc2NvcGVIZWFkZXJzKCkpCgpleHBvcnQgY29uc3QgZmV0Y2hEaXJlY3RvcnkgPSAocGF0aCA9ICcnKSA9PiByZXEoJ0dFVCcsICcvZmlsZXMvZGlyZWN0b3J5JywgeyBwYXRoIH0pCmV4cG9ydCBjb25zdCBjcmVhdGVGaWxlRW50cnkgPSAocGF0aCwga2luZCkgPT4gcmVxKCdQT1NUJywgJy9maWxlcycsIHsgcGF0aCwga2luZCB9KQpleHBvcnQgY29uc3QgdHJhc2hGaWxlcyA9IChwYXRocykgPT4gcmVxKCdERUxFVEUnLCAnL2ZpbGVzJywgeyBwYXRocyB9KQpleHBvcnQgY29uc3QgdHJhbnNmZXJGaWxlcyA9IChwYXRocywgZGlyZWN0b3J5LCBtb3ZlKSA9PiByZXEoJ1BPU1QnLCAnL2ZpbGVzL3RyYW5zZmVyJywgeyBwYXRocywgZGlyZWN0b3J5LCBtb3ZlIH0pCmV4cG9ydCBjb25zdCByZW5hbWVGaWxlID0gKHBhdGgsIG5hbWUpID0+IHJlcSgnUE9TVCcsICcvZmlsZXMvcmVuYW1lJywgeyBwYXRoLCBuYW1lIH0pCmV4cG9ydCBjb25zdCBzYXZlUGVybWlzc2lvbnMgPSAocGF5bG9hZCkgPT4gcmVxKCdQVVQnLCAnL2ZpbGVzL3Blcm1pc3Npb25zJywgcGF5bG9hZCkKZXhwb3J0IGNvbnN0IGZldGNoRmlsZUNvbnRlbnQgPSAocGF0aCkgPT4gcmVxKCdHRVQnLCAnL2ZpbGVzL2NvbnRlbnQnLCB7IHBhdGggfSkKZXhwb3J0IGNvbnN0IHNhdmVGaWxlQ29udGVudCA9IChwYXlsb2FkKSA9PiByZXEoJ1BVVCcsICcvZmlsZXMvY29udGVudCcsIHBheWxvYWQpCmV4cG9ydCBjb25zdCBzZWFyY2hGaWxlcyA9IChwYXlsb2FkKSA9PiByZXEoJ0dFVCcsICcvZmlsZXMvc2VhcmNoJywgcGF5bG9hZCkKZXhwb3J0IGNvbnN0IGNvbXByZXNzRmlsZXMgPSAocGF5bG9hZCkgPT4gcmVxKCdQT1NUJywgJy9maWxlcy9jb21wcmVzcycsIHBheWxvYWQpCmV4cG9ydCBjb25zdCBleHRyYWN0RmlsZSA9IChwYXlsb2FkKSA9PiByZXEoJ1BPU1QnLCAnL2ZpbGVzL2V4dHJhY3QnLCBwYXlsb2FkKQoKZXhwb3J0IGNvbnN0IGZldGNoRmlsZVRyYXNoID0gKCkgPT4gcmVxKCdHRVQnLCAnL2ZpbGVzL3RyYXNoJykKZXhwb3J0IGNvbnN0IHJlc3RvcmVGaWxlVHJhc2ggPSAoaWQpID0+IHJlcSgnUE9TVCcsICcvZmlsZXMvdHJhc2gvcmVzdG9yZScsIHsgaWQgfSkKZXhwb3J0IGNvbnN0IGNsZWFyRmlsZVRyYXNoSXRlbSA9IChpZCkgPT4gcmVxKCdERUxFVEUnLCAnL2ZpbGVzL3RyYXNoJywgeyBpZCB9KQpleHBvcnQgY29uc3QgY2xlYXJGaWxlVHJhc2hBbGwgPSAoKSA9PiByZXEoJ1BPU1QnLCAnL2ZpbGVzL3RyYXNoL2NsZWFyJykKCmV4cG9ydCBhc3luYyBmdW5jdGlvbiB1cGxvYWRGaWxlKGZpbGUsIHBhdGgpIHsKICBjb25zdCBmZCA9IG5ldyBGb3JtRGF0YSgpCiAgZmQuYXBwZW5kKCdmaWxlJywgZmlsZSkKICBmZC5hcHBlbmQoJ3BhdGgnLCBwYXRoKQogIGNvbnN0IHJlcyA9IGF3YWl0IGZldGNoKGFwaVVybChgL2ZpbGVzL3VwbG9hZD9wYXRoPSR7ZW5jb2RlVVJJQ29tcG9uZW50KHBhdGgpfWApLCB7CiAgICBtZXRob2Q6ICdQT1NUJywKICAgIGhlYWRlcnM6IHsgQXV0aG9yaXphdGlvbjogZ2V0VG9rZW4oKSwgLi4uc2NvcGVIZWFkZXJzKCkgfSwKICAgIGJvZHk6IGZkCiAgfSkKICBjb25zdCBqc29uID0gYXdhaXQgcmVzLmpzb24oKQogIGlmIChqc29uLmNvZGUgIT09IDApIHRocm93IG5ldyBFcnJvcihqc29uLm1zZyB8fCAn5LiK5Lyg5aSx6LSlJykKICByZXR1cm4ganNvbi5kYXRhCn0KCmFzeW5jIGZ1bmN0aW9uIHRyaWdnZXJCbG9iRG93bmxvYWQocmVzLCBmYWxsYmFja05hbWUpIHsKICBjb25zdCBjZCA9IHJlcy5oZWFkZXJzLmdldCgnQ29udGVudC1EaXNwb3NpdGlvbicpIHx8ICcnCiAgbGV0IG5hbWUgPSBmYWxsYmFja05hbWUKICBjb25zdCB1dGY4ID0gY2QubWF0Y2goL2ZpbGVuYW1lXCo9VVRGLTgnJyhbXjtdKykvKQogIGNvbnN0IHBsYWluID0gY2QubWF0Y2goL2ZpbGVuYW1lPShbXjtdKykvKQogIGlmICh1dGY4KSBuYW1lID0gZGVjb2RlVVJJQ29tcG9uZW50KHV0ZjhbMV0pCiAgZWxzZSBpZiAocGxhaW4pIG5hbWUgPSBwbGFpblsxXS5yZXBsYWNlKC8iL2csICcnKQogIGNvbnN0IGJsb2IgPSBhd2FpdCByZXMuYmxvYigpCiAgY29uc3QgYSA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ2EnKQogIGEuaHJlZiA9IFVSTC5jcmVhdGVPYmplY3RVUkwoYmxvYikKICBhLmRvd25sb2FkID0gbmFtZQogIGEuY2xpY2soKQogIFVSTC5yZXZva2VPYmplY3RVUkwoYS5ocmVmKQp9CgpleHBvcnQgYXN5bmMgZnVuY3Rpb24gZG93bmxvYWRGaWxlKHBhdGgpIHsKICBjb25zdCByZXMgPSBhd2FpdCBmZXRjaChhcGlVcmwoYC9maWxlcy9kb3dubG9hZD9wYXRoPSR7ZW5jb2RlVVJJQ29tcG9uZW50KHBhdGgpfWApLCB7CiAgICBoZWFkZXJzOiB7IEF1dGhvcml6YXRpb246IGdldFRva2VuKCksIC4uLnNjb3BlSGVhZGVycygpIH0KICB9KQogIGlmIChyZXMuaGVhZGVycy5nZXQoJ0NvbnRlbnQtVHlwZScpPy5pbmNsdWRlcygnYXBwbGljYXRpb24vanNvbicpKSB7CiAgICBjb25zdCBqc29uID0gYXdhaXQgcmVzLmpzb24oKQogICAgaWYgKGpzb24uY29kZSAhPT0gMCkgdGhyb3cgbmV3IEVycm9yKGpzb24ubXNnIHx8ICfkuIvovb3lpLHotKUnKQogICAgcmV0dXJuCiAgfQogIGF3YWl0IHRyaWdnZXJCbG9iRG93bmxvYWQocmVzLCBwYXRoLnNwbGl0KCcvJykucG9wKCkgfHwgJ2Rvd25sb2FkJykKfQoKZXhwb3J0IGFzeW5jIGZ1bmN0aW9uIGRvd25sb2FkRmlsZXNBcmNoaXZlKHBhdGhzKSB7CiAgY29uc3QgcmVzID0gYXdhaXQgZmV0Y2goYXBpVXJsKCcvZmlsZXMvZG93bmxvYWQtYXJjaGl2ZScpLCB7CiAgICBtZXRob2Q6ICdQT1NUJywKICAgIGhlYWRlcnM6IHsgJ0NvbnRlbnQtVHlwZSc6ICdhcHBsaWNhdGlvbi9qc29uJywgQXV0aG9yaXphdGlvbjogZ2V0VG9rZW4oKSwgLi4uc2NvcGVIZWFkZXJzKCkgfSwKICAgIGJvZHk6IEpTT04uc3RyaW5naWZ5KHsgcGF0aHMgfSkKICB9KQogIGlmIChyZXMuaGVhZGVycy5nZXQoJ0NvbnRlbnQtVHlwZScpPy5pbmNsdWRlcygnYXBwbGljYXRpb24vanNvbicpKSB7CiAgICBjb25zdCBqc29uID0gYXdhaXQgcmVzLmpzb24oKQogICAgaWYgKGpzb24uY29kZSAhPT0gMCkgdGhyb3cgbmV3IEVycm9yKGpzb24ubXNnIHx8ICfkuIvovb3lpLHotKUnKQogICAgcmV0dXJuCiAgfQogIGF3YWl0IHRyaWdnZXJCbG9iRG93bmxvYWQocmVzLCAnZmlsZXMuemlwJykKfQo=
+import { apiUrl, getToken, request } from './client'
+
+// 文件管理默认固定在网站目录 /www/wwwroot；用户可主动切换到系统根目录 /
+let fileScope = 'site'
+export function setFileScope(scope) {
+  fileScope = scope === 'system' ? 'system' : 'site'
+}
+export function getFileScope() {
+  return fileScope
+}
+const scopeHeaders = () => ({ 'X-File-Scope': fileScope })
+const req = (method, path, data) => request(method, path, data, scopeHeaders())
+
+export const fetchDirectory = (path = '') => req('GET', '/files/directory', { path })
+export const createFileEntry = (path, kind) => req('POST', '/files', { path, kind })
+export const trashFiles = (paths) => req('DELETE', '/files', { paths })
+export const transferFiles = (paths, directory, move) => req('POST', '/files/transfer', { paths, directory, move })
+export const renameFile = (path, name) => req('POST', '/files/rename', { path, name })
+export const savePermissions = (payload) => req('PUT', '/files/permissions', payload)
+export const fetchFileContent = (path) => req('GET', '/files/content', { path })
+export const saveFileContent = (payload) => req('PUT', '/files/content', payload)
+export const searchFiles = (payload) => req('GET', '/files/search', payload)
+export const compressFiles = (payload) => req('POST', '/files/compress', payload)
+export const extractFile = (payload) => req('POST', '/files/extract', payload)
+
+export const fetchFileTrash = () => req('GET', '/files/trash')
+export const restoreFileTrash = (id) => req('POST', '/files/trash/restore', { id })
+export const clearFileTrashItem = (id) => req('DELETE', '/files/trash', { id })
+export const clearFileTrashAll = () => req('POST', '/files/trash/clear')
+
+export async function uploadFile(file, path) {
+  const fd = new FormData()
+  fd.append('file', file)
+  fd.append('path', path)
+  const res = await fetch(apiUrl(`/files/upload?path=${encodeURIComponent(path)}`), {
+    method: 'POST',
+    headers: { Authorization: getToken(), ...scopeHeaders() },
+    body: fd
+  })
+  const json = await res.json()
+  if (json.code !== 0) throw new Error(json.msg || '上传失败')
+  return json.data
+}
+
+async function triggerBlobDownload(res, fallbackName) {
+  const cd = res.headers.get('Content-Disposition') || ''
+  let name = fallbackName
+  const utf8 = cd.match(/filename\*=UTF-8''([^;]+)/)
+  const plain = cd.match(/filename=([^;]+)/)
+  if (utf8) name = decodeURIComponent(utf8[1])
+  else if (plain) name = plain[1].replace(/"/g, '')
+  const blob = await res.blob()
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(blob)
+  a.download = name
+  a.click()
+  URL.revokeObjectURL(a.href)
+}
+
+export async function downloadFile(path) {
+  const res = await fetch(apiUrl(`/files/download?path=${encodeURIComponent(path)}`), {
+    headers: { Authorization: getToken(), ...scopeHeaders() }
+  })
+  if (res.headers.get('Content-Type')?.includes('application/json')) {
+    const json = await res.json()
+    if (json.code !== 0) throw new Error(json.msg || '下载失败')
+    return
+  }
+  await triggerBlobDownload(res, path.split('/').pop() || 'download')
+}
+
+export async function downloadFilesArchive(paths) {
+  const res = await fetch(apiUrl('/files/download-archive'), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: getToken(), ...scopeHeaders() },
+    body: JSON.stringify({ paths })
+  })
+  if (res.headers.get('Content-Type')?.includes('application/json')) {
+    const json = await res.json()
+    if (json.code !== 0) throw new Error(json.msg || '下载失败')
+    return
+  }
+  await triggerBlobDownload(res, 'files.zip')
+}

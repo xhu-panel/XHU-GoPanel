@@ -1,1 +1,353 @@
-LyoqCiAqIOamguiniOS7quihqOebmOaVsOaNruWlkee6pu+8iEdvIOWQjuerr+eFp+atpOWunueOsO+8jOWJjeerr+aXoOmcgOaUueWKqO+8iQogKgogKiAgIEdFVCAgL2FwaS9vdmVydmlldy9tZXRyaWNzICAgICAgICAgICAgICAgICDlvZPliY3otYTmupDlv6vnhacKICogICAgICAgIC0+IHsgY29yZXMsIGxvYWQ6e29uZSxmaXZlLGZpZnRlZW59LCBjcHUsIG1lbW9yeTp7dXNlZCx0b3RhbCxwZXJjZW50fSwKICogICAgICAgICAgICAgZGlzazp7dXNlZCx0b3RhbCxwZXJjZW50fSwgZGlza1JlYWQsIGRpc2tXcml0ZSwgbmV0UmVjdiwgbmV0U2VudCwKICogICAgICAgICAgICAgZGlza05hbWU6J3ZkYScsIG5ldE5hbWU6J2VuczE3JyB9CiAqICAgR0VUICAvYXBpL292ZXJ2aWV3L2RldGFpbCAgICAgICAgICAgICAgICAgIOWchueOr+aCrOWBnOivpuaDhe+8iOWuuemHj+Wtl+autee7n+S4gOS4uuWtl+iKgu+8iQogKiAgICAgICAgLT4geyBjcHVzLCBjcHVQZXJjZW50LCBwaHlzaWNhbENvcmVzLCBjcHVTb2NrZXRzLCBjcHVNb2RlbCwKICogICAgICAgICAgICAgbG9hZDp7b25lLGZpdmUsZmlmdGVlbn0sIHByb2NzUnVubmluZywgcHJvY2Vzc0NvdW50LCBjcHVTdGF0ZXM6W3tsYWJlbCx2YWx1ZX1dLAogKiAgICAgICAgICAgICBjcHVDb3JlczpbcGVyY2VudF0sIGNwdVRvcDpbe3BpZCxuYW1lLGNwdSxtZW1vcnlCeXRlc31dLAogKiAgICAgICAgICAgICBtZW1vcnk6e3RvdGFsLHVzZWQsZnJlZSxzaGFyZWQsYXZhaWxhYmxlLGJ1ZmZlcnMsY2FjaGVkLHBlcmNlbnR9LAogKiAgICAgICAgICAgICBtZW1vcnlUb3A6W3twaWQsbmFtZSxjcHUsbWVtb3J5Qnl0ZXN9XSwKICogICAgICAgICAgICAgZGlzazp7bW91bnQsZGV2aWNlLGZpbGVzeXN0ZW0sdG90YWwsdXNlZCxmcmVlLHBlcmNlbnR9LAogKiAgICAgICAgICAgICBpbm9kZXM6e3RvdGFsLHVzZWQsZnJlZX0sIHBhcnRpdGlvbnM6W3ttb3VudCxmaWxlc3lzdGVtLHVzZWQsdG90YWx9XSB9CiAqICAgR0VUICAvYXBpL292ZXJ2aWV3L2hpc3Rvcnk/cmFuZ2U9MTBtfDFofDFkfDdkCiAqICAgICAgICAtPiBbeyB0cywgb25lLCBmaXZlLCBmaWZ0ZWVuIH1dCiAqICAgR0VUICAvYXBpL292ZXJ2aWV3L2RldmljZXMgICAgICAgICAgICAgICAgIC0+IHsgZGlza3M6Wyd2ZGEnXSwgbmV0czpbJ2VuczE3J10gfQogKiAgIEdFVCAgL2FwaS9vdmVydmlldy9zZXJpZXM/bWV0cmljPWNwdXxtZW18ZGlza3xuZXQmcmFuZ2U9JnN0ZXA9JmRldmljZT0KICogICAgICAgIC0+IFt7IHRzLCB2YWx1ZXM6Wy4uLl0gfV0KICogICBHRVQgIC9hcGkvb3ZlcnZpZXcvbW9uaXRvciAgICAgICAgICAgICAgICAg55uR5o6n6K6+572uIC0+IHsgZW5hYmxlZCwga2VlcERheXMsIGludGVydmFsIH0KICogICBQVVQgIC9hcGkvb3ZlcnZpZXcvbW9uaXRvciAgICAgICAgICAgICAgICAg5L+d5a2Y55uR5o6n6K6+572uCiAqICAgUE9TVCAvYXBpL292ZXJ2aWV3L21vbml0b3IvY2xlYXIgICAgICAgICAgIOa4heepuuWOhuWPsgogKiAgIFdTICAgL2FwaS9zeXN0ZW0vbGl2ZSAgICAgICAgICAgICAgICAgICAgICDmr4/np5LmjqjpgIHkuIDmrKEgbWV0cmljcyDlv6vnhacKICoKICog5Lia5Yqh6K6h5pWw5aSN55So5bey5pyJ5o6l5Y+j77yaCiAqICAgR0VUICAvYXBpL3NpdGVzL3N0YXR1cyAgICAgICAgICAgICAgICAgICAgIOermeeCueaAu+aVsCAvIOi/kOihjOS4rSAvIOW3suWBnOatoiAvIOW3suWIsOacnwogKiAgIEdFVCAgL2FwaS9zaXRlcyAgICAgICAgICAgICAgICAgICAgICAgICAgICDnlLEgc3NsIOWtl+autee7n+iuoeivgeS5puaVsAogKiDorqHliJLku7vliqHmlbDlvoXjgIzorqHliJLku7vliqHjgI3mqKHlnZflrp7njrDlkI7mjqXlhaUgL2FwaS9jcm9uL3N0YXR1c+OAggogKi8KaW1wb3J0IHsgYXBpVXJsLCBkZWxheSwgcmVxdWVzdCwgVVNFX01PQ0sgfSBmcm9tICcuL2NsaWVudCcKCmNvbnN0IEdCID0gMTAyNCAqIDEwMjQgKiAxMDI0CgpmdW5jdGlvbiBjbGFtcCh2LCBtaW4sIG1heCkgewogIHJldHVybiBNYXRoLm1pbihtYXgsIE1hdGgubWF4KG1pbiwgdikpCn0KZnVuY3Rpb24gcm91bmQodiwgZCA9IDIpIHsKICByZXR1cm4gTnVtYmVyKHYudG9GaXhlZChkKSkKfQoKY29uc3QgY29yZXMgPSA0CmNvbnN0IG1lbW9yeVRvdGFsID0gcm91bmQoNi43LCAxKQpjb25zdCBkaXNrVG90YWwgPSA5NgoKY29uc3QgZGV2aWNlcyA9IHsgZGlza3M6IFsndmRhJywgJ3ZkYiddLCBuZXRzOiBbJ2VuczE3JywgJ2V0aDAnXSB9CgpsZXQgY3VycmVudCA9IHsKICBjb3JlcywKICBsb2FkOiB7IG9uZTogMC40MiwgZml2ZTogMC4zNSwgZmlmdGVlbjogMC4yOCB9LAogIGNwdTogMTguNiwKICBtZW1vcnk6IHsgdXNlZDogcm91bmQobWVtb3J5VG90YWwgKiAwLjMyKSwgdG90YWw6IG1lbW9yeVRvdGFsLCBwZXJjZW50OiAzMiB9LAogIGRpc2s6IHsgdXNlZDogMjEuNCwgdG90YWw6IGRpc2tUb3RhbCwgcGVyY2VudDogcm91bmQoKDIxLjQgLyBkaXNrVG90YWwpICogMTAwKSB9LAogIGRpc2tSZWFkOiAwLjA0LAogIGRpc2tXcml0ZTogMC4xMiwKICBuZXRSZWN2OiAwLjQxLAogIG5ldFNlbnQ6IDEuMDYsCiAgZGlza05hbWU6ICd2ZGEnLAogIG5ldE5hbWU6ICdlbnMxNycKfQpsZXQgbW9uaXRvciA9IHsgZW5hYmxlZDogdHJ1ZSwga2VlcERheXM6IDMwLCBpbnRlcnZhbDogNSB9CmxldCBoaXN0b3J5ID0gW10KbGV0IGN1cnJlbnRSYW5nZSA9ICcxMG0nCmNvbnN0IGxpc3RlbmVycyA9IG5ldyBTZXQoKQpsZXQgdGltZXIgPSBudWxsCgpmdW5jdGlvbiBidWlsZEhpc3RvcnkocmFuZ2UpIHsKICBjb25zdCBjZmcgPSB7CiAgICAnMTBtJzogeyBwb2ludHM6IDEyMCwgc3RlcE1zOiA1MDAwLCBiYXNlOiAwLjQyIH0sCiAgICAnMWgnOiB7IHBvaW50czogMTIwLCBzdGVwTXM6IDMwMDAwLCBiYXNlOiAwLjM4IH0sCiAgICAnMWQnOiB7IHBvaW50czogOTYsIHN0ZXBNczogOTAwMDAwLCBiYXNlOiAwLjM0IH0sCiAgICAnN2QnOiB7IHBvaW50czogODQsIHN0ZXBNczogNzIwMDAwMCwgYmFzZTogMC4yOSB9CiAgfVtyYW5nZV0gfHwgeyBwb2ludHM6IDEyMCwgc3RlcE1zOiA1MDAwLCBiYXNlOiAwLjQyIH0KCiAgY29uc3Qgbm93ID0gRGF0ZS5ub3coKQogIGNvbnN0IG91dCA9IFtdCiAgbGV0IG9uZSA9IGNmZy5iYXNlCiAgbGV0IGZpdmUgPSBjZmcuYmFzZSAqIDAuODgKICBsZXQgZmlmdGVlbiA9IGNmZy5iYXNlICogMC43NgogIGZvciAobGV0IGkgPSAwOyBpIDwgY2ZnLnBvaW50czsgaSsrKSB7CiAgICBjb25zdCB3YXZlID0gTWF0aC5zaW4oaSAvIDExKSAqIDAuMTYgKyBNYXRoLnNpbihpIC8gMy43KSAqIDAuMDYKICAgIG9uZSA9IGNsYW1wKGNmZy5iYXNlICsgd2F2ZSArIChNYXRoLnJhbmRvbSgpIC0gMC41KSAqIDAuMTgsIDAuMDUsIGNvcmVzICogMC44NSkKICAgIGZpdmUgPSBjbGFtcChmaXZlICogMC44NiArIG9uZSAqIDAuMTQsIDAuMDUsIGNvcmVzICogMC44KQogICAgZmlmdGVlbiA9IGNsYW1wKGZpZnRlZW4gKiAwLjkyICsgZml2ZSAqIDAuMDgsIDAuMDUsIGNvcmVzICogMC43NSkKICAgIG91dC5wdXNoKHsKICAgICAgdHM6IG5vdyAtIChjZmcucG9pbnRzIC0gMSAtIGkpICogY2ZnLnN0ZXBNcywKICAgICAgb25lOiByb3VuZChvbmUpLAogICAgICBmaXZlOiByb3VuZChmaXZlKSwKICAgICAgZmlmdGVlbjogcm91bmQoZmlmdGVlbikKICAgIH0pCiAgfQogIHJldHVybiBvdXQKfQoKZnVuY3Rpb24gc3RlcExpdmUoKSB7CiAgY3VycmVudC5jcHUgPSBjbGFtcChjdXJyZW50LmNwdSArIChNYXRoLnJhbmRvbSgpIC0gMC40OCkgKiA0LjIsIDQsIDk0KQogIGN1cnJlbnQubWVtb3J5LnBlcmNlbnQgPSBjbGFtcChjdXJyZW50Lm1lbW9yeS5wZXJjZW50ICsgKE1hdGgucmFuZG9tKCkgLSAwLjUpICogMC43LCAxOCwgODgpCiAgY3VycmVudC5tZW1vcnkudXNlZCA9IHJvdW5kKChtZW1vcnlUb3RhbCAqIGN1cnJlbnQubWVtb3J5LnBlcmNlbnQpIC8gMTAwKQogIGN1cnJlbnQuZGlzay5wZXJjZW50ID0gY2xhbXAoY3VycmVudC5kaXNrLnBlcmNlbnQgKyAoTWF0aC5yYW5kb20oKSAtIDAuNSkgKiAwLjA2LCAxNSwgOTApCiAgY3VycmVudC5kaXNrLnVzZWQgPSByb3VuZCgoZGlza1RvdGFsICogY3VycmVudC5kaXNrLnBlcmNlbnQpIC8gMTAwKQoKICBjb25zdCB0YXJnZXQgPSAwLjE4ICsgKGN1cnJlbnQuY3B1IC8gMTAwKSAqIDEuNgogIGN1cnJlbnQubG9hZC5vbmUgPSBjbGFtcChjdXJyZW50LmxvYWQub25lICogMC41NSArIHRhcmdldCAqIDAuNDUgKyAoTWF0aC5yYW5kb20oKSAtIDAuNSkgKiAwLjIyLCAwLjAzLCBjb3JlcyAqIDEuNSkKICBjdXJyZW50LmxvYWQuZml2ZSA9IGNsYW1wKGN1cnJlbnQubG9hZC5maXZlICogMC44OCArIGN1cnJlbnQubG9hZC5vbmUgKiAwLjEyLCAwLjAzLCBjb3JlcyAqIDEuMykKICBjdXJyZW50LmxvYWQuZmlmdGVlbiA9IGNsYW1wKGN1cnJlbnQubG9hZC5maWZ0ZWVuICogMC45NSArIGN1cnJlbnQubG9hZC5maXZlICogMC4wNSwgMC4wMywgY29yZXMgKiAxLjIpCgogIGN1cnJlbnQuZGlza1JlYWQgPSBjbGFtcChjdXJyZW50LmRpc2tSZWFkICsgKE1hdGgucmFuZG9tKCkgLSAwLjUpICogMC4xNiwgMCwgNikKICBjdXJyZW50LmRpc2tXcml0ZSA9IGNsYW1wKGN1cnJlbnQuZGlza1dyaXRlICsgKE1hdGgucmFuZG9tKCkgLSAwLjUpICogMC4yLCAwLCA4KQogIGlmIChNYXRoLnJhbmRvbSgpIDwgMC4wNSkgY3VycmVudC5kaXNrUmVhZCA9IGNsYW1wKGN1cnJlbnQuZGlza1JlYWQgKyBNYXRoLnJhbmRvbSgpICogMS40LCAwLCA4KQogIGN1cnJlbnQubmV0UmVjdiA9IGNsYW1wKGN1cnJlbnQubmV0UmVjdiArIChNYXRoLnJhbmRvbSgpIC0gMC40OCkgKiAwLjUsIDAuMDIsIDQwKQogIGN1cnJlbnQubmV0U2VudCA9IGNsYW1wKGN1cnJlbnQubmV0U2VudCArIChNYXRoLnJhbmRvbSgpIC0gMC40OCkgKiAwLjcsIDAuMDIsIDUwKQoKICBjb25zdCBzYW1wbGUgPSB7CiAgICB0czogRGF0ZS5ub3coKSwKICAgIG9uZTogcm91bmQoY3VycmVudC5sb2FkLm9uZSksCiAgICBmaXZlOiByb3VuZChjdXJyZW50LmxvYWQuZml2ZSksCiAgICBmaWZ0ZWVuOiByb3VuZChjdXJyZW50LmxvYWQuZmlmdGVlbikKICB9CiAgaGlzdG9yeS5wdXNoKHNhbXBsZSkKICBpZiAoaGlzdG9yeS5sZW5ndGggPiAyNDApIGhpc3Rvcnkuc2hpZnQoKQogIGxpc3RlbmVycy5mb3JFYWNoKChjYikgPT4gewogICAgdHJ5IHsgY2IoSlNPTi5wYXJzZShKU09OLnN0cmluZ2lmeShjdXJyZW50KSksIHNhbXBsZSkgfSBjYXRjaCAoXykgeyAvKiBpZ25vcmUgKi8gfQogIH0pCn0KCmZ1bmN0aW9uIGVuc3VyZVRpbWVyKCkgewogIGlmICh0aW1lciB8fCAhbW9uaXRvci5lbmFibGVkKSByZXR1cm4KICB0aW1lciA9IHNldEludGVydmFsKHN0ZXBMaXZlLCAyMDAwKQp9CmZ1bmN0aW9uIHN0b3BUaW1lcigpIHsKICBpZiAodGltZXIpIHsgY2xlYXJJbnRlcnZhbCh0aW1lcik7IHRpbWVyID0gbnVsbCB9Cn0KCi8qKiDlvZPliY3otYTmupDlv6vnhafvvJpHRVQgL2FwaS9vdmVydmlldy9tZXRyaWNz77yI5a6e5pe26YCa6YGTIFdTIC9hcGkvc3lzdGVtL2xpdmXvvIkgKi8KZXhwb3J0IGFzeW5jIGZ1bmN0aW9uIGZldGNoTWV0cmljcygpIHsKICBpZiAoIVVTRV9NT0NLKSByZXR1cm4gcmVxdWVzdCgnR0VUJywgJy9vdmVydmlldy9tZXRyaWNzJykKICBpZiAoIWhpc3RvcnkubGVuZ3RoKSBoaXN0b3J5ID0gYnVpbGRIaXN0b3J5KCcxMG0nKQogIGF3YWl0IGRlbGF5KDgwKQogIHJldHVybiBKU09OLnBhcnNlKEpTT04uc3RyaW5naWZ5KGN1cnJlbnQpKQp9CgovKiog5ZyG546v5oKs5YGc6K+m5oOF77yaR0VUIC9hcGkvb3ZlcnZpZXcvZGV0YWlsICovCmV4cG9ydCBhc3luYyBmdW5jdGlvbiBmZXRjaE92ZXJ2aWV3RGV0YWlsKCkgewogIGlmICghVVNFX01PQ0spIHJldHVybiByZXF1ZXN0KCdHRVQnLCAnL292ZXJ2aWV3L2RldGFpbCcpCiAgYXdhaXQgZGVsYXkoODApCiAgY29uc3QgR0IgPSAxMDI0ICogMTAyNCAqIDEwMjQKICBjb25zdCBNQiA9IDEwMjQgKiAxMDI0CiAgY29uc3QgbWVtVG90YWwgPSBtZW1vcnlUb3RhbCAqIEdCCiAgY29uc3QgbWVtVXNlZCA9IGN1cnJlbnQubWVtb3J5LnVzZWQgKiBHQgogIGNvbnN0IG1lbUZyZWUgPSBNYXRoLm1heCgwLCBtZW1Ub3RhbCAtIG1lbVVzZWQpCiAgY29uc3QgbWVtQ2FjaGVkID0gTWF0aC5yb3VuZChtZW1Ub3RhbCAqIDAuMTQpCiAgY29uc3QgbWVtQnVmZmVycyA9IE1hdGgucm91bmQobWVtVG90YWwgKiAwLjAzKQogIGNvbnN0IG1lbVNoYXJlZCA9IE1hdGgucm91bmQobWVtVG90YWwgKiAwLjAyKQogIGNvbnN0IG1lbUF2YWlsYWJsZSA9IE1hdGgubWF4KDAsIG1lbUZyZWUgKyBtZW1DYWNoZWQgKyBtZW1CdWZmZXJzKQogIGNvbnN0IGRpc2tUb3RhbEJ5dGVzID0gZGlza1RvdGFsICogR0IKICBjb25zdCBkaXNrVXNlZEJ5dGVzID0gY3VycmVudC5kaXNrLnVzZWQgKiBHQgogIGNvbnN0IGRpc2tGcmVlQnl0ZXMgPSBNYXRoLm1heCgwLCBkaXNrVG90YWxCeXRlcyAtIGRpc2tVc2VkQnl0ZXMpCiAgY29uc3QgY3B1TG9hZCA9IGN1cnJlbnQuY3B1IC8gMTAwCiAgY29uc3QgY29yZVVzYWdlcyA9IEFycmF5LmZyb20oeyBsZW5ndGg6IGNvcmVzIH0sIChfLCBpKSA9PgogICAgcm91bmQoY2xhbXAoY3VycmVudC5jcHUgKyBNYXRoLnNpbihpICogMi4xICsgY3VycmVudC5sb2FkLm9uZSkgKiA5ICsgKGkgJSAyID8gMi40IDogLTEuOCksIDEsIDk5KSwgMSkKICApCiAgY29uc3QgY3B1U3VtID0gY29yZVVzYWdlcy5yZWR1Y2UoKGEsIGIpID0+IGEgKyBiLCAwKQogIGNvbnN0IGlkbGUgPSByb3VuZChNYXRoLm1heCgwLCAxMDAgLSBjcHVTdW0gLyBjb3JlcyksIDEpCiAgY29uc3QgdXNlciA9IHJvdW5kKGNwdUxvYWQgKiA2MiwgMSkKICBjb25zdCBzeXMgPSByb3VuZChjcHVMb2FkICogMjQsIDEpCiAgY29uc3QgaW93YWl0ID0gcm91bmQoTWF0aC5tYXgoMC4xLCAxMDAgLSBpZGxlIC0gdXNlciAtIHN5cyAtIDAuNiksIDEpCiAgY29uc3QgcHJvY3MgPSBbCiAgICB7IHBpZDogMTQyOCwgbmFtZTogJ3BhbmVsZCcsIGNwdTogMC45ICsgY3B1TG9hZCAqIDIuMiwgbWVtb3J5Qnl0ZXM6IE1hdGgucm91bmQoODYgKiBNQikgfSwKICAgIHsgcGlkOiAxMTA0LCBuYW1lOiAnbmdpbng6IHdvcmtlcicsIGNwdTogMC40ICsgY3B1TG9hZCAqIDEuNiwgbWVtb3J5Qnl0ZXM6IE1hdGgucm91bmQoNDIgKiBNQikgfSwKICAgIHsgcGlkOiA5MzYsIG5hbWU6ICdteXNxbGQnLCBjcHU6IDAuNiArIGNwdUxvYWQgKiAzLjQsIG1lbW9yeUJ5dGVzOiBNYXRoLnJvdW5kKDYxMiAqIE1CKSB9LAogICAgeyBwaWQ6IDE3MjAsIG5hbWU6ICdwaHAtZnBtOiBwb29sIHd3dycsIGNwdTogMC4zICsgY3B1TG9hZCAqIDIuMSwgbWVtb3J5Qnl0ZXM6IE1hdGgucm91bmQoMTE4ICogTUIpIH0sCiAgICB7IHBpZDogMjA1MSwgbmFtZTogJ25vZGUgc2VydmVyLmpzJywgY3B1OiAwLjIgKyBjcHVMb2FkICogMS4zLCBtZW1vcnlCeXRlczogTWF0aC5yb3VuZCg3NCAqIE1CKSB9CiAgXQogIGNvbnN0IHRvcCA9IHByb2NzLm1hcCgocCkgPT4gKHsgLi4ucCwgY3B1OiByb3VuZChwLmNwdSwgMSkgfSkpCiAgY29uc3QgbWVtb3J5VG9wID0gWy4uLnRvcF0uc29ydCgoYSwgYikgPT4gYi5tZW1vcnlCeXRlcyAtIGEubWVtb3J5Qnl0ZXMpCgogIHJldHVybiB7CiAgICBjcHVzOiBjb3JlcywKICAgIGNwdVBlcmNlbnQ6IGN1cnJlbnQuY3B1LAogICAgcGh5c2ljYWxDb3JlczogMiwKICAgIGNwdVNvY2tldHM6IDEsCiAgICBjcHVNb2RlbDogJ0ludGVsKFIpIFhlb24oUikgUGxhdGludW0gODQ4OEMnLAogICAgbG9hZDogeyAuLi5jdXJyZW50LmxvYWQgfSwKICAgIHByb2NzUnVubmluZzogMSArIE1hdGgucm91bmQoY3B1TG9hZCAqIDIpLAogICAgcHJvY2Vzc0NvdW50OiAxMjgsCiAgICBjcHVTdGF0ZXM6IFsKICAgICAgeyBsYWJlbDogJ+eUqOaIt+aAgScsIHZhbHVlOiBgJHt1c2VyfSVgIH0sCiAgICAgIHsgbGFiZWw6ICfns7vnu5/mgIEnLCB2YWx1ZTogYCR7c3lzfSVgIH0sCiAgICAgIHsgbGFiZWw6ICdJTyDnrYnlvoUnLCB2YWx1ZTogYCR7aW93YWl0fSVgIH0sCiAgICAgIHsgbGFiZWw6ICfnqbrpl7InLCB2YWx1ZTogYCR7aWRsZX0lYCB9LAogICAgICB7IGxhYmVsOiAn56Gs5Lit5patJywgdmFsdWU6ICcwLjIlJyB9LAogICAgICB7IGxhYmVsOiAn6L2v5Lit5patJywgdmFsdWU6ICcwLjQlJyB9CiAgICBdLAogICAgY3B1Q29yZXM6IGNvcmVVc2FnZXMsCiAgICBjcHVUb3A6IHRvcCwKICAgIG1lbW9yeTogewogICAgICB0b3RhbDogbWVtVG90YWwsIHVzZWQ6IG1lbVVzZWQsIGZyZWU6IG1lbUZyZWUsIHNoYXJlZDogbWVtU2hhcmVkLAogICAgICBhdmFpbGFibGU6IG1lbUF2YWlsYWJsZSwgYnVmZmVyczogbWVtQnVmZmVycywgY2FjaGVkOiBtZW1DYWNoZWQsCiAgICAgIHBlcmNlbnQ6IGN1cnJlbnQubWVtb3J5LnBlcmNlbnQKICAgIH0sCiAgICBtZW1vcnlUb3AsCiAgICBkaXNrOiB7CiAgICAgIG1vdW50OiAnLycsIGRldmljZTogY3VycmVudC5kaXNrTmFtZSwgZmlsZXN5c3RlbTogJ2V4dDQnLAogICAgICB0b3RhbDogZGlza1RvdGFsQnl0ZXMsIHVzZWQ6IGRpc2tVc2VkQnl0ZXMsIGZyZWU6IGRpc2tGcmVlQnl0ZXMsCiAgICAgIHBlcmNlbnQ6IGN1cnJlbnQuZGlzay5wZXJjZW50CiAgICB9LAogICAgaW5vZGVzOiB7IHRvdGFsOiA2MjkxNDU2LCB1c2VkOiAxNDIwODMsIGZyZWU6IDYxNDkzNzMgfSwKICAgIHBhcnRpdGlvbnM6IFsKICAgICAgeyBtb3VudDogJy9ib290L2VmaScsIGZpbGVzeXN0ZW06ICd2ZmF0JywgdXNlZDogTWF0aC5yb3VuZCg4MiAqIE1CKSwgdG90YWw6IE1hdGgucm91bmQoNTEyICogTUIpIH0KICAgIF0KICB9Cn0KCi8qKiDljoblj7Lmm7Lnur/vvJpHRVQgL2FwaS9vdmVydmlldy9oaXN0b3J5P3JhbmdlPSAqLwpleHBvcnQgYXN5bmMgZnVuY3Rpb24gZmV0Y2hIaXN0b3J5KHJhbmdlID0gJzEwbScpIHsKICBpZiAoIVVTRV9NT0NLKSByZXR1cm4gcmVxdWVzdCgnR0VUJywgJy9vdmVydmlldy9oaXN0b3J5JywgeyByYW5nZSB9KQogIGF3YWl0IGRlbGF5KDEyMCkKICBpZiAoIWhpc3RvcnkubGVuZ3RoIHx8IGN1cnJlbnRSYW5nZSAhPT0gcmFuZ2UpIHsKICAgIGN1cnJlbnRSYW5nZSA9IHJhbmdlCiAgICBoaXN0b3J5ID0gYnVpbGRIaXN0b3J5KHJhbmdlKQogICAgY29uc3QgbGFzdCA9IGhpc3RvcnlbaGlzdG9yeS5sZW5ndGggLSAxXQogICAgbGFzdC5vbmUgPSByb3VuZChjdXJyZW50LmxvYWQub25lKQogICAgbGFzdC5maXZlID0gcm91bmQoY3VycmVudC5sb2FkLmZpdmUpCiAgICBsYXN0LmZpZnRlZW4gPSByb3VuZChjdXJyZW50LmxvYWQuZmlmdGVlbikKICB9CiAgcmV0dXJuIEpTT04ucGFyc2UoSlNPTi5zdHJpbmdpZnkoaGlzdG9yeSkpCn0KCi8qKiDnm5Hmjqforr7nva7vvJpHRVQgL2FwaS9vdmVydmlldy9tb25pdG9yICovCmV4cG9ydCBhc3luYyBmdW5jdGlvbiBmZXRjaE1vbml0b3IoKSB7CiAgaWYgKCFVU0VfTU9DSykgcmV0dXJuIHJlcXVlc3QoJ0dFVCcsICcvb3ZlcnZpZXcvbW9uaXRvcicpCiAgYXdhaXQgZGVsYXkoNjApCiAgcmV0dXJuIHsgLi4ubW9uaXRvciB9Cn0KCi8qKiDkv53lrZjnm5Hmjqforr7nva7vvJpQVVQgL2FwaS9vdmVydmlldy9tb25pdG9yICovCmV4cG9ydCBhc3luYyBmdW5jdGlvbiBzYXZlTW9uaXRvcihwYXlsb2FkKSB7CiAgaWYgKCFVU0VfTU9DSykgcmV0dXJuIHJlcXVlc3QoJ1BVVCcsICcvb3ZlcnZpZXcvbW9uaXRvcicsIHBheWxvYWQpCiAgYXdhaXQgZGVsYXkoMTIwKQogIG1vbml0b3IgPSB7IC4uLm1vbml0b3IsIC4uLnBheWxvYWQgfQogIGlmIChtb25pdG9yLmVuYWJsZWQpIGVuc3VyZVRpbWVyKCkKICBlbHNlIHN0b3BUaW1lcigpCiAgcmV0dXJuIHsgLi4ubW9uaXRvciB9Cn0KCi8qKiDmuIXnqbrljoblj7LvvJpQT1NUIC9hcGkvb3ZlcnZpZXcvbW9uaXRvci9jbGVhciAqLwpleHBvcnQgYXN5bmMgZnVuY3Rpb24gY2xlYXJIaXN0b3J5KCkgewogIGlmICghVVNFX01PQ0spIHJldHVybiByZXF1ZXN0KCdQT1NUJywgJy9vdmVydmlldy9tb25pdG9yL2NsZWFyJykKICBhd2FpdCBkZWxheSgxMjApCiAgaGlzdG9yeSA9IFt7IHRzOiBEYXRlLm5vdygpLCBvbmU6IDAsIGZpdmU6IDAsIGZpZnRlZW46IDAgfV0KICByZXR1cm4gdHJ1ZQp9CgpleHBvcnQgZnVuY3Rpb24gZ2V0SGlzdG9yeVJhbmdlKCkgewogIHJldHVybiBjdXJyZW50UmFuZ2UKfQoKLyoqIOiuoumYheWunuaXtumHh+agt++8m+i/lOWbnuWPlua2iOiuoumYheWHveaVsCAqLwpleHBvcnQgZnVuY3Rpb24gc3Vic2NyaWJlTGl2ZShjYikgewogIGlmICghVVNFX01PQ0spIHsKICAgIGxldCB3cyA9IG51bGwKICAgIGxldCB0aW1lciA9IG51bGwKICAgIGxldCBjbG9zZWQgPSBmYWxzZQogICAgY29uc3QgY29ubmVjdCA9ICgpID0+IHsKICAgICAgaWYgKGNsb3NlZCkgcmV0dXJuCiAgICAgIGNvbnN0IHByb3RvID0gbG9jYXRpb24ucHJvdG9jb2wgPT09ICdodHRwczonID8gJ3dzczonIDogJ3dzOicKICAgICAgdHJ5IHsKICAgICAgICB3cyA9IG5ldyBXZWJTb2NrZXQoYCR7cHJvdG99Ly8ke2xvY2F0aW9uLmhvc3R9JHthcGlVcmwoJy9zeXN0ZW0vbGl2ZScpfWApCiAgICAgIH0gY2F0Y2ggKF8pIHsKICAgICAgICB0aW1lciA9IHNldFRpbWVvdXQoY29ubmVjdCwgMzAwMCkKICAgICAgICByZXR1cm4KICAgICAgfQogICAgICB3cy5vbm1lc3NhZ2UgPSAoZXYpID0+IHsKICAgICAgICB0cnkgewogICAgICAgICAgY29uc3QgbXNnID0gSlNPTi5wYXJzZShldi5kYXRhKQogICAgICAgICAgaWYgKG1zZy5tZXRyaWNzKSBjYihtc2cubWV0cmljcywgbXNnLnNhbXBsZSkKICAgICAgICB9IGNhdGNoIChfKSB7IC8qIGlnbm9yZSAqLyB9CiAgICAgIH0KICAgICAgd3Mub25jbG9zZSA9ICgpID0+IHsgaWYgKCFjbG9zZWQpIHRpbWVyID0gc2V0VGltZW91dChjb25uZWN0LCAzMDAwKSB9CiAgICAgIHdzLm9uZXJyb3IgPSAoKSA9PiB7IHRyeSB7IHdzLmNsb3NlKCkgfSBjYXRjaCAoXykgeyAvKiBpZ25vcmUgKi8gfSB9CiAgICB9CiAgICBjb25uZWN0KCkKICAgIHJldHVybiAoKSA9PiB7CiAgICAgIGNsb3NlZCA9IHRydWUKICAgICAgY2xlYXJUaW1lb3V0KHRpbWVyKQogICAgICBpZiAod3MpIHsgdHJ5IHsgd3MuY2xvc2UoKSB9IGNhdGNoIChfKSB7IC8qIGlnbm9yZSAqLyB9IH0KICAgIH0KICB9CiAgbGlzdGVuZXJzLmFkZChjYikKICBlbnN1cmVUaW1lcigpCiAgcmV0dXJuICgpID0+IHsKICAgIGxpc3RlbmVycy5kZWxldGUoY2IpCiAgICBpZiAoIWxpc3RlbmVycy5zaXplKSBzdG9wVGltZXIoKQogIH0KfQoKLyoqIOiuoeWIkuS7u+WKoeaVsOWNoOS9je+8muW+heiuoeWIkuS7u+WKoeaooeWdl+aOpeWFpSAvYXBpL2Nyb24vc3RhdHVzICovCmV4cG9ydCBhc3luYyBmdW5jdGlvbiBmZXRjaENyb25Db3VudCgpIHsKICBpZiAoIVVTRV9NT0NLKSByZXR1cm4gcmVxdWVzdCgnR0VUJywgJy9jcm9uL3N0YXR1cycpCiAgcmV0dXJuIDMKfQoKLyoqIOejgeebmOS4jue9keWNoeWIl+ihqO+8mkdFVCAvYXBpL292ZXJ2aWV3L2RldmljZXMgKi8KZXhwb3J0IGFzeW5jIGZ1bmN0aW9uIGZldGNoRGV2aWNlcygpIHsKICBpZiAoIVVTRV9NT0NLKSByZXR1cm4gcmVxdWVzdCgnR0VUJywgJy9vdmVydmlldy9kZXZpY2VzJykKICBhd2FpdCBkZWxheSg2MCkKICByZXR1cm4gSlNPTi5wYXJzZShKU09OLnN0cmluZ2lmeShkZXZpY2VzKSkKfQoKLyoqIOWbm+mhuei2i+WKv+absue6v++8mkdFVCAvYXBpL292ZXJ2aWV3L3Nlcmllcz9tZXRyaWM9JnJhbmdlPSZzdGVwPSZkZXZpY2U9ICovCmV4cG9ydCBhc3luYyBmdW5jdGlvbiBmZXRjaFNlcmllcyhtZXRyaWMsIHBhcmFtcyA9IHt9KSB7CiAgaWYgKCFVU0VfTU9DSykgcmV0dXJuIHJlcXVlc3QoJ0dFVCcsICcvb3ZlcnZpZXcvc2VyaWVzJywgeyBtZXRyaWMsIC4uLnBhcmFtcyB9KQogIGF3YWl0IGRlbGF5KDEyMCkKICBjb25zdCBzdGVwID0gTnVtYmVyKHBhcmFtcy5zdGVwKSB8fCA1CiAgY29uc3QgcmFuZ2UgPSBwYXJhbXMucmFuZ2UgfHwgJ3JlY2VudCcKICBjb25zdCBkZXZpY2UgPSBwYXJhbXMuZGV2aWNlIHx8ICcnCiAgY29uc3QgY2ZnID0gewogICAgcmVjZW50OiB7IHBvaW50czogc3RlcCA9PT0gNSA/IDEyMCA6IHN0ZXAgPT09IDEwID8gMTIwIDogNjAsIHN0ZXBNczogc3RlcCAqIDEwMDAgfSwKICAgIHRvZGF5OiB7IHBvaW50czogOTYsIHN0ZXBNczogOTAwMDAwIH0sCiAgICB5ZXN0ZXJkYXk6IHsgcG9pbnRzOiA5Niwgc3RlcE1zOiA5MDAwMDAgfSwKICAgICc3ZCc6IHsgcG9pbnRzOiA4NCwgc3RlcE1zOiA3MjAwMDAwIH0sCiAgICBjdXN0b206IHsgcG9pbnRzOiA3Miwgc3RlcE1zOiAxODAwMDAwIH0KICB9W3JhbmdlXSB8fCB7IHBvaW50czogMTIwLCBzdGVwTXM6IDUwMDAgfQoKICBjb25zdCBiYXNlID0gewogICAgY3B1OiBbY3VycmVudC5jcHVdLAogICAgbWVtOiBbY3VycmVudC5tZW1vcnkucGVyY2VudF0sCiAgICBkaXNrOiBbY3VycmVudC5kaXNrUmVhZCwgY3VycmVudC5kaXNrV3JpdGVdLAogICAgbmV0OiBbY3VycmVudC5uZXRSZWN2LCBjdXJyZW50Lm5ldFNlbnRdCiAgfVttZXRyaWNdIHx8IFswXQogIGNvbnN0IHNjYWxlID0geyBjcHU6IDE0LCBtZW06IDMsIGRpc2s6IDAuNDUsIG5ldDogMS4yIH1bbWV0cmljXSB8fCAxCiAgY29uc3Qgb2Zmc2V0ID0gZGV2aWNlID09PSAndmRiJyB8fCBkZXZpY2UgPT09ICdldGgwJyA/IDAuMzcgOiAxCiAgY29uc3Qgbm93ID0gRGF0ZS5ub3coKQogIGNvbnN0IG91dCA9IFtdCiAgZm9yIChsZXQgaSA9IDA7IGkgPCBjZmcucG9pbnRzOyBpKyspIHsKICAgIGNvbnN0IHdhdmUgPSBNYXRoLnNpbihpIC8gOSArIG9mZnNldCkgKiAwLjQ1ICsgTWF0aC5zaW4oaSAvIDMuMSArIG9mZnNldCAqIDIpICogMC4yCiAgICBjb25zdCB2YWx1ZXMgPSBiYXNlLm1hcCgoYiwgaWR4KSA9PiB7CiAgICAgIGNvbnN0IHNwaWtlID0gTWF0aC5yYW5kb20oKSA8IDAuMDQgPyBNYXRoLnJhbmRvbSgpICogc2NhbGUgKiAwLjggOiAwCiAgICAgIHJldHVybiByb3VuZChjbGFtcChiICogb2Zmc2V0ICsgd2F2ZSAqIHNjYWxlICogKGlkeCA/IDAuNyA6IDEpICsgKE1hdGgucmFuZG9tKCkgLSAwLjUpICogc2NhbGUgKiAwLjQgKyBzcGlrZSwgMCwgbWV0cmljID09PSAnY3B1JyB8fCBtZXRyaWMgPT09ICdtZW0nID8gMTAwIDogOTk5KSwgMikKICAgIH0pCiAgICBvdXQucHVzaCh7IHRzOiBub3cgLSAoY2ZnLnBvaW50cyAtIDEgLSBpKSAqIGNmZy5zdGVwTXMsIHZhbHVlcyB9KQogIH0KICByZXR1cm4gb3V0Cn0KCi8qKiDlvZPliY3lm5vpobnlrp7ml7bmlofmnKzvvJrnlLEgbWV0cmljcyDlv6vnhafmoLzlvI/ljJYgKi8KZXhwb3J0IGZ1bmN0aW9uIGZvcm1hdE1ldHJpY0xpdmUobWV0cmljLCBtKSB7CiAgaWYgKG1ldHJpYyA9PT0gJ2NwdScpIHJldHVybiBgJHsobS5jcHUgPz8gMCkudG9GaXhlZCgxKX0lYAogIGlmIChtZXRyaWMgPT09ICdtZW0nKSByZXR1cm4gYCR7KG0ubWVtb3J5Py5wZXJjZW50ID8/IDApLnRvRml4ZWQoMSl9JWAKICBpZiAobWV0cmljID09PSAnZGlzaycpIHJldHVybiBg6K+7ICR7KG0uZGlza1JlYWQgPz8gMCkudG9GaXhlZCgyKX0gTUIvcyDCtyDlhpkgJHsobS5kaXNrV3JpdGUgPz8gMCkudG9GaXhlZCgyKX0gTUIvc2AKICBpZiAobWV0cmljID09PSAnbmV0JykgcmV0dXJuIGDkuIvooYwgJHsobS5uZXRSZWN2ID8/IDApLnRvRml4ZWQoMil9IEtCL3Mgwrcg5LiK6KGMICR7KG0ubmV0U2VudCA/PyAwKS50b0ZpeGVkKDIpfSBLQi9zYAogIHJldHVybiAnJwp9Cg==
+/**
+ * 概览仪表盘数据契约（Go 后端照此实现，前端无需改动）
+ *
+ *   GET  /api/overview/metrics                 当前资源快照
+ *        -> { cores, load:{one,five,fifteen}, cpu, memory:{used,total,percent},
+ *             disk:{used,total,percent}, diskRead, diskWrite, netRecv, netSent,
+ *             diskName:'vda', netName:'ens17' }
+ *   GET  /api/overview/detail                  圆环悬停详情（容量字段统一为字节）
+ *        -> { cpus, cpuPercent, physicalCores, cpuSockets, cpuModel,
+ *             load:{one,five,fifteen}, procsRunning, processCount, cpuStates:[{label,value}],
+ *             cpuCores:[percent], cpuTop:[{pid,name,cpu,memoryBytes}],
+ *             memory:{total,used,free,shared,available,buffers,cached,percent},
+ *             memoryTop:[{pid,name,cpu,memoryBytes}],
+ *             disk:{mount,device,filesystem,total,used,free,percent},
+ *             inodes:{total,used,free}, partitions:[{mount,filesystem,used,total}] }
+ *   GET  /api/overview/history?range=10m|1h|1d|7d
+ *        -> [{ ts, one, five, fifteen }]
+ *   GET  /api/overview/devices                 -> { disks:['vda'], nets:['ens17'] }
+ *   GET  /api/overview/series?metric=cpu|mem|disk|net&range=&step=&device=
+ *        -> [{ ts, values:[...] }]
+ *   GET  /api/overview/monitor                 监控设置 -> { enabled, keepDays, interval }
+ *   PUT  /api/overview/monitor                 保存监控设置
+ *   POST /api/overview/monitor/clear           清空历史
+ *   WS   /api/system/live                      每秒推送一次 metrics 快照
+ *
+ * 业务计数复用已有接口：
+ *   GET  /api/sites/status                     站点总数 / 运行中 / 已停止 / 已到期
+ *   GET  /api/sites                            由 ssl 字段统计证书数
+ * 计划任务数待「计划任务」模块实现后接入 /api/cron/status。
+ */
+import { apiUrl, delay, request, USE_MOCK } from './client'
+
+const GB = 1024 * 1024 * 1024
+
+function clamp(v, min, max) {
+  return Math.min(max, Math.max(min, v))
+}
+function round(v, d = 2) {
+  return Number(v.toFixed(d))
+}
+
+const cores = 4
+const memoryTotal = round(6.7, 1)
+const diskTotal = 96
+
+const devices = { disks: ['vda', 'vdb'], nets: ['ens17', 'eth0'] }
+
+let current = {
+  cores,
+  load: { one: 0.42, five: 0.35, fifteen: 0.28 },
+  cpu: 18.6,
+  memory: { used: round(memoryTotal * 0.32), total: memoryTotal, percent: 32 },
+  disk: { used: 21.4, total: diskTotal, percent: round((21.4 / diskTotal) * 100) },
+  diskRead: 0.04,
+  diskWrite: 0.12,
+  netRecv: 0.41,
+  netSent: 1.06,
+  diskName: 'vda',
+  netName: 'ens17'
+}
+let monitor = { enabled: true, keepDays: 30, interval: 5 }
+let history = []
+let currentRange = '10m'
+const listeners = new Set()
+let timer = null
+
+function buildHistory(range) {
+  const cfg = {
+    '10m': { points: 120, stepMs: 5000, base: 0.42 },
+    '1h': { points: 120, stepMs: 30000, base: 0.38 },
+    '1d': { points: 96, stepMs: 900000, base: 0.34 },
+    '7d': { points: 84, stepMs: 7200000, base: 0.29 }
+  }[range] || { points: 120, stepMs: 5000, base: 0.42 }
+
+  const now = Date.now()
+  const out = []
+  let one = cfg.base
+  let five = cfg.base * 0.88
+  let fifteen = cfg.base * 0.76
+  for (let i = 0; i < cfg.points; i++) {
+    const wave = Math.sin(i / 11) * 0.16 + Math.sin(i / 3.7) * 0.06
+    one = clamp(cfg.base + wave + (Math.random() - 0.5) * 0.18, 0.05, cores * 0.85)
+    five = clamp(five * 0.86 + one * 0.14, 0.05, cores * 0.8)
+    fifteen = clamp(fifteen * 0.92 + five * 0.08, 0.05, cores * 0.75)
+    out.push({
+      ts: now - (cfg.points - 1 - i) * cfg.stepMs,
+      one: round(one),
+      five: round(five),
+      fifteen: round(fifteen)
+    })
+  }
+  return out
+}
+
+function stepLive() {
+  current.cpu = clamp(current.cpu + (Math.random() - 0.48) * 4.2, 4, 94)
+  current.memory.percent = clamp(current.memory.percent + (Math.random() - 0.5) * 0.7, 18, 88)
+  current.memory.used = round((memoryTotal * current.memory.percent) / 100)
+  current.disk.percent = clamp(current.disk.percent + (Math.random() - 0.5) * 0.06, 15, 90)
+  current.disk.used = round((diskTotal * current.disk.percent) / 100)
+
+  const target = 0.18 + (current.cpu / 100) * 1.6
+  current.load.one = clamp(current.load.one * 0.55 + target * 0.45 + (Math.random() - 0.5) * 0.22, 0.03, cores * 1.5)
+  current.load.five = clamp(current.load.five * 0.88 + current.load.one * 0.12, 0.03, cores * 1.3)
+  current.load.fifteen = clamp(current.load.fifteen * 0.95 + current.load.five * 0.05, 0.03, cores * 1.2)
+
+  current.diskRead = clamp(current.diskRead + (Math.random() - 0.5) * 0.16, 0, 6)
+  current.diskWrite = clamp(current.diskWrite + (Math.random() - 0.5) * 0.2, 0, 8)
+  if (Math.random() < 0.05) current.diskRead = clamp(current.diskRead + Math.random() * 1.4, 0, 8)
+  current.netRecv = clamp(current.netRecv + (Math.random() - 0.48) * 0.5, 0.02, 40)
+  current.netSent = clamp(current.netSent + (Math.random() - 0.48) * 0.7, 0.02, 50)
+
+  const sample = {
+    ts: Date.now(),
+    one: round(current.load.one),
+    five: round(current.load.five),
+    fifteen: round(current.load.fifteen)
+  }
+  history.push(sample)
+  if (history.length > 240) history.shift()
+  listeners.forEach((cb) => {
+    try { cb(JSON.parse(JSON.stringify(current)), sample) } catch (_) { /* ignore */ }
+  })
+}
+
+function ensureTimer() {
+  if (timer || !monitor.enabled) return
+  timer = setInterval(stepLive, 2000)
+}
+function stopTimer() {
+  if (timer) { clearInterval(timer); timer = null }
+}
+
+/** 当前资源快照：GET /api/overview/metrics（实时通道 WS /api/system/live） */
+export async function fetchMetrics() {
+  if (!USE_MOCK) return request('GET', '/overview/metrics')
+  if (!history.length) history = buildHistory('10m')
+  await delay(80)
+  return JSON.parse(JSON.stringify(current))
+}
+
+/** 圆环悬停详情：GET /api/overview/detail */
+export async function fetchOverviewDetail() {
+  if (!USE_MOCK) return request('GET', '/overview/detail')
+  await delay(80)
+  const GB = 1024 * 1024 * 1024
+  const MB = 1024 * 1024
+  const memTotal = memoryTotal * GB
+  const memUsed = current.memory.used * GB
+  const memFree = Math.max(0, memTotal - memUsed)
+  const memCached = Math.round(memTotal * 0.14)
+  const memBuffers = Math.round(memTotal * 0.03)
+  const memShared = Math.round(memTotal * 0.02)
+  const memAvailable = Math.max(0, memFree + memCached + memBuffers)
+  const diskTotalBytes = diskTotal * GB
+  const diskUsedBytes = current.disk.used * GB
+  const diskFreeBytes = Math.max(0, diskTotalBytes - diskUsedBytes)
+  const cpuLoad = current.cpu / 100
+  const coreUsages = Array.from({ length: cores }, (_, i) =>
+    round(clamp(current.cpu + Math.sin(i * 2.1 + current.load.one) * 9 + (i % 2 ? 2.4 : -1.8), 1, 99), 1)
+  )
+  const cpuSum = coreUsages.reduce((a, b) => a + b, 0)
+  const idle = round(Math.max(0, 100 - cpuSum / cores), 1)
+  const user = round(cpuLoad * 62, 1)
+  const sys = round(cpuLoad * 24, 1)
+  const iowait = round(Math.max(0.1, 100 - idle - user - sys - 0.6), 1)
+  const procs = [
+    { pid: 1428, name: 'paneld', cpu: 0.9 + cpuLoad * 2.2, memoryBytes: Math.round(86 * MB) },
+    { pid: 1104, name: 'nginx: worker', cpu: 0.4 + cpuLoad * 1.6, memoryBytes: Math.round(42 * MB) },
+    { pid: 936, name: 'mysqld', cpu: 0.6 + cpuLoad * 3.4, memoryBytes: Math.round(612 * MB) },
+    { pid: 1720, name: 'php-fpm: pool www', cpu: 0.3 + cpuLoad * 2.1, memoryBytes: Math.round(118 * MB) },
+    { pid: 2051, name: 'node server.js', cpu: 0.2 + cpuLoad * 1.3, memoryBytes: Math.round(74 * MB) }
+  ]
+  const top = procs.map((p) => ({ ...p, cpu: round(p.cpu, 1) }))
+  const memoryTop = [...top].sort((a, b) => b.memoryBytes - a.memoryBytes)
+
+  return {
+    cpus: cores,
+    cpuPercent: current.cpu,
+    physicalCores: 2,
+    cpuSockets: 1,
+    cpuModel: 'Intel(R) Xeon(R) Platinum 8488C',
+    load: { ...current.load },
+    procsRunning: 1 + Math.round(cpuLoad * 2),
+    processCount: 128,
+    cpuStates: [
+      { label: '用户态', value: `${user}%` },
+      { label: '系统态', value: `${sys}%` },
+      { label: 'IO 等待', value: `${iowait}%` },
+      { label: '空闲', value: `${idle}%` },
+      { label: '硬中断', value: '0.2%' },
+      { label: '软中断', value: '0.4%' }
+    ],
+    cpuCores: coreUsages,
+    cpuTop: top,
+    memory: {
+      total: memTotal, used: memUsed, free: memFree, shared: memShared,
+      available: memAvailable, buffers: memBuffers, cached: memCached,
+      percent: current.memory.percent
+    },
+    memoryTop,
+    disk: {
+      mount: '/', device: current.diskName, filesystem: 'ext4',
+      total: diskTotalBytes, used: diskUsedBytes, free: diskFreeBytes,
+      percent: current.disk.percent
+    },
+    inodes: { total: 6291456, used: 142083, free: 6149373 },
+    partitions: [
+      { mount: '/boot/efi', filesystem: 'vfat', used: Math.round(82 * MB), total: Math.round(512 * MB) }
+    ]
+  }
+}
+
+/** 历史曲线：GET /api/overview/history?range= */
+export async function fetchHistory(range = '10m') {
+  if (!USE_MOCK) return request('GET', '/overview/history', { range })
+  await delay(120)
+  if (!history.length || currentRange !== range) {
+    currentRange = range
+    history = buildHistory(range)
+    const last = history[history.length - 1]
+    last.one = round(current.load.one)
+    last.five = round(current.load.five)
+    last.fifteen = round(current.load.fifteen)
+  }
+  return JSON.parse(JSON.stringify(history))
+}
+
+/** 监控设置：GET /api/overview/monitor */
+export async function fetchMonitor() {
+  if (!USE_MOCK) return request('GET', '/overview/monitor')
+  await delay(60)
+  return { ...monitor }
+}
+
+/** 保存监控设置：PUT /api/overview/monitor */
+export async function saveMonitor(payload) {
+  if (!USE_MOCK) return request('PUT', '/overview/monitor', payload)
+  await delay(120)
+  monitor = { ...monitor, ...payload }
+  if (monitor.enabled) ensureTimer()
+  else stopTimer()
+  return { ...monitor }
+}
+
+/** 清空历史：POST /api/overview/monitor/clear */
+export async function clearHistory() {
+  if (!USE_MOCK) return request('POST', '/overview/monitor/clear')
+  await delay(120)
+  history = [{ ts: Date.now(), one: 0, five: 0, fifteen: 0 }]
+  return true
+}
+
+export function getHistoryRange() {
+  return currentRange
+}
+
+/** 订阅实时采样；返回取消订阅函数 */
+export function subscribeLive(cb) {
+  if (!USE_MOCK) {
+    let ws = null
+    let timer = null
+    let closed = false
+    const connect = () => {
+      if (closed) return
+      const proto = location.protocol === 'https:' ? 'wss:' : 'ws:'
+      try {
+        ws = new WebSocket(`${proto}//${location.host}${apiUrl('/system/live')}`)
+      } catch (_) {
+        timer = setTimeout(connect, 3000)
+        return
+      }
+      ws.onmessage = (ev) => {
+        try {
+          const msg = JSON.parse(ev.data)
+          if (msg.metrics) cb(msg.metrics, msg.sample)
+        } catch (_) { /* ignore */ }
+      }
+      ws.onclose = () => { if (!closed) timer = setTimeout(connect, 3000) }
+      ws.onerror = () => { try { ws.close() } catch (_) { /* ignore */ } }
+    }
+    connect()
+    return () => {
+      closed = true
+      clearTimeout(timer)
+      if (ws) { try { ws.close() } catch (_) { /* ignore */ } }
+    }
+  }
+  listeners.add(cb)
+  ensureTimer()
+  return () => {
+    listeners.delete(cb)
+    if (!listeners.size) stopTimer()
+  }
+}
+
+/** 计划任务数占位：待计划任务模块接入 /api/cron/status */
+export async function fetchCronCount() {
+  if (!USE_MOCK) return request('GET', '/cron/status')
+  return 3
+}
+
+/** 磁盘与网卡列表：GET /api/overview/devices */
+export async function fetchDevices() {
+  if (!USE_MOCK) return request('GET', '/overview/devices')
+  await delay(60)
+  return JSON.parse(JSON.stringify(devices))
+}
+
+/** 四项趋势曲线：GET /api/overview/series?metric=&range=&step=&device= */
+export async function fetchSeries(metric, params = {}) {
+  if (!USE_MOCK) return request('GET', '/overview/series', { metric, ...params })
+  await delay(120)
+  const step = Number(params.step) || 5
+  const range = params.range || 'recent'
+  const device = params.device || ''
+  const cfg = {
+    recent: { points: step === 5 ? 120 : step === 10 ? 120 : 60, stepMs: step * 1000 },
+    today: { points: 96, stepMs: 900000 },
+    yesterday: { points: 96, stepMs: 900000 },
+    '7d': { points: 84, stepMs: 7200000 },
+    custom: { points: 72, stepMs: 1800000 }
+  }[range] || { points: 120, stepMs: 5000 }
+
+  const base = {
+    cpu: [current.cpu],
+    mem: [current.memory.percent],
+    disk: [current.diskRead, current.diskWrite],
+    net: [current.netRecv, current.netSent]
+  }[metric] || [0]
+  const scale = { cpu: 14, mem: 3, disk: 0.45, net: 1.2 }[metric] || 1
+  const offset = device === 'vdb' || device === 'eth0' ? 0.37 : 1
+  const now = Date.now()
+  const out = []
+  for (let i = 0; i < cfg.points; i++) {
+    const wave = Math.sin(i / 9 + offset) * 0.45 + Math.sin(i / 3.1 + offset * 2) * 0.2
+    const values = base.map((b, idx) => {
+      const spike = Math.random() < 0.04 ? Math.random() * scale * 0.8 : 0
+      return round(clamp(b * offset + wave * scale * (idx ? 0.7 : 1) + (Math.random() - 0.5) * scale * 0.4 + spike, 0, metric === 'cpu' || metric === 'mem' ? 100 : 999), 2)
+    })
+    out.push({ ts: now - (cfg.points - 1 - i) * cfg.stepMs, values })
+  }
+  return out
+}
+
+/** 当前四项实时文本：由 metrics 快照格式化 */
+export function formatMetricLive(metric, m) {
+  if (metric === 'cpu') return `${(m.cpu ?? 0).toFixed(1)}%`
+  if (metric === 'mem') return `${(m.memory?.percent ?? 0).toFixed(1)}%`
+  if (metric === 'disk') return `读 ${(m.diskRead ?? 0).toFixed(2)} MB/s · 写 ${(m.diskWrite ?? 0).toFixed(2)} MB/s`
+  if (metric === 'net') return `下行 ${(m.netRecv ?? 0).toFixed(2)} KB/s · 上行 ${(m.netSent ?? 0).toFixed(2)} KB/s`
+  return ''
+}
