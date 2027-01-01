@@ -15,7 +15,7 @@ UPSTREAM="http://127.0.0.1:8777"
 LOG_FILE="/var/log/xhu-panel-install.log"
 
 [ "$(id -u)" -eq 0 ] || { echo "请以 root 运行：sudo bash install.sh"; exit 1; }
-for cmd in curl tar systemctl; do
+for cmd in tar systemctl; do
   command -v "$cmd" >/dev/null 2>&1 || { echo "缺少依赖：$cmd，请先安装"; exit 1; }
 done
 
@@ -165,6 +165,56 @@ os_get() {
   grep -E "^$1=" /etc/os-release | head -n 1 | cut -d= -f2- | tr -d '"'
 }
 
+# 纯净系统可能缺少 curl，按发行版自动补装；所有输出由 install_main 重定向到日志
+ensure_curl() {
+  command -v curl >/dev/null 2>&1 && return 0
+  echo "[deps] 未检测到 curl，自动补装"
+  local dep_id dep_codename
+  dep_id="$(os_get ID)"
+  dep_codename="$(os_get VERSION_CODENAME)"
+  case "$dep_id" in
+    debian|ubuntu|anduinos|linuxmint|raspbian|kali)
+      if ! apt-get update -qq; then
+        if [ "$dep_codename" = "bullseye" ] || [ "$dep_codename" = "buster" ] || [ "$dep_codename" = "stretch" ]; then
+          echo "[deps] 检测到 EOL 系统（${dep_codename}），切换归档源"
+          if [ -f /etc/apt/sources.list ]; then
+            sed -i 's|deb.debian.org/debian-security|archive.debian.org/debian-security|g; s|deb.debian.org/debian|archive.debian.org/debian|g' /etc/apt/sources.list
+          fi
+          printf 'Acquire::Check-Valid-Until "false";\n' > /etc/apt/apt.conf.d/99no-check-valid-until
+          apt-get -o Acquire::Check-Valid-Until=false update -qq || {
+            printf 'deb [check-valid-until=no] http://archive.debian.org/debian %s main\ndeb [check-valid-until=no] http://archive.debian.org/debian-security %s-security main\n' \
+              "$dep_codename" "$dep_codename" > /etc/apt/sources.list
+            apt-get -o Acquire::Check-Valid-Until=false update -qq
+          }
+        fi
+      fi
+      DEBIAN_FRONTEND=noninteractive apt-get install -y -qq curl
+      ;;
+    centos|rhel|rocky|almalinux|ol|fedora)
+      if command -v dnf >/dev/null 2>&1; then
+        dnf install -y -q curl
+      elif command -v yum >/dev/null 2>&1; then
+        yum install -y -q curl
+      else
+        echo "[deps] 未找到 dnf/yum，无法自动补装 curl" >&2
+        return 1
+      fi
+      ;;
+    alpine)
+      apk add --no-cache -q curl
+      ;;
+    arch|manjaro)
+      pacman -Sy --noconfirm curl
+      ;;
+    *)
+      echo "[deps] 未识别发行版（${dep_id:-unknown}），请手动安装 curl" >&2
+      return 1
+      ;;
+  esac
+  command -v curl >/dev/null 2>&1 || { echo "[deps] curl 补装失败" >&2; return 1; }
+  echo "[deps] curl 已就绪"
+}
+
 # 安装前识别系统并执行对应的软件源索引更新（不安装任何环境；失败不阻断面板安装）
 preflight_system() {
   OS_PRETTY="$(os_get PRETTY_NAME)"
@@ -231,8 +281,9 @@ preflight_system() {
 install_main() {
   ENV_FILE="${INSTALL_DIR}/data/panel.env"
 
-  # 1. 系统预检与软件源索引更新
+  # 1. 自动补装 curl（纯净系统）、系统预检与软件源索引更新
   set_stage 0 10 "识别系统并更新软件源"
+  ensure_curl
   preflight_system
   set_stage 10 12 "识别系统并更新软件源"
 
