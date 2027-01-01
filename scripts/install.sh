@@ -3,11 +3,11 @@
 # 只安装面板本体（自带随机端口 + 8 位安全入口），不安装任何运行环境；
 # Nginx / MySQL / PHP / Docker 等请登录面板后在「软件商店」自行选择安装。
 # 用法：sudo bash install.sh
-# 可选：sudo VERSION=v1.3.0 PANEL_ADMIN_USER=admin PANEL_ADMIN_PASSWORD='your-pass' bash install.sh
+# 可选：sudo VERSION=v1.3.1 PANEL_ADMIN_USER=admin PANEL_ADMIN_PASSWORD='your-pass' bash install.sh
 # 可选：sudo PANEL_PORT=38271 PANEL_ENTRY=a7Kp9Qm2 bash install.sh（手动指定入口，不推荐）
 set -euo pipefail
 
-VERSION="${VERSION:-v1.3.0}"
+VERSION="${VERSION:-v1.3.1}"
 REPO="xhu-panel/XHU-GoPanel"
 INSTALL_DIR="${INSTALL_DIR:-/opt/panel-go}"
 BASE_URL="https://github.com/${REPO}/releases/download/${VERSION}"
@@ -384,7 +384,6 @@ show_info() {
   port="$(env_get PANEL_PORT)"
   entry="$(env_get PANEL_ENTRY)"
   user="$(env_get PANEL_ADMIN_USER)"
-  [ -n "$user" ] || user="admin"
   cat <<EOF
 
 ==================== 熙弧面板 · 面板信息 ====================
@@ -392,7 +391,7 @@ show_info() {
 访问地址：$(panel_url)
 面板端口：${port:-未配置}
 安全入口：/${entry:-未配置}/
-管理账号：${user}
+管理账号：${user:-未配置}
 凭据文件：${ENV_FILE}（0600）
 安装日志：${LOG_FILE}
 ============================================================

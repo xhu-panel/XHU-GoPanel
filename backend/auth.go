@@ -83,9 +83,6 @@ func loadAuthConfig() *authConfig {
 	}
 
 	cfg := &authConfig{User: get("PANEL_ADMIN_USER")}
-	if cfg.User == "" {
-		cfg.User = "admin"
-	}
 	if raw := get("PANEL_ADMIN_PASSWORD_HASH"); raw != "" {
 		parts := strings.SplitN(raw, ":", 2)
 		if len(parts) == 2 {

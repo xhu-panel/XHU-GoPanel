@@ -224,8 +224,8 @@ func handleSettings(w http.ResponseWriter, r *http.Request) {
 		if cfg != nil && len(cfg.Hash) > 0 {
 			credMode = "PBKDF2-SHA256"
 		}
-		adminUser := "admin"
-		if cfg != nil && cfg.User != "" {
+		adminUser := ""
+		if cfg != nil {
 			adminUser = cfg.User
 		}
 		sessionMu.Lock()

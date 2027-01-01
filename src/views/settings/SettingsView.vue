@@ -24,7 +24,7 @@ const entryPrefix = panelEntryPrefix()
 const panelUrl = location.origin + entryPrefix + '/'
 const info = reactive({
   panelName: '熙弧面板', theme: 'dark', autoBackup: 'off', backupKeep: 7,
-  lastBackupAt: 0, adminUser: 'admin', authEnabled: true, credentialMode: 'PBKDF2-SHA256',
+  lastBackupAt: 0, adminUser: '', authEnabled: true, credentialMode: 'PBKDF2-SHA256',
   sessionTTLHours: 24, onlineSessions: 1, httpPort: '80', backendAddr: '127.0.0.1:8777',
   serviceStatus: 'active', nginxStatus: 'active', dataDir: '/opt/panel-go/data',
   backupDir: '/opt/panel-go/backups', backupCount: 0, version: '', goVersion: '',

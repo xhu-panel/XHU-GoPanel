@@ -10,13 +10,19 @@ const { state, toggleDark } = useAppStore()
 const route = useRoute()
 const router = useRouter()
 
-const username = ref(localStorage.getItem('panel-remember') === '0' ? 'admin' : (localStorage.getItem('panel-login-user') || 'admin'))
+const remember = ref(localStorage.getItem('panel-remember') !== '0')
+const savedUser = localStorage.getItem('panel-login-user')
+if (savedUser === 'admin') {
+  // 旧版本预填的 admin 不是真实账号，清除残留
+  localStorage.removeItem('panel-login-user')
+}
+const username = ref(remember.value && savedUser && savedUser !== 'admin' ? savedUser : '')
 const password = ref('')
 const showPass = ref(false)
-const remember = ref(localStorage.getItem('panel-remember') !== '0')
 const submitting = ref(false)
 const errorMsg = ref('')
 const forgotHint = ref('')
+const usernameInput = ref()
 const passwordInput = ref()
 const cardEl = ref()
 let hintTimer = null
@@ -63,7 +69,7 @@ async function onSubmit() {
 }
 
 onMounted(() => {
-  setTimeout(() => passwordInput.value?.focus(), 120)
+  setTimeout(() => (username.value ? passwordInput.value : usernameInput.value)?.focus(), 120)
   const preload = new Image()
   preload.src = state.dark ? './login-hero-3d-light.webp' : './login-hero-3d.webp'
 })
@@ -133,7 +139,7 @@ onMounted(() => {
               <label>账号</label>
               <div class="inp">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 4-6 8-6s8 2 8 6" /></svg>
-                <input v-model="username" autocomplete="username" placeholder="请输入账号" />
+                <input ref="usernameInput" v-model="username" autocomplete="username" placeholder="请输入账号" />
               </div>
             </div>
             <div class="field">
