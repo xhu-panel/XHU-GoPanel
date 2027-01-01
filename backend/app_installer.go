@@ -50,14 +50,16 @@ func (s *AppStore) AddExternalTask(key, name, action, clientIP string) (AppTask,
 			return AppTask{}, fmt.Errorf("%s 有任务正在执行，请稍候", name)
 		}
 	}
+	now := time.Now().UnixMilli()
 	t := AppTask{
-		ID:        time.Now().UnixMilli(),
+		ID:        now,
 		Key:       key,
 		Name:      name,
 		Action:    action,
 		Status:    "running",
 		Message:   "任务已提交，正在执行…",
-		CreatedAt: time.Now().UnixMilli(),
+		CreatedAt: now,
+		StartedAt: now,
 	}
 	s.tasks = append([]AppTask{t}, s.tasks...)
 	if len(s.tasks) > 100 {
@@ -77,6 +79,12 @@ func (s *AppStore) updateTask(id int64, status, message string) {
 		if s.tasks[i].ID == id {
 			s.tasks[i].Status = status
 			s.tasks[i].Message = message
+			if status == "success" || status == "failed" {
+				s.tasks[i].FinishedAt = time.Now().UnixMilli()
+				if s.tasks[i].StartedAt == 0 {
+					s.tasks[i].StartedAt = s.tasks[i].CreatedAt
+				}
+			}
 			key = s.tasks[i].Key
 			found = true
 			break
