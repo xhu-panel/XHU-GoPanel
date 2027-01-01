@@ -1,17 +1,44 @@
 package main
 
 import (
+	"bytes"
+	"context"
 	"fmt"
+	"io"
 	"net"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"strings"
 	"time"
 )
 
-// 仅对带 installer 标记的应用接入真实执行器，其余保持「任务登记」原有语义。
+// aptAppSpec 描述一个可通过系统包管理器一键安装/卸载/管理的应用。
+type aptAppSpec struct {
+	Packages []string
+	Service  string
+}
+
+// 仅收录发行版官方源（含 EOL 归档源）可直接安装的应用；
+// 其余应用需第三方源或编译安装，前端会明确标注「暂不支持一键安装」。
+var aptAppSpecs = map[string]aptAppSpec{
+	"nginx":      {Packages: []string{"nginx"}, Service: "nginx"},
+	"apache":     {Packages: []string{"apache2"}, Service: "apache2"},
+	"mysql":      {Packages: []string{"default-mysql-server"}, Service: "mysql"},
+	"mariadb":    {Packages: []string{"mariadb-server"}, Service: "mariadb"},
+	"postgresql": {Packages: []string{"postgresql"}, Service: "postgresql"},
+	"redis":      {Packages: []string{"redis-server"}, Service: "redis-server"},
+	"memcached":  {Packages: []string{"memcached"}, Service: "memcached"},
+	"php74":      {Packages: []string{"php7.4", "php7.4-cli", "php7.4-fpm"}, Service: "php7.4-fpm"},
+	"java":       {Packages: []string{"default-jre-headless"}},
+}
+
 func appInstallerAvailable(it AppCatalogItem) bool {
-	return it.Installer == "apt-fail2ban"
+	if it.Installer == "apt-fail2ban" {
+		return true
+	}
+	_, ok := aptAppSpecs[it.Key]
+	return ok
 }
 
 // 供独立模块（如 Docker 安装）向顶栏任务中心登记异步任务。
@@ -64,47 +91,236 @@ func (s *AppStore) updateTask(id int64, status, message string) {
 	}
 }
 
-func runAppCmd(timeout time.Duration, cmd string) (string, error) {
-	out, err := runShell(timeout, cmd)
-	if len(out) > 900 {
-		out = "...\n" + out[len(out)-900:]
-	}
-	return out, err
+// lineLogWriter 将命令输出按行实时写入应用日志，避免安装期间「看不到进度」。
+type lineLogWriter struct {
+	key string
+	buf bytes.Buffer
 }
 
-func cmdError(cmd string, err error, out string) string {
-	msg := strings.TrimSpace(out)
-	if msg == "" && err != nil {
-		msg = err.Error()
+func (w *lineLogWriter) Write(p []byte) (int, error) {
+	n, err := w.buf.Write(p)
+	text := w.buf.String()
+	for {
+		idx := strings.IndexByte(text, '\n')
+		if idx < 0 {
+			break
+		}
+		line := strings.TrimRight(text[:idx], "\r")
+		if line != "" {
+			if len(line) > 1000 {
+				line = line[:1000] + "..."
+			}
+			appendAppLog(w.key, line)
+		}
+		text = text[idx+1:]
 	}
-	if len(msg) > 400 {
-		msg = msg[len(msg)-400:]
+	w.buf.Reset()
+	w.buf.WriteString(text)
+	return n, err
+}
+
+func runShellLogged(timeout time.Duration, cmd, key string) (string, error) {
+	ctx, cancel := context.WithTimeout(context.Background(), timeout)
+	defer cancel()
+	c := exec.CommandContext(ctx, "bash", "-lc", cmd)
+	var buf bytes.Buffer
+	if key != "" {
+		c.Stdout = io.MultiWriter(&buf, &lineLogWriter{key: key})
+		c.Stderr = io.MultiWriter(&buf, &lineLogWriter{key: key})
+	} else {
+		c.Stdout = &buf
+		c.Stderr = &buf
 	}
-	return fmt.Sprintf("执行失败（%s）：%s", cmd, msg)
+	err := c.Run()
+	return strings.TrimSpace(buf.String()), err
+}
+
+func runAppCmd(timeout time.Duration, cmd string) (string, error) {
+	return runAppCmdLogged("", timeout, cmd)
+}
+
+func runAppCmdLogged(key string, timeout time.Duration, cmd string) (string, error) {
+	if key != "" {
+		appendAppLog(key, "$ "+cmd)
+	}
+	return runShellLogged(timeout, cmd, key)
+}
+
+// aptUpdateWithFallback 先做标准软件源更新；若 Debian EOL 官方源失效，
+// 自动临时切换到 archive.debian.org 归档源（不改系统 /etc/apt/sources.list）。
+// 返回附加的 apt -o 参数，供后续 install/purge 使用。
+func aptUpdateWithFallback(key string) (string, error) {
+	out, err := runAppCmdLogged(key, 180*time.Second, "DEBIAN_FRONTEND=noninteractive apt-get update -qq")
+	if err == nil {
+		return "", nil
+	}
+	stdErr := errorBrief(out, err)
+	b, _ := os.ReadFile("/etc/os-release")
+	info := string(b)
+	codename := osReleaseValue(info, "VERSION_CODENAME")
+	distro := osReleaseValue(info, "ID")
+	eol := map[string]bool{"bullseye": true, "buster": true, "stretch": true, "jessie": true}
+	if distro != "debian" || !eol[codename] {
+		return "", fmt.Errorf("软件源更新失败：%s", stdErr)
+	}
+
+	appendAppLog(key, fmt.Sprintf("检测到 Debian %s 已过维护期，正在切换 archive.debian.org 归档源…", codename))
+	src := fmt.Sprintf(
+		"deb [check-valid-until=no] http://archive.debian.org/debian %s main\n"+
+			"deb [check-valid-until=no] http://archive.debian.org/debian-security %s-security main\n",
+		codename, codename)
+	listPath := filepath.Join(os.TempDir(), "xhu-apt-archive-"+codename+".list")
+	if err := os.WriteFile(listPath, []byte(src), 0644); err != nil {
+		return "", fmt.Errorf("写入临时归档源失败：%s", err.Error())
+	}
+	opts := fmt.Sprintf("-o Dir::Etc::sourcelist=%s -o Dir::Etc::sourceparts=- -o Acquire::Check-Valid-Until=false", listPath)
+	out2, err2 := runAppCmdLogged(key, 180*time.Second, "DEBIAN_FRONTEND=noninteractive apt-get "+opts+" update -qq")
+	if err2 != nil {
+		return "", fmt.Errorf("官方源与归档源均更新失败：官方源[%s]；归档源[%s]", stdErr, errorBrief(out2, err2))
+	}
+	appendAppLog(key, "已自动切换归档源，继续安装")
+	return opts, nil
 }
 
 func runAppInstaller(s *AppStore, t AppTask, clientIP string) {
 	switch t.Action {
 	case "install":
-		installFail2ban(s, t, clientIP)
+		if t.Key == "fail2ban" {
+			installFail2ban(s, t, clientIP)
+		} else {
+			installAptApp(s, t)
+		}
 	case "uninstall":
-		uninstallFail2ban(s, t)
+		if t.Key == "fail2ban" {
+			uninstallFail2ban(s, t)
+		} else {
+			uninstallAptApp(s, t)
+		}
 	case "service":
-		serviceFail2ban(s, t)
+		if t.Key == "fail2ban" {
+			serviceFail2ban(s, t)
+		} else {
+			serviceAptApp(s, t)
+		}
 	default:
 		s.updateTask(t.ID, "failed", "不支持的操作: "+t.Action)
 	}
+}
+
+func installAptApp(s *AppStore, t AppTask) {
+	spec, ok := aptAppSpecs[t.Key]
+	if !ok {
+		s.updateTask(t.ID, "failed", "该应用暂不支持一键安装")
+		return
+	}
+	s.updateTask(t.ID, "running", "正在更新软件包索引…")
+	opts, err := aptUpdateWithFallback(t.Key)
+	if err != nil {
+		s.updateTask(t.ID, "failed", err.Error())
+		return
+	}
+
+	pkgs := strings.Join(spec.Packages, " ")
+	s.updateTask(t.ID, "running", "正在安装 "+t.Name+"（"+pkgs+"）…")
+	cmd := fmt.Sprintf("DEBIAN_FRONTEND=noninteractive apt-get %s install -y -qq "+
+		"-o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold %s", opts, pkgs)
+	out, err := runAppCmdLogged(t.Key, 900*time.Second, cmd)
+	if err != nil {
+		s.updateTask(t.ID, "failed", cmdError("apt-get install "+pkgs, err, out))
+		return
+	}
+
+	if spec.Service != "" {
+		s.updateTask(t.ID, "running", "正在启动 "+spec.Service+" 服务…")
+		out, err = runAppCmdLogged(t.Key, 90*time.Second, "systemctl enable --now "+spec.Service)
+		if err != nil {
+			s.updateTask(t.ID, "failed", cmdError("systemctl enable --now "+spec.Service, err, out))
+			return
+		}
+		active, _ := runAppCmdLogged(t.Key, 10*time.Second, "systemctl is-active "+spec.Service)
+		if strings.TrimSpace(active) != "active" {
+			s.updateTask(t.ID, "failed", spec.Service+" 服务未能启动，请查看任务日志")
+			return
+		}
+	}
+
+	ver := ""
+	if it, found := s.catByKey[t.Key]; found && it.VersionCmd != "" {
+		v, _ := runAppCmdLogged(t.Key, 10*time.Second, it.VersionCmd)
+		ver = firstLine(v)
+	}
+	msg := t.Name + " 安装完成"
+	if ver != "" {
+		msg += "（" + ver + "）"
+	}
+	if spec.Service != "" {
+		msg += "，服务 " + spec.Service + " 已启动"
+	}
+	s.updateTask(t.ID, "success", msg)
+}
+
+func uninstallAptApp(s *AppStore, t AppTask) {
+	spec, ok := aptAppSpecs[t.Key]
+	if !ok {
+		s.updateTask(t.ID, "failed", "该应用暂不支持一键卸载")
+		return
+	}
+	s.updateTask(t.ID, "running", "正在卸载 "+t.Name+"…")
+	if spec.Service != "" {
+		_, _ = runAppCmdLogged(t.Key, 60*time.Second, "systemctl disable --now "+spec.Service)
+	}
+	opts, err := aptUpdateWithFallback(t.Key)
+	if err != nil {
+		s.updateTask(t.ID, "failed", err.Error())
+		return
+	}
+	pkgs := strings.Join(spec.Packages, " ")
+	out, err := runAppCmdLogged(t.Key, 600*time.Second,
+		fmt.Sprintf("DEBIAN_FRONTEND=noninteractive apt-get %s purge -y -qq %s", opts, pkgs))
+	if err != nil {
+		s.updateTask(t.ID, "failed", cmdError("apt-get purge "+pkgs, err, out))
+		return
+	}
+	s.updateTask(t.ID, "success", t.Name+" 已卸载")
+}
+
+func serviceAptApp(s *AppStore, t AppTask) {
+	spec, ok := aptAppSpecs[t.Key]
+	if !ok {
+		s.updateTask(t.ID, "failed", "该应用暂不支持一键服务管理")
+		return
+	}
+	action := strings.TrimSpace(t.Version)
+	if action != "start" && action != "stop" && action != "restart" {
+		s.updateTask(t.ID, "failed", "不支持的服务操作: "+action)
+		return
+	}
+	if spec.Service == "" {
+		s.updateTask(t.ID, "failed", t.Name+" 无系统服务")
+		return
+	}
+	s.updateTask(t.ID, "running", "正在"+action+" "+spec.Service+" 服务…")
+	out, err := runAppCmdLogged(t.Key, 60*time.Second, "systemctl "+action+" "+spec.Service)
+	if err != nil {
+		s.updateTask(t.ID, "failed", cmdError("systemctl "+action+" "+spec.Service, err, out))
+		return
+	}
+	s.updateTask(t.ID, "success", spec.Service+" 服务"+action+"完成")
 }
 
 func installFail2ban(s *AppStore, t AppTask, clientIP string) {
 	const jailPath = "/etc/fail2ban/jail.local"
 
 	s.updateTask(t.ID, "running", "正在更新软件包索引…")
-	_, _ = runAppCmd(180*time.Second, "DEBIAN_FRONTEND=noninteractive apt-get update -qq")
+	opts, err := aptUpdateWithFallback(t.Key)
+	if err != nil {
+		s.updateTask(t.ID, "failed", err.Error())
+		return
+	}
 
 	s.updateTask(t.ID, "running", "正在安装 fail2ban 软件包…")
-	out, err := runAppCmd(600*time.Second,
-		"DEBIAN_FRONTEND=noninteractive apt-get install -y -qq "+
+	out, err := runAppCmdLogged(t.Key, 600*time.Second,
+		"DEBIAN_FRONTEND=noninteractive apt-get "+opts+" install -y -qq "+
 			"-o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold fail2ban")
 	if err != nil {
 		s.updateTask(t.ID, "failed", cmdError("apt-get install fail2ban", err, out))
@@ -157,24 +373,24 @@ bantime = 1h
 		s.updateTask(t.ID, "failed", "写入 jail.local 失败: "+err.Error())
 		return
 	}
-	if out, err := runAppCmd(30*time.Second, "fail2ban-client -t"); err != nil {
+	if out, err := runAppCmdLogged(t.Key, 30*time.Second, "fail2ban-client -t"); err != nil {
 		rollback()
 		s.updateTask(t.ID, "failed", cmdError("fail2ban-client -t", err, out))
 		return
 	}
 
-	if out, err := runAppCmd(90*time.Second, "systemctl enable --now fail2ban"); err != nil {
+	if out, err := runAppCmdLogged(t.Key, 90*time.Second, "systemctl enable --now fail2ban"); err != nil {
 		rollback()
 		s.updateTask(t.ID, "failed", cmdError("systemctl enable --now fail2ban", err, out))
 		return
 	}
-	active, _ := runAppCmd(10*time.Second, "systemctl is-active fail2ban")
+	active, _ := runAppCmdLogged(t.Key, 10*time.Second, "systemctl is-active fail2ban")
 	if strings.TrimSpace(active) != "active" {
 		rollback()
 		s.updateTask(t.ID, "failed", "fail2ban 服务未能启动，配置已回滚")
 		return
 	}
-	ver, _ := runAppCmd(10*time.Second, "fail2ban-client version")
+	ver, _ := runAppCmdLogged(t.Key, 10*time.Second, "fail2ban-client version")
 	if ver == "" {
 		ver = "已安装"
 	}
@@ -187,9 +403,14 @@ bantime = 1h
 
 func uninstallFail2ban(s *AppStore, t AppTask) {
 	s.updateTask(t.ID, "running", "正在停止并卸载 fail2ban…")
-	_, _ = runAppCmd(60*time.Second, "systemctl disable --now fail2ban")
-	out, err := runAppCmd(600*time.Second,
-		"DEBIAN_FRONTEND=noninteractive apt-get purge -y -qq fail2ban")
+	_, _ = runAppCmdLogged(t.Key, 60*time.Second, "systemctl disable --now fail2ban")
+	opts, err := aptUpdateWithFallback(t.Key)
+	if err != nil {
+		s.updateTask(t.ID, "failed", err.Error())
+		return
+	}
+	out, err := runAppCmdLogged(t.Key, 600*time.Second,
+		"DEBIAN_FRONTEND=noninteractive apt-get "+opts+" purge -y -qq fail2ban")
 	if err != nil {
 		s.updateTask(t.ID, "failed", cmdError("apt-get purge fail2ban", err, out))
 		return
@@ -204,7 +425,7 @@ func serviceFail2ban(s *AppStore, t AppTask) {
 		return
 	}
 	s.updateTask(t.ID, "running", "正在"+action+" fail2ban 服务…")
-	out, err := runAppCmd(60*time.Second, "systemctl "+action+" fail2ban")
+	out, err := runAppCmdLogged(t.Key, 60*time.Second, "systemctl "+action+" fail2ban")
 	if err != nil {
 		s.updateTask(t.ID, "failed", cmdError("systemctl "+action+" fail2ban", err, out))
 		return

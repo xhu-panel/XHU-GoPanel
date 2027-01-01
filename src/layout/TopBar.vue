@@ -148,7 +148,7 @@ onUnmounted(() => {
                 <span class="task-name">{{ actionLabel(t.action) }} [{{ t.name }}]</span>
                 <span class="task-status" :class="'st-' + t.status">{{ statusLabel(t.status) }}</span>
               </div>
-              <div class="task-msg">{{ t.message }}</div>
+              <div class="task-msg" :class="{ 'msg-failed': t.status === 'failed' }">{{ t.message }}</div>
               <div class="task-item-foot">
                 <span class="task-time">{{ fmtTime(t.createdAt) }}</span>
                 <button class="task-log-btn" @click="toggleLog(t.key)">
@@ -263,6 +263,7 @@ onUnmounted(() => {
   margin: 5px 0 4px 26px; color: var(--p-text-secondary);
   line-height: 1.5; word-break: break-word;
 }
+.task-msg.msg-failed { color: var(--p-danger); }
 .task-item-foot {
   display: flex; align-items: center; justify-content: space-between;
   margin-left: 26px; color: var(--p-text-muted); font-size: 11px;

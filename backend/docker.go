@@ -93,11 +93,15 @@ func installDocker(s *AppStore, clientIP string) (AppTask, error) {
 
 func installDockerAsync(s *AppStore, t AppTask) {
 	s.updateTask(t.ID, "running", "正在更新软件包索引…")
-	_, _ = runAppCmd(180*time.Second, "DEBIAN_FRONTEND=noninteractive apt-get update -qq")
+	opts, err := aptUpdateWithFallback(t.Key)
+	if err != nil {
+		s.updateTask(t.ID, "failed", err.Error())
+		return
+	}
 
 	s.updateTask(t.ID, "running", "正在安装 docker.io（首次安装可能需要几分钟）…")
-	out, err := runAppCmd(600*time.Second,
-		"DEBIAN_FRONTEND=noninteractive apt-get install -y -qq "+
+	out, err := runAppCmdLogged(t.Key, 600*time.Second,
+		"DEBIAN_FRONTEND=noninteractive apt-get "+opts+" install -y -qq "+
 			"-o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold docker.io")
 	if err != nil {
 		s.updateTask(t.ID, "failed", cmdError("apt-get install docker.io", err, out))
@@ -109,7 +113,7 @@ func installDockerAsync(s *AppStore, t AppTask) {
 	}
 
 	s.updateTask(t.ID, "running", "正在启动 Docker 服务…")
-	if out, err := runAppCmd(90*time.Second, "systemctl enable --now docker"); err != nil {
+	if out, err := runAppCmdLogged(t.Key, 90*time.Second, "systemctl enable --now docker"); err != nil {
 		s.updateTask(t.ID, "failed", cmdError("systemctl enable --now docker", err, out))
 		return
 	}

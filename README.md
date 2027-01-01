@@ -1,6 +1,6 @@
 # 熙弧面板 · XHU-GoPanel
 
-> ✅ **v1.2.0 · 12/12 模块完整交付 · 稳定版（只装面板本体，自带随机端口 + 8 位安全入口）**
+> ✅ **v1.3.0 · 12/12 模块完整交付 · 稳定版（只装面板本体，自带随机端口 + 8 位安全入口，软件商店常用环境一键安装 + 完整错误日志）**
 
 **熙弧（XHU = Xi Hu）** 是一个基于 **Go + Vue 3** 的轻量 Linux 服务器运维面板：单二进制后端、零第三方 Go 依赖，前端使用 Vite + Ant Design Vue + ECharts，把网站、数据库、文件、日志、Web 终端、计划任务、Docker、防火墙、安全与系统设置收进一个界面。
 
@@ -72,7 +72,9 @@ sudo bash install.sh
 
 ### 2. 自行安装所需环境与站点
 
-登录面板后按实际需要在「软件商店」安装 Nginx / MySQL / PHP / Docker 等，再自行创建站点与数据库，并在面板中管理。面板不替你安装这些环境，也不替你建站。
+登录面板后按实际需要在「软件商店」安装环境，再自行创建站点与数据库，并在面板中管理。面板不替你建站。
+
+「软件商店」支持一键安装/卸载/服务管理的应用：Nginx、Apache、MySQL、MariaDB、PostgreSQL、Redis、Memcached、PHP 7.4、Java、fail2ban、Docker。安装过程实时写入任务日志，失败时弹出具体错误原因并可查看完整命令输出；Debian 11 等已过维护期系统会自动切换到 `archive.debian.org` 归档源。MongoDB、多版本 PHP/Node/Python/Go 等需第三方源或编译安装的应用在界面标注「暂不支持」，请通过 Web 终端手动安装。
 
 ### 3. 旧版迁移 / 手动配置 Nginx
 
@@ -110,6 +112,6 @@ cd .. && npm ci && npm run build && sudo cp -r dist/. /opt/panel-go/ui/
 
 ## English
 
-**XHU-GoPanel (熙弧面板, "Xi Hu")** is a lightweight Linux server management panel built with Go (single static binary, standard library only) and Vue 3 + Ant Design Vue. v1.2.0 ships all 12 modules: overview monitoring, site & Nginx management with ACME SSL, databases, file manager, operation logs, web terminal (local bash & SSH), cron jobs, software store, authentication & SSH hardening, Docker containers, nftables firewall, and system settings with backup/restore. The installer only installs the panel itself (no Nginx, MySQL, PHP or Docker bundled) and generates a **random 5-digit port, an 8-character security entry and random admin credentials**, served directly by the Go backend; runtimes are installed by you from the software store after login.
+**XHU-GoPanel (熙弧面板, "Xi Hu")** is a lightweight Linux server management panel built with Go (single static binary, standard library only) and Vue 3 + Ant Design Vue. v1.3.0 ships all 12 modules: overview monitoring, site & Nginx management with ACME SSL, databases, file manager, operation logs, web terminal (local bash & SSH), cron jobs, software store, authentication & SSH hardening, Docker containers, nftables firewall, and system settings with backup/restore. The installer only installs the panel itself (no Nginx, MySQL, PHP or Docker bundled) and generates a **random 5-digit port, an 8-character security entry and random admin credentials**, served directly by the Go backend; runtimes are installed by you from the software store after login.
 
 Licensed under Apache-2.0.

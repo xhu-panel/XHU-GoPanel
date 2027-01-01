@@ -9,6 +9,7 @@ import (
 	"os"
 	"os/exec"
 	"regexp"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -36,12 +37,13 @@ type AppCatalogItem struct {
 
 type AppItem struct {
 	AppCatalogItem
-	Status      string `json:"status"`
-	Version     string `json:"version"`
-	Error       string `json:"error"`
-	ServiceName string `json:"service_name"`
-	Source      string `json:"source"`
-	Running     bool   `json:"running"`
+	Status             string `json:"status"`
+	Version            string `json:"version"`
+	Error              string `json:"error"`
+	ServiceName        string `json:"service_name"`
+	Source             string `json:"source"`
+	Running            bool   `json:"running"`
+	InstallerSupported bool   `json:"installer_supported"`
 }
 
 type AppCategory struct {
@@ -195,8 +197,9 @@ func detectService(key, service string) (string, bool) {
 
 func (s *AppStore) detect(it AppCatalogItem) AppItem {
 	item := AppItem{
-		AppCatalogItem: it,
-		Status:         "not_installed",
+		AppCatalogItem:     it,
+		Status:             "not_installed",
+		InstallerSupported: appInstallerAvailable(it) || it.Key == "docker",
 	}
 	version, ok := detectVersionedApp(it)
 	if !ok {
@@ -261,21 +264,15 @@ func (s *AppStore) AddTask(key, action, version, clientIP string) (AppTask, erro
 	if !found {
 		return AppTask{}, fmt.Errorf("应用不存在")
 	}
-	real := appInstallerAvailable(it)
-	s.mu.Lock()
-	if real {
-		for _, old := range s.tasks {
-			if old.Key == key && old.Status == "running" {
-				s.mu.Unlock()
-				return AppTask{}, fmt.Errorf("%s 有任务正在执行，请稍候", it.Name)
-			}
-		}
+	if !appInstallerAvailable(it) {
+		return AppTask{}, fmt.Errorf("%s 暂不支持一键安装，请使用系统包管理器手动安装", it.Name)
 	}
-	msg := "任务已登记，安装执行器将在下一阶段接入"
-	status := "pending"
-	if real {
-		msg = "任务已提交，正在执行…"
-		status = "running"
+	s.mu.Lock()
+	for _, old := range s.tasks {
+		if old.Key == key && old.Status == "running" {
+			s.mu.Unlock()
+			return AppTask{}, fmt.Errorf("%s 有任务正在执行，请稍候", it.Name)
+		}
 	}
 	t := AppTask{
 		ID:        time.Now().UnixMilli(),
@@ -283,8 +280,8 @@ func (s *AppStore) AddTask(key, action, version, clientIP string) (AppTask, erro
 		Name:      it.Name,
 		Action:    action,
 		Version:   version,
-		Status:    status,
-		Message:   msg,
+		Status:    "running",
+		Message:   "任务已提交，正在执行…",
 		CreatedAt: time.Now().UnixMilli(),
 	}
 	s.tasks = append([]AppTask{t}, s.tasks...)
@@ -294,9 +291,7 @@ func (s *AppStore) AddTask(key, action, version, clientIP string) (AppTask, erro
 	s.saveTasks()
 	s.mu.Unlock()
 	appendAppLog(key, fmt.Sprintf("[%s] %s %s: %s", action, it.Name, version, t.Message))
-	if real {
-		go runAppInstaller(s, t, clientIP)
-	}
+	go runAppInstaller(s, t, clientIP)
 	return t, nil
 }
 
@@ -321,6 +316,19 @@ func handleAppAction(w http.ResponseWriter, r *http.Request, store *AppStore, ac
 		if body.Action != "" {
 			body.Version = body.Action
 		}
+	}
+	if body.Key == "docker" {
+		if action == "install" {
+			t, err := installDocker(store, authClientIP(r))
+			if err != nil {
+				fail(w, err.Error())
+				return
+			}
+			ok(w, t)
+			return
+		}
+		fail(w, "Docker 请在「Docker」页面管理")
+		return
 	}
 	t, err := store.AddTask(body.Key, action, body.Version, authClientIP(r))
 	if err != nil {
@@ -348,7 +356,11 @@ func handleApps(w http.ResponseWriter, r *http.Request, store *AppStore) {
 			fail(w, "参数错误")
 			return
 		}
-		ok(w, map[string]interface{}{"key": key, "log": readAppLog(key, 40)})
+		lines := 200
+		if n, err := strconv.Atoi(q.Get("lines")); err == nil && n > 0 && n <= 1000 {
+			lines = n
+		}
+		ok(w, map[string]interface{}{"key": key, "log": readAppLog(key, lines)})
 	case p == "apps/service/status" && method == http.MethodGet:
 		res, err := store.ServiceStatus(q.Get("key"))
 		if err != nil {

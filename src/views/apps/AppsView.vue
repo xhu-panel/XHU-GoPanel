@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, onUnmounted, reactive, ref } from 'vue'
+import { computed, h, onMounted, onUnmounted, reactive, ref } from 'vue'
 import { message, Modal } from 'ant-design-vue'
 import {
   CloudServerOutlined, HddOutlined, DatabaseOutlined, LineChartOutlined,
@@ -9,7 +9,7 @@ import {
   AppstoreOutlined, UnorderedListOutlined, SafetyCertificateOutlined
 } from '@ant-design/icons-vue'
 import {
-  fetchAppCategories, fetchApps, refreshApps, fetchAppTasks,
+  fetchAppCategories, fetchApps, refreshApps, fetchAppTasks, fetchAppTaskLog,
   installApp, uninstallApp, operateAppService
 } from '../../api/apps'
 
@@ -54,17 +54,51 @@ async function syncTasks() {
   }
 }
 
+function showErrorDialog(title, detail, appKey) {
+  Modal.error({
+    title,
+    width: 680,
+    okText: '知道了',
+    content: h('div', { class: 'task-error-box' }, [
+      h('pre', { class: 'task-error-text' }, detail || '未知错误，请查看任务日志'),
+      appKey ? h('a-button', {
+        type: 'link',
+        size: 'small',
+        style: 'padding-left:0;margin-top:8px',
+        onClick: () => showLogDialog(appKey)
+      }, () => '查看完整安装日志') : null
+    ])
+  })
+}
+
+async function showLogDialog(appKey) {
+  try {
+    const res = await fetchAppTaskLog(appKey)
+    Modal.info({
+      title: '安装日志',
+      width: 760,
+      okText: '关闭',
+      content: h('pre', { class: 'task-error-text task-log-full' }, res?.log || '暂无日志')
+    })
+  } catch (e) {
+    message.error('加载日志失败：' + (e.message || ''))
+  }
+}
+
 function watchTask(key, label) {
   clearInterval(pollTimer)
   let tries = 0
+  let done = false
   const tick = async () => {
     tries += 1
     const list = await syncTasks()
     const latest = (list || []).find((t) => t.key === key)
     if (!isRunning(key) || tries >= 150) {
       clearInterval(pollTimer)
+      if (done) return
+      done = true
       if (latest?.status === 'success') message.success(`${label}：${latest.message}`)
-      else if (latest?.status === 'failed') message.error(`${label}失败：${latest.message}`)
+      else if (latest?.status === 'failed') showErrorDialog(`${label}失败`, latest.message, key)
       else if (tries >= 150) message.warning(`${label}仍在执行，请稍后点击刷新查看结果`)
       await loadAll(true)
     }
@@ -134,6 +168,10 @@ async function loadAll(refresh = false) {
 }
 
 function onInstall(app, version) {
+  if (!app.installer_supported) {
+    showErrorDialog(`${app.name} 暂不支持一键安装`, '该应用需要第三方软件源或手动编译安装，请通过 SSH / Web 终端使用系统包管理器安装。')
+    return
+  }
   if (app.select_version && app.versions?.length && !version) {
     versionDialog.app = app
     versionDialog.version = app.version_default || app.versions[0]
@@ -148,16 +186,11 @@ function onInstall(app, version) {
     onOk: async () => {
       try {
         await installApp(app.key, version)
-        if (app.installer) {
-          message.info(`${app.name} 安装已开始，正在后台执行…`)
-          await loadAll(true)
-          watchTask(app.key, `安装 ${app.name}`)
-        } else {
-          message.success('安装任务已登记，执行器将在下一阶段接入')
-          await loadAll(true)
-        }
+        message.info(`${app.name} 安装已开始，可在顶栏「当前任务」查看进度与日志…`)
+        await loadAll(true)
+        watchTask(app.key, `安装 ${app.name}`)
       } catch (e) {
-        message.error(e.message || '提交安装任务失败')
+        showErrorDialog(`提交安装 ${app.name} 失败`, e.message || '未知错误', app.key)
       }
     }
   })
@@ -171,41 +204,39 @@ function confirmVersion() {
 }
 
 function onService(app, action) {
+  if (!app.installer_supported) {
+    showErrorDialog(`${app.name} 暂不支持一键管理`, '该应用的服务请在 Web 终端中手动管理。')
+    return
+  }
   const labels = { stop: '停止', restart: '重启', start: '启动' }
   operateAppService(app.key, action)
     .then(async () => {
-      if (app.installer) {
-        message.info(`${app.name} ${labels[action] || action}中…`)
-        await loadAll(true)
-        watchTask(app.key, `${labels[action] || action} ${app.name}`)
-      } else {
-        message.success(`${labels[action] || action}任务已登记`)
-        loadAll(true)
-      }
+      message.info(`${app.name} ${labels[action] || action}中…`)
+      await loadAll(true)
+      watchTask(app.key, `${labels[action] || action} ${app.name}`)
     })
-    .catch((e) => message.error(e.message || '操作失败'))
+    .catch((e) => showErrorDialog(`${labels[action] || action} ${app.name} 失败`, e.message || '未知错误', app.key))
 }
 
 function onUninstall(app) {
+  if (!app.installer_supported) {
+    showErrorDialog(`${app.name} 暂不支持一键卸载`, '该应用请通过系统包管理器手动卸载。')
+    return
+  }
   Modal.confirm({
     title: `卸载 ${app.name}`,
-    content: '卸载会移除相关服务配置，确认继续？',
+    content: '卸载会移除相关软件包，确认继续？',
     okText: '确认卸载',
     okButtonProps: { danger: true },
     cancelText: '取消',
     onOk: async () => {
       try {
         await uninstallApp(app.key)
-        if (app.installer) {
-          message.info(`${app.name} 卸载已开始，正在后台执行…`)
-          await loadAll(true)
-          watchTask(app.key, `卸载 ${app.name}`)
-        } else {
-          message.success('卸载任务已登记，执行器将在下一阶段接入')
-          await loadAll(true)
-        }
+        message.info(`${app.name} 卸载已开始，正在后台执行…`)
+        await loadAll(true)
+        watchTask(app.key, `卸载 ${app.name}`)
       } catch (e) {
-        message.error(e.message || '提交卸载任务失败')
+        showErrorDialog(`提交卸载 ${app.name} 失败`, e.message || '未知错误', app.key)
       }
     }
   })
@@ -288,7 +319,13 @@ onMounted(() => loadAll())
             <button class="app-btn" @click="onService(app, 'restart')">重启</button>
             <button class="app-btn btn-danger" @click="onUninstall(app)">卸载</button>
           </template>
-          <button v-else class="app-btn btn-install" @click="onInstall(app)">一键安装</button>
+          <button
+            v-else
+            class="app-btn"
+            :class="app.installer_supported ? 'btn-install' : 'btn-unsupported'"
+            :title="app.installer_supported ? '' : '需第三方源或手动安装，点击查看说明'"
+            @click="onInstall(app)"
+          >{{ app.installer_supported ? '一键安装' : '暂不支持' }}</button>
         </div>
 
         <div class="app-remarks" :title="app.remarks">
@@ -352,7 +389,13 @@ onMounted(() => loadAll())
                 <button class="app-btn" @click="onService(record, 'restart')">重启</button>
                 <button class="app-btn btn-danger" @click="onUninstall(record)">卸载</button>
               </template>
-              <button v-else class="app-btn btn-install" @click="onInstall(record)">一键安装</button>
+              <button
+                v-else
+                class="app-btn"
+                :class="record.installer_supported ? 'btn-install' : 'btn-unsupported'"
+                :title="record.installer_supported ? '' : '需第三方源或手动安装，点击查看说明'"
+                @click="onInstall(record)"
+              >{{ record.installer_supported ? '一键安装' : '暂不支持' }}</button>
             </div>
           </template>
         </template>
@@ -498,6 +541,17 @@ onMounted(() => loadAll())
 .btn-install { background: var(--p-success); border-color: var(--p-success); color: #fff; }
 .btn-install:hover { background: var(--p-success); border-color: var(--p-success); opacity: .88; color: #fff; }
 .btn-danger:hover { color: var(--p-danger); border-color: var(--p-danger); }
+.btn-unsupported { color: var(--p-text-muted); border-style: dashed; }
+.btn-unsupported:hover { color: var(--p-text-secondary); border-color: var(--p-border-strong); }
+.task-error-box { max-width: 100%; }
+.task-error-text {
+  max-height: 260px; overflow: auto; margin: 0; padding: 12px;
+  border-radius: 6px; font-size: 12px; line-height: 1.6;
+  white-space: pre-wrap; word-break: break-word;
+  color: var(--p-text); background: var(--p-surface-hover);
+  border: 1px solid var(--p-border);
+}
+.task-log-full { max-height: 420px; }
 .app-remarks {
   display: flex; align-items: center; gap: 4px;
   font-size: 11px; color: var(--p-text-muted);
