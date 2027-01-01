@@ -55,14 +55,16 @@ type AppCategory struct {
 }
 
 type AppTask struct {
-	ID        int64  `json:"id"`
-	Key       string `json:"key"`
-	Name      string `json:"name"`
-	Action    string `json:"action"`
-	Version   string `json:"version,omitempty"`
-	Status    string `json:"status"`
-	Message   string `json:"message"`
-	CreatedAt int64  `json:"created_at"`
+	ID         int64  `json:"id"`
+	Key        string `json:"key"`
+	Name       string `json:"name"`
+	Action     string `json:"action"`
+	Version    string `json:"version,omitempty"`
+	Status     string `json:"status"`
+	Message    string `json:"message"`
+	CreatedAt  int64  `json:"created_at"`
+	StartedAt  int64  `json:"started_at,omitempty"`
+	FinishedAt int64  `json:"finished_at,omitempty"`
 }
 
 type AppStore struct {
@@ -274,15 +276,17 @@ func (s *AppStore) AddTask(key, action, version, clientIP string) (AppTask, erro
 			return AppTask{}, fmt.Errorf("%s 有任务正在执行，请稍候", it.Name)
 		}
 	}
+	now := time.Now().UnixMilli()
 	t := AppTask{
-		ID:        time.Now().UnixMilli(),
+		ID:        now,
 		Key:       key,
 		Name:      it.Name,
 		Action:    action,
 		Version:   version,
 		Status:    "running",
 		Message:   "任务已提交，正在执行…",
-		CreatedAt: time.Now().UnixMilli(),
+		CreatedAt: now,
+		StartedAt: now,
 	}
 	s.tasks = append([]AppTask{t}, s.tasks...)
 	if len(s.tasks) > 100 {
