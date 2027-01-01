@@ -36,7 +36,7 @@
 
 ## 快速开始
 
-环境要求：Linux x86_64（Debian / Ubuntu / CentOS 等）+ systemd + `curl` / `tar`。**面板不预装、不捆绑任何运行环境**（Nginx / MySQL / PHP / Docker 等），Web 入口由面板后端自带，安装器不依赖 apt / yum 安装软件包。
+环境要求：Linux x86_64（Debian / Ubuntu / CentOS 等）+ systemd + `tar`。**无需预装 `curl`**：纯净系统缺少 `curl` 时安装脚本会自动按发行版补装（Debian EOL 自动切换归档源）。**面板不预装、不捆绑任何运行环境**（Nginx / MySQL / PHP / Docker 等），Web 入口由面板后端自带，安装器不依赖 apt / yum 安装软件包。
 
 ### 1. 一键安装（下载预编译版本，推荐）
 
@@ -45,7 +45,16 @@ curl -fsSL https://raw.githubusercontent.com/xhu-panel/XHU-GoPanel/main/scripts/
 sudo bash install.sh
 ```
 
-安装前会自动识别系统（Debian / Ubuntu / CentOS / Rocky / Alma / Fedora / Alpine 等）并执行对应的软件源索引更新命令（如 `apt-get update`、`dnf makecache`），源异常时给出针对性修复建议，但**不阻断面板安装**。
+纯净系统没有 `curl` 时，用 `wget` 把脚本拉下来即可（脚本会自动补装 `curl`）：
+
+```bash
+wget -qO install.sh https://raw.githubusercontent.com/xhu-panel/XHU-GoPanel/main/scripts/install.sh
+sudo bash install.sh
+```
+
+连 `wget` 也没有时可用 `python3 -c "import urllib.request;open('install.sh','wb').write(urllib.request.urlopen('https://raw.githubusercontent.com/xhu-panel/XHU-GoPanel/main/scripts/install.sh').read())" && sudo bash install.sh`。
+
+安装前会自动补装缺失的 `curl`，识别系统（Debian / Ubuntu / CentOS / Rocky / Alma / Fedora / Alpine 等）并执行对应的软件源索引更新命令（如 `apt-get update`、`dnf makecache`），源异常时给出针对性修复建议，但**不阻断面板安装**。
 
 脚本只下载 Release 中的 `panel-go-linux-amd64` 与 `dist.tar.gz`，安装到 `/opt/panel-go`、注册 `panel-go.service`，由面板后端**自带安全入口**：
 
