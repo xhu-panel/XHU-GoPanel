@@ -1,17 +1,19 @@
 <script setup>
-import { onMounted, reactive, ref, watch } from 'vue'
+import { onMounted, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import { message, Modal } from 'ant-design-vue'
 import {
   AlertOutlined, BgColorsOutlined, CheckCircleOutlined, CloseCircleOutlined,
-  DatabaseOutlined, DeleteOutlined, DownloadOutlined, ExclamationCircleOutlined,
-  HddOutlined, InfoCircleOutlined, KeyOutlined, LockOutlined, ReloadOutlined,
-  SaveOutlined, SettingOutlined, UploadOutlined, UserOutlined
+  CopyOutlined, DatabaseOutlined, DeleteOutlined,
+  DownloadOutlined, ExclamationCircleOutlined, HddOutlined, InfoCircleOutlined,
+  KeyOutlined, LockOutlined, ReloadOutlined, RocketOutlined, SaveOutlined,
+  SettingOutlined, UploadOutlined, UserOutlined
 } from '@ant-design/icons-vue'
 import { useAppStore } from '../../store/app'
 import { panelEntryPrefix } from '../../api/client'
 import {
-  backupDownloadUrl, changeAdminPassword, clearOtherSessions, createBackup,
-  deleteBackup, fetchBackups, fetchSettings, restartPanel, restoreBackup, updateSettings
+  backupDownloadUrl, changeAdminPassword, checkPanelUpdate, clearOtherSessions,
+  createBackup, deleteBackup, fetchBackups, fetchSettings, fetchUpdateStatus,
+  restartPanel, restoreBackup, rollbackPanelUpdate, startPanelUpdate, updateSettings
 } from '../../api/settings'
 
 const { state, setDark } = useAppStore()
@@ -25,14 +27,22 @@ const panelUrl = location.origin + entryPrefix + '/'
 const info = reactive({
   panelName: '熙弧面板', theme: 'dark', autoBackup: 'off', backupKeep: 7,
   lastBackupAt: 0, adminUser: '', authEnabled: true, credentialMode: 'PBKDF2-SHA256',
-  sessionTTLHours: 24, onlineSessions: 1, httpPort: '80', backendAddr: '127.0.0.1:8777',
+  sessionTTLHours: 24, onlineSessions: 1, httpPort: '', panelEntry: '', backendAddr: '127.0.0.1:8777',
   serviceStatus: 'active', nginxStatus: 'active', dataDir: '/opt/panel-go/data',
   backupDir: '/opt/panel-go/backups', backupCount: 0, version: '', goVersion: '',
-  hostname: '', uptimeSeconds: 0
+  updateEngineReady: false, hostname: '', uptimeSeconds: 0
 })
 const form = reactive({ panelName: '熙弧面板', theme: 'dark', autoBackup: 'off', backupKeep: 7 })
 const backups = ref([])
 const pwd = reactive({ oldPassword: '', newPassword: '', confirmPassword: '' })
+const checking = ref(false)
+const updateInfo = reactive({ currentVersion: '', latestVersion: '', hasUpdate: false, releaseNotes: '', releaseUrl: '', publishedAt: '', assetsReady: false, engineReady: false, error: '' })
+const updateStatus = reactive({ running: false, step: '', progress: 0, fromVersion: '', toVersion: '', success: false, error: '', backup: '', logs: [], engineReady: false, backups: [] })
+const targetVersion = ref('')
+const rollbackTarget = ref('')
+let pollTimer = null
+let wasRunning = false
+const bootstrapCmd = 'wget -qO- https://raw.githubusercontent.com/xhu-panel/XHU-GoPanel/main/scripts/update.sh | sudo bash'
 
 const themeCards = [
   { key: 'dark', label: '深色模式', desc: '深蓝灰侧栏 · 暗色内容区' },
@@ -196,7 +206,91 @@ function onRestart() {
   })
 }
 
-onMounted(loadAll)
+async function loadUpdateCheck() {
+  checking.value = true
+  try {
+    const d = await checkPanelUpdate()
+    Object.assign(updateInfo, d)
+  } catch (e) {
+    updateInfo.error = e.message || '检查更新失败'
+  } finally {
+    checking.value = false
+  }
+}
+
+async function loadUpdateStatus() {
+  try {
+    const d = await fetchUpdateStatus()
+    Object.assign(updateStatus, d)
+    if (!rollbackTarget.value && d.backups && d.backups.length) rollbackTarget.value = d.backups[0]
+    if (d.running) wasRunning = true
+    if (!d.running && wasRunning) {
+      wasRunning = false
+      stopPolling()
+      await loadAll()
+      await loadUpdateCheck()
+      if (d.success) message.success('面板更新完成，端口、安全入口与账号密码均保持不变', 6)
+      else message.error('面板更新失败：' + (d.error || '请查看更新日志'), 6)
+    }
+  } catch (e) { /* 服务重启期间短暂不可用，等待下一轮轮询 */ }
+}
+
+function stopPolling() {
+  if (pollTimer) { clearInterval(pollTimer); pollTimer = null }
+}
+function startPolling() {
+  stopPolling()
+  pollTimer = setInterval(loadUpdateStatus, 1200)
+}
+
+function onStartUpdate() {
+  const ver = targetVersion.value.trim()
+  Modal.confirm({
+    title: `更新面板至 ${ver || updateInfo.latestVersion || '最新版'}？`,
+    content: '更新前会自动备份当前面板程序、UI 与凭据；全程保留随机端口、8 位安全入口、管理员账号密码及全部业务数据，失败自动回滚。更新完成后需重新登录。',
+    okText: '开始更新', cancelText: '取消',
+    async onOk() {
+      try {
+        await startPanelUpdate(ver)
+        wasRunning = true
+        updateStatus.running = true
+        startPolling()
+        message.info('面板更新已启动，可在下方查看实时进度与日志', 4)
+      } catch (e) { message.error(e.message || '启动更新失败') }
+    }
+  })
+}
+
+function onRollback() {
+  Modal.confirm({
+    title: `回滚到 ${rollbackTarget.value || '最近一次更新前'}？`,
+    content: '仅恢复更新前的面板程序与 UI，保留当前随机端口、安全入口、账号密码及全部业务数据；回滚完成后需重新登录。',
+    okText: '确认回滚', okButtonProps: { danger: true }, cancelText: '取消',
+    async onOk() {
+      try {
+        await rollbackPanelUpdate(rollbackTarget.value || '')
+        wasRunning = true
+        updateStatus.running = true
+        startPolling()
+        message.info('回滚已启动', 4)
+      } catch (e) { message.error(e.message || '启动回滚失败') }
+    }
+  })
+}
+
+async function copyBootstrap() {
+  try {
+    await navigator.clipboard.writeText(bootstrapCmd)
+    message.success('引导命令已复制')
+  } catch (e) { message.warning('复制失败，请手动选择命令') }
+}
+
+onMounted(async () => {
+  await loadAll()
+  await Promise.all([loadUpdateCheck(), loadUpdateStatus()])
+  if (updateStatus.running) { wasRunning = true; startPolling() }
+})
+onBeforeUnmount(stopPolling)
 </script>
 
 <template>
@@ -248,8 +342,8 @@ onMounted(loadAll)
                 <a-form-item label="访问地址">
                   <a-input :value="panelUrl" readonly />
                 </a-form-item>
-                <a-form-item label="Web 服务 / 后端监听">
-                  <div class="kv-row"><code>Nginx :{{ info.httpPort }}</code><code>{{ info.backendAddr }}</code></div>
+                <a-form-item label="面板入口 / 后端监听">
+                  <div class="kv-row"><code>http://…:{{ info.httpPort }}/{{ info.panelEntry }}/</code><code>{{ info.backendAddr }}</code></div>
                 </a-form-item>
                 <a-form-item label="面板数据目录">
                   <code>{{ info.dataDir }}</code>
@@ -355,6 +449,68 @@ onMounted(loadAll)
           <div v-if="!backups.length" class="set-empty">暂无备份，点击「立即备份」生成第一份面板数据快照。</div>
         </a-tab-pane>
 
+        <a-tab-pane key="update" tab="面板更新">
+          <div class="update-head">
+            <div class="update-ver">
+              <span class="update-label">当前版本</span>
+              <code>{{ info.version }}</code>
+            </div>
+            <div class="update-ver">
+              <span class="update-label">最新版本</span>
+              <code>{{ updateInfo.latestVersion || '未获取' }}</code>
+              <a-tag v-if="updateInfo.hasUpdate" color="orange">可更新</a-tag>
+              <a-tag v-else-if="updateInfo.latestVersion" color="green">已是最新</a-tag>
+            </div>
+            <a-button :loading="checking" @click="loadUpdateCheck">
+              <template #icon><ReloadOutlined /></template>检查更新
+            </a-button>
+            <a-input v-model:value="targetVersion" class="update-ver-input" placeholder="指定版本，如 v1.4.0（可选）" allow-clear />
+            <a-button type="primary" :disabled="updateStatus.running" @click="onStartUpdate">
+              <template #icon><RocketOutlined /></template>一键更新
+            </a-button>
+          </div>
+
+          <a-alert v-if="updateInfo.error" type="warning" show-icon class="set-alert"
+            :message="'无法连接 GitHub 检查更新：' + updateInfo.error + '。可直接用命令行指定版本更新。'" />
+          <a-alert v-if="!updateInfo.engineReady && !updateStatus.engineReady && !info.updateEngineReady" type="warning" show-icon class="set-alert"
+            message="当前面板尚未安装更新执行器，需先运行一次引导更新；之后即可在面板内一键更新，无需重装系统。">
+            <template #description>
+              <div class="bootstrap-row">
+                <code>{{ bootstrapCmd }}</code>
+                <a-button size="small" @click="copyBootstrap"><template #icon><CopyOutlined /></template>复制</a-button>
+              </div>
+            </template>
+          </a-alert>
+          <a-alert v-if="updateInfo.hasUpdate" type="info" show-icon class="set-alert"
+            :message="`发现新版本 ${updateInfo.latestVersion}，更新过程自动备份、保留随机端口/安全入口/账号密码/业务数据，失败自动回滚。`" />
+
+          <div class="update-progress-box">
+            <div class="update-progress-head">
+              <span>{{ updateStatus.step || '就绪：等待执行更新' }}</span>
+              <span v-if="updateStatus.fromVersion || updateStatus.toVersion">
+                {{ updateStatus.fromVersion || info.version }} → {{ updateStatus.toVersion || '-' }}
+              </span>
+            </div>
+            <a-progress :percent="updateStatus.progress || 0" :status="updateStatus.error ? 'exception' : (updateStatus.success && !updateStatus.running ? 'success' : 'active')" />
+            <div v-if="updateStatus.error" class="update-error">{{ updateStatus.error }}</div>
+            <div class="update-log-title">更新日志 <small>/var/log/xhu-panel-update.log</small></div>
+            <pre class="update-log">{{ (updateStatus.logs && updateStatus.logs.length) ? updateStatus.logs.join('\n') : '暂无更新日志。点击「一键更新」或在服务器执行 xhu gopanel update 即可开始。' }}</pre>
+          </div>
+
+          <div class="update-rollback">
+            <div class="field-title"><ReloadOutlined /> 版本回滚</div>
+            <div class="update-rollback-row">
+              <a-select v-model:value="rollbackTarget" class="update-rollback-select"
+                :options="(updateStatus.backups || []).map(n => ({ value: n, label: n }))"
+                placeholder="选择更新前备份" />
+              <a-button danger :disabled="updateStatus.running || !rollbackTarget" @click="onRollback">
+                <template #icon><ReloadOutlined /></template>回滚面板程序
+              </a-button>
+              <span class="update-hint">仅恢复面板程序与 UI，不改动端口、入口、账号密码与业务数据；命令行等价：<code>xhu gopanel rollback</code></span>
+            </div>
+          </div>
+        </a-tab-pane>
+
         <a-tab-pane key="about" tab="系统信息">
           <div class="set-grid">
             <div class="set-col">
@@ -369,8 +525,8 @@ onMounted(loadAll)
             </div>
             <div class="set-col">
               <div class="field-title"><ExclamationCircleOutlined /> 服务维护</div>
-              <p class="about-desc">面板后端以 systemd 服务 <code>panel-go.service</code> 运行，监听 <code>{{ info.backendAddr }}</code>，由 Nginx 反向代理并提供静态资源；安全入口为 <code>{{ entryPrefix || '/' }}</code>。</p>
-              <p class="about-desc">若更新配置或异常后需要重新加载内存状态，可重启面板服务；重启需要重新登录。</p>
+              <p class="about-desc">面板后端以 systemd 服务 <code>panel-go.service</code> 运行，监听 <code>{{ info.backendAddr }}</code>，并直接对外提供随机端口 <code>{{ info.httpPort }}</code> 与 8 位安全入口 <code>{{ entryPrefix || '/' }}</code>，无需依赖 Nginx。</p>
+              <p class="about-desc">若更新配置或异常后需要重新加载内存状态，可重启面板服务；重启需要重新登录。升级面板请前往「面板更新」页，或使用 <code>xhu gopanel update</code>。</p>
               <a-button danger @click="onRestart"><template #icon><ReloadOutlined /></template>重启面板服务</a-button>
             </div>
           </div>
@@ -436,6 +592,24 @@ onMounted(loadAll)
 .set-backup-table :deep(.ant-btn-link) { padding-inline: 6px; white-space: nowrap; }
 .set-empty { padding: 18px 0; text-align: center; font-size: 13px; color: var(--p-text-muted); }
 .about-desc { font-size: 14px; color: var(--p-text-secondary); line-height: 1.8; }
+.update-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 0 16px; }
+.update-ver { display: flex; align-items: center; gap: 8px; padding: 7px 12px; border: 1px solid var(--p-border); border-radius: 8px; background: var(--p-surface); }
+.update-label { font-size: 12px; color: var(--p-text-secondary); }
+.update-ver code { font-size: 14px; font-weight: 600; color: var(--p-text); }
+.update-ver-input { width: 220px; }
+.update-progress-box { border: 1px solid var(--p-border); border-radius: 10px; padding: 14px 16px; margin-top: 14px; background: var(--p-surface); }
+.update-progress-head { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--p-text-secondary); margin-bottom: 8px; }
+.update-error { font-size: 12px; color: #ff4d4f; margin-top: 6px; }
+.update-log-title { font-size: 13px; font-weight: 600; color: var(--p-text); margin: 10px 0 6px; }
+.update-log-title small { font-weight: 400; color: var(--p-text-muted); font-size: 11px; margin-left: 6px; }
+.update-log { margin: 0; padding: 10px 12px; max-height: 240px; overflow: auto; border-radius: 8px;
+  background: var(--p-bg, #111827); color: var(--p-text-secondary); font-size: 12px; line-height: 1.65; white-space: pre-wrap; word-break: break-all; }
+.update-rollback { margin-top: 18px; }
+.update-rollback-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.update-rollback-select { width: 320px; }
+.update-hint { font-size: 12px; color: var(--p-text-secondary); }
+.bootstrap-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+.bootstrap-row code { font-size: 12px; word-break: break-all; }
 @media (max-width: 960px) {
   .set-stats { grid-template-columns: repeat(2, 1fr); }
   .set-grid { grid-template-columns: 1fr; gap: 20px; }

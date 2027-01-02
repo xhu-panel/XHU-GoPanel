@@ -1,6 +1,6 @@
 # 熙弧面板 · XHU-GoPanel
 
-> ✅ **v1.3.1 · 12/12 模块完整交付 · 稳定版（只装面板本体，自带随机端口 + 8 位安全入口，软件商店常用环境一键安装 + 完整错误日志，无固定默认管理员账号）**
+> ✅ **v1.4.0 · 12/12 模块完整交付 · 稳定版（只装面板本体，自带随机端口 + 8 位安全入口，软件商店常用环境一键安装 + 完整错误日志，面板内/命令行一键更新与回滚，无固定默认管理员账号）**
 
 **熙弧（XHU = Xi Hu）** 是一个基于 **Go + Vue 3** 的轻量 Linux 服务器运维面板：单二进制后端、零第三方 Go 依赖，前端使用 Vite + Ant Design Vue + ECharts，把网站、数据库、文件、日志、Web 终端、计划任务、Docker、防火墙、安全与系统设置收进一个界面。
 
@@ -23,7 +23,7 @@
 | 登录与安全 | PBKDF2 管理员凭据、HttpOnly Cookie + Bearer 双通道、24h 会话与自动登录、在线改密、会话踢出、SSH 加固项与 root 公钥管理、fail2ban 状态 |
 | Docker | 容器与镜像列表、容器启停/创建/删除、容器 Web 终端 |
 | 防火墙 | nftables 独立表管理、INPUT 默认 drop 模式、规则增删改与快照、SSH 端口保护 |
-| 系统设置 | 面板名称与主题持久化、管理员改密、会话管理、数据备份/下载/恢复、自动备份、平滑重启 |
+| 系统设置 | 面板名称与主题持久化、管理员改密、会话管理、数据备份/下载/恢复、自动备份、平滑重启、**面板在线更新与版本回滚** |
 
 ## 截图
 
@@ -77,7 +77,28 @@ sudo bash install.sh
 | `xhu gopanel start\|stop\|restart\|status` | 启动 / 停止 / 重启 / 查看服务状态 |
 | `xhu gopanel log [-n 50]` | 查看面板运行日志 |
 | `xhu gopanel passwd <新密码>` | 修改管理员密码（至少 8 位，自动清除旧哈希） |
+| `xhu gopanel update [版本]` | 更新面板到指定版本或 GitHub 最新版（保留端口/入口/账号/数据） |
+| `xhu gopanel update --check` | 仅检查是否有新版本 |
+| `xhu gopanel rollback [备份名]` | 回滚到最近一次更新前的面板程序 |
 | `xhu gopanel uninstall [--keep-data]` | 卸载面板（`--keep-data` 保留数据目录） |
+
+#### 面板更新（开发/日常无需重装系统）
+
+已安装的面板可通过三种方式原地升级，**不重装系统、不重跑安装脚本、不改动随机端口、8 位安全入口、管理员账号密码及 `/opt/panel-go/data` 业务数据**：
+
+1. **面板内一键更新**：进入「设置 → 面板更新」，自动检查最新版本，点击「一键更新」，实时查看进度与日志；支持选择更新前备份手动回滚。
+2. **命令行更新**：`xhu gopanel update`（或 `sudo xhu gopanel update v1.4.0` 指定版本）。
+3. **开发期本地更新**（无需先发 GitHub Release）：把编译产物 `panel-go` 与 `dist.tar.gz` 传到服务器后执行
+   `sudo bash scripts/update.sh --local /path/to/panel-go /path/to/dist.tar.gz`，
+   或 `PANEL_UPDATE_BASE_URL=file:///root/builds sudo bash scripts/update.sh v1.4.0`。
+
+旧版（v1.3.1 及更早）升级到带更新功能的新版，只需运行一次引导命令，之后即可用上面的方式更新：
+
+```bash
+wget -qO- https://raw.githubusercontent.com/xhu-panel/XHU-GoPanel/main/scripts/update.sh | sudo bash
+```
+
+更新引擎位于 `/usr/local/bin/xhu-update`，流程为：**校验下载资产 → 备份当前程序/UI/凭据到 `/opt/panel-go/backups/panel-update-backup-*.tar.gz` → 原子替换 → 重启 panel-go → 健康检查 → 失败自动回滚**；详细日志见 `/var/log/xhu-panel-update.log`，状态见 `/opt/panel-go/data/update_status.json`。
 
 ### 2. 自行安装所需环境与站点
 
@@ -112,7 +133,7 @@ cd .. && npm ci && npm run build && sudo cp -r dist/. /opt/panel-go/ui/
 - 安全入口只是第一层隐蔽，不等于鉴权；请勿泄露完整访问地址，并定期在「设置」中更新密码。
 - 面板包含终端、文件与管理系统配置的能力，等同于服务器 root 权限，请仅部署在可信网络或做好访问控制。
 - 防火墙模块涉及 nftables 规则变更，默认 drop 模式下请务必先放行 SSH 端口，避免把自己锁在外面。
-- 升级或恢复备份前请备份 `/opt/panel-go/data/`。
+- 面板在线更新会自动创建更新前备份并在健康检查失败时自动回滚；手动执行其他高风险变更前仍建议备份 `/opt/panel-go/data/`。
 
 ## 后续演进
 
@@ -127,6 +148,6 @@ cd .. && npm ci && npm run build && sudo cp -r dist/. /opt/panel-go/ui/
 
 ## English
 
-**XHU-GoPanel (熙弧面板, "Xi Hu")** is a lightweight Linux server management panel built with Go (single static binary, standard library only) and Vue 3 + Ant Design Vue. v1.3.1 ships all 12 modules: overview monitoring, site & Nginx management with ACME SSL, databases, file manager, operation logs, web terminal (local bash & SSH), cron jobs, software store, authentication & SSH hardening, Docker containers, nftables firewall, and system settings with backup/restore. The installer only installs the panel itself (no Nginx, MySQL, PHP or Docker bundled) and generates a **random 5-digit port, an 8-character security entry and random admin credentials**, served directly by the Go backend; runtimes are installed by you from the software store after login.
+**XHU-GoPanel (熙弧面板, "Xi Hu")** is a lightweight Linux server management panel built with Go (single static binary, standard library only) and Vue 3 + Ant Design Vue. v1.4.0 ships all 12 modules: overview monitoring, site & Nginx management with ACME SSL, databases, file manager, operation logs, web terminal (local bash & SSH), cron jobs, software store, authentication & SSH hardening, Docker containers, nftables firewall, and system settings with backup/restore plus in-place panel updates and rollback. The installer only installs the panel itself (no Nginx, MySQL, PHP or Docker bundled) and generates a **random 5-digit port, an 8-character security entry and random admin credentials**, served directly by the Go backend; runtimes are installed by you from the software store after login.
 
 Licensed under Apache-2.0.

@@ -3,11 +3,12 @@
 # 只安装面板本体（自带随机端口 + 8 位安全入口），不安装任何运行环境；
 # Nginx / MySQL / PHP / Docker 等请登录面板后在「软件商店」自行选择安装。
 # 用法：sudo bash install.sh
-# 可选：sudo VERSION=v1.3.1 PANEL_ADMIN_USER=admin PANEL_ADMIN_PASSWORD='your-pass' bash install.sh
+# 更新已有面板（无需重装）：sudo bash <(wget -qO- https://raw.githubusercontent.com/xhu-panel/XHU-GoPanel/main/scripts/update.sh)
+# 可选：sudo VERSION=v1.4.0 PANEL_ADMIN_USER=admin PANEL_ADMIN_PASSWORD='your-pass' bash install.sh
 # 可选：sudo PANEL_PORT=38271 PANEL_ENTRY=a7Kp9Qm2 bash install.sh（手动指定入口，不推荐）
 set -euo pipefail
 
-VERSION="${VERSION:-v1.3.1}"
+VERSION="${VERSION:-v1.4.0}"
 REPO="xhu-panel/XHU-GoPanel"
 INSTALL_DIR="${INSTALL_DIR:-/opt/panel-go}"
 BASE_URL="https://github.com/${REPO}/releases/download/${VERSION}"
@@ -331,6 +332,7 @@ install_main() {
   fi
   env_set PANEL_PORT "$PANEL_PORT"
   env_set PANEL_ENTRY "$PANEL_ENTRY"
+  env_set PANEL_VERSION "$VERSION"
   set_stage 58 62 "生成随机凭据与安全入口"
 
   # 5. 安装 systemd 服务
@@ -430,14 +432,16 @@ panel_url() {
   printf 'http://%s:%s/%s/\n' "$(panel_ip)" "${port:-未配置}" "${entry:-未配置}"
 }
 show_info() {
-  local status port entry user
+  local status port entry user ver
   status="$(systemctl is-active "$SERVICE" 2>/dev/null || echo unknown)"
   port="$(env_get PANEL_PORT)"
   entry="$(env_get PANEL_ENTRY)"
   user="$(env_get PANEL_ADMIN_USER)"
+  ver="$(env_get PANEL_VERSION)"
   cat <<EOF
 
 ==================== 熙弧面板 · 面板信息 ====================
+面板版本：${ver:-未知}
 面板状态：${status}
 访问地址：$(panel_url)
 面板端口：${port:-未配置}
@@ -456,6 +460,9 @@ usage() {
 
   info                     查看面板信息（默认）
   url                      仅输出访问地址
+  update [版本]            更新面板到指定版本或最新版（保留端口/入口/账号/数据）
+  update --check           仅检查是否有新版本
+  rollback [备份名]        回滚到最近一次更新前的面板程序
   start|stop|restart       启动 / 停止 / 重启面板服务
   status                   查看面板服务状态
   log [-n N]               查看面板运行日志（默认 50 行）
@@ -464,6 +471,9 @@ usage() {
 
 示例：
   xhu gopanel
+  xhu gopanel update
+  xhu gopanel update v1.4.0
+  xhu gopanel rollback
   xhu gopanel restart
   xhu gopanel passwd 'MyNewPass123'
   xhu gopanel uninstall --keep-data
@@ -489,6 +499,19 @@ case "$cmd" in
     ;;
   url)
     panel_url
+    ;;
+  update|rollback)
+    if [ ! -x /usr/local/bin/xhu-update ]; then
+      echo "更新执行器缺失，正在引导安装..." >&2
+      curl -fsSL -m 20 -o /tmp/xhu-update-bootstrap "https://raw.githubusercontent.com/xhu-panel/XHU-GoPanel/main/scripts/update.sh" \
+        || { echo "下载更新执行器失败，请检查网络后重试" >&2; exit 1; }
+      install -m 0755 /tmp/xhu-update-bootstrap /usr/local/bin/xhu-update
+      rm -f /tmp/xhu-update-bootstrap
+    fi
+    if [ "$cmd" = "update" ]; then
+      exec /usr/local/bin/xhu-update "$@"
+    fi
+    exec /usr/local/bin/xhu-update --rollback "$@"
     ;;
   start|stop|restart|status)
     systemctl "$cmd" "$SERVICE"
@@ -527,7 +550,7 @@ case "$cmd" in
       [ "$confirm" = "yes" ] || { echo "已取消"; exit 0; }
     fi
     systemctl disable --now "$SERVICE" >/dev/null 2>&1 || true
-    rm -f "/etc/systemd/system/${SERVICE}.service" /usr/local/bin/xhu /usr/local/bin/xhu-panel
+    rm -f "/etc/systemd/system/${SERVICE}.service" /usr/local/bin/xhu /usr/local/bin/xhu-panel /usr/local/bin/xhu-update
     systemctl daemon-reload >/dev/null 2>&1 || true
     if [ "$keep_data" -eq 0 ]; then
       rm -rf "$INSTALL_DIR"
@@ -561,6 +584,13 @@ XHU_CLI
 exec /usr/local/bin/xhu gopanel info "$@"
 EOF
   chmod 0755 /usr/local/bin/xhu-panel
+
+  # 8.1 安装面板更新执行器（供面板内一键更新与 xhu gopanel update 使用；失败不阻断安装）
+  if curl -fsSL -m 20 -o "$TMP_DIR/xhu-update" "https://raw.githubusercontent.com/${REPO}/main/scripts/update.sh"; then
+    install -m 0755 "$TMP_DIR/xhu-update" /usr/local/bin/xhu-update
+  else
+    echo "[update] 更新执行器下载失败，可稍后运行引导更新脚本获取" >> "$LOG_FILE"
+  fi
 
   # 9. 本地验证（面板自带入口 + 后端 API 反代）
   set_stage 94 99 "校验面板服务"

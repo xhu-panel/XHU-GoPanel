@@ -72,7 +72,7 @@ async function onLogout() {
         <LogoutOutlined />
         <span>退出登录</span>
       </button>
-      <span class="footer-version">Panel · v0.1</span>
+      <span class="footer-version">Panel · v1.4.0</span>
     </div>
   </aside>
 </template>

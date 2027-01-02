@@ -21,7 +21,7 @@ import (
 const (
 	panelSettingsFile = "/opt/panel-go/data/settings.json"
 	panelBackupDir    = "/opt/panel-go/backups"
-	panelVersion      = "v0.7.0-preview"
+	panelVersion      = "v1.4.0"
 )
 
 var (
@@ -214,6 +214,11 @@ func handleSettings(w http.ResponseWriter, r *http.Request) {
 	p = strings.Trim(p, "/")
 	method := r.Method
 
+	if strings.HasPrefix(p, "update") {
+		handlePanelUpdate(w, r)
+		return
+	}
+
 	switch {
 	case p == "" && method == http.MethodGet:
 		s := loadPanelSettings()
@@ -243,7 +248,8 @@ func handleSettings(w http.ResponseWriter, r *http.Request) {
 			"credentialMode": credMode,
 			"sessionTTLHours": int(authSessionTTL.Hours()),
 			"onlineSessions": online,
-			"httpPort":       "80",
+			"httpPort":       os.Getenv("PANEL_PORT"),
+			"panelEntry":     os.Getenv("PANEL_ENTRY"),
 			"backendAddr":    "127.0.0.1:8777",
 			"serviceStatus":  serviceActive("panel-go"),
 			"nginxStatus":    serviceActive("nginx"),
@@ -251,6 +257,7 @@ func handleSettings(w http.ResponseWriter, r *http.Request) {
 			"backupDir":      panelBackupDir,
 			"backupCount":    len(listPanelBackups()),
 			"version":        panelVersion,
+			"updateEngineReady": updateEngineReady(),
 			"goVersion":      runtime.Version(),
 			"hostname":       host,
 			"uptimeSeconds":  systemUptimeSeconds(),
