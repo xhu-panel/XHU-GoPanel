@@ -19,7 +19,7 @@
 | 日志 | 面板操作日志、接口与 MCP 调用日志、面板日志、应用安装日志、保留策略与 CSV 导出 |
 | 终端 | 本机 bash 与 SSH 多标签会话、主机指纹校验、凭据加密存储、主题与常用命令、会话记录回放 |
 | 计划任务 | 5 段 Cron 解析与调度、Shell / 备份网站 / 备份数据库 / 备份目录 / 清理旧文件、执行日志 |
-| 软件商店 | 应用目录、真实服务状态、安装卸载任务与安装日志 |
+| 软件商店 | 全目录应用一键安装/卸载/服务管理（含 PHP 5.6～8.4 多版本）、真实服务状态、任务日志 |
 | 登录与安全 | PBKDF2 管理员凭据、HttpOnly Cookie + Bearer 双通道、24h 会话与自动登录、在线改密、会话踢出、SSH 加固项与 root 公钥管理、fail2ban 状态 |
 | Docker | 容器与镜像列表、容器启停/创建/删除、容器 Web 终端 |
 | 防火墙 | nftables 独立表管理、INPUT 默认 drop 模式、规则增删改与快照、SSH 端口保护 |
@@ -83,7 +83,13 @@ sudo bash install.sh
 
 登录面板后按实际需要在「软件商店」安装环境，再自行创建站点与数据库，并在面板中管理。面板不替你建站。
 
-「软件商店」支持一键安装/卸载/服务管理的应用：Nginx、Apache、MySQL、MariaDB、PostgreSQL、Redis、Memcached、PHP 7.4、Java、fail2ban、Docker。安装过程实时写入任务日志，失败时弹出具体错误原因并可查看完整命令输出；Debian 11 等已过维护期系统会自动切换到 `archive.debian.org` 归档源。MongoDB、多版本 PHP/Node/Python/Go 等需第三方源或编译安装的应用在界面标注「暂不支持」，请通过 Web 终端手动安装。
+「软件商店」目录中的应用**全部开放一键安装/卸载/服务管理**，装哪个版本由用户自行决定：
+- 官方源应用：Nginx、Apache、MySQL、MariaDB、PostgreSQL、Redis、Memcached、SQLite、FTP、Java、fail2ban、Docker。
+- PHP 5.6～8.4：官方源没有时自动添加 Sury（Debian/Ubuntu）或 Remi（RHEL 系）源，安装对应版本 CLI + FPM 与可用扩展，支持多版本 FPM 共存。
+- Node 14～24、Python 3.8～3.13、Go 1.19～1.25：按所选版本安装官方独立运行时到 `/usr/local/node*`、`/usr/local/python*`、`/usr/local/go*`，不覆盖系统自带版本。
+- MongoDB / SQL Server / Tomcat / phpMyAdmin：官方源或官方发行包安装，SQL Server 的 SA 密码记录在任务日志中。
+
+安装过程实时写入任务日志，失败时弹出具体错误原因并可查看完整命令输出；Debian 11 等已过维护期系统会自动切换到 `archive.debian.org` 归档源，同时保留第三方源配置。
 
 ### 3. 旧版迁移 / 手动配置 Nginx
 

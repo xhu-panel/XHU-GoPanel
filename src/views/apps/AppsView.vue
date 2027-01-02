@@ -168,10 +168,6 @@ async function loadAll(refresh = false) {
 }
 
 function onInstall(app, version) {
-  if (!app.installer_supported) {
-    showErrorDialog(`${app.name} 暂不支持一键安装`, '该应用需要第三方软件源或手动编译安装，请通过 SSH / Web 终端使用系统包管理器安装。')
-    return
-  }
   if (app.select_version && app.versions?.length && !version) {
     versionDialog.app = app
     versionDialog.version = app.version_default || app.versions[0]
@@ -204,10 +200,6 @@ function confirmVersion() {
 }
 
 function onService(app, action) {
-  if (!app.installer_supported) {
-    showErrorDialog(`${app.name} 暂不支持一键管理`, '该应用的服务请在 Web 终端中手动管理。')
-    return
-  }
   const labels = { stop: '停止', restart: '重启', start: '启动' }
   operateAppService(app.key, action)
     .then(async () => {
@@ -219,10 +211,6 @@ function onService(app, action) {
 }
 
 function onUninstall(app) {
-  if (!app.installer_supported) {
-    showErrorDialog(`${app.name} 暂不支持一键卸载`, '该应用请通过系统包管理器手动卸载。')
-    return
-  }
   Modal.confirm({
     title: `卸载 ${app.name}`,
     content: '卸载会移除相关软件包，确认继续？',
@@ -321,11 +309,9 @@ onMounted(() => loadAll())
           </template>
           <button
             v-else
-            class="app-btn"
-            :class="app.installer_supported ? 'btn-install' : 'btn-unsupported'"
-            :title="app.installer_supported ? '' : '需第三方源或手动安装，点击查看说明'"
+            class="app-btn btn-install"
             @click="onInstall(app)"
-          >{{ app.installer_supported ? '一键安装' : '暂不支持' }}</button>
+          >一键安装</button>
         </div>
 
         <div class="app-remarks" :title="app.remarks">
@@ -391,11 +377,9 @@ onMounted(() => loadAll())
               </template>
               <button
                 v-else
-                class="app-btn"
-                :class="record.installer_supported ? 'btn-install' : 'btn-unsupported'"
-                :title="record.installer_supported ? '' : '需第三方源或手动安装，点击查看说明'"
+                class="app-btn btn-install"
                 @click="onInstall(record)"
-              >{{ record.installer_supported ? '一键安装' : '暂不支持' }}</button>
+              >一键安装</button>
             </div>
           </template>
         </template>

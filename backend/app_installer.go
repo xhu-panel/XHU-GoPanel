@@ -19,8 +19,9 @@ type aptAppSpec struct {
 	Service  string
 }
 
-// 仅收录发行版官方源（含 EOL 归档源）可直接安装的应用；
-// 其余应用需第三方源或编译安装，前端会明确标注「暂不支持一键安装」。
+// 发行版官方源（含 EOL 归档源）可直接 apt 安装的应用；
+// 其余应用由 app_installer_universal.go 提供第三方源 / 官方二进制包等真实安装路径。
+// 安装哪个版本由用户自行决定，面板不预设白名单限制。
 var aptAppSpecs = map[string]aptAppSpec{
 	"nginx":      {Packages: []string{"nginx"}, Service: "nginx"},
 	"apache":     {Packages: []string{"apache2"}, Service: "apache2"},
@@ -29,16 +30,14 @@ var aptAppSpecs = map[string]aptAppSpec{
 	"postgresql": {Packages: []string{"postgresql"}, Service: "postgresql"},
 	"redis":      {Packages: []string{"redis-server"}, Service: "redis-server"},
 	"memcached":  {Packages: []string{"memcached"}, Service: "memcached"},
-	"php74":      {Packages: []string{"php7.4", "php7.4-cli", "php7.4-fpm"}, Service: "php7.4-fpm"},
-	"java":       {Packages: []string{"default-jre-headless"}},
+	"java":       {Packages: []string{"default-jdk-headless"}},
+	"sqlite":     {Packages: []string{"sqlite3"}},
+	"ftp":        {Packages: []string{"vsftpd"}, Service: "vsftpd"},
 }
 
+// 软件商店目录中的所有应用均开放安装入口，由具体安装器执行真实安装并如实反馈日志。
 func appInstallerAvailable(it AppCatalogItem) bool {
-	if it.Installer == "apt-fail2ban" {
-		return true
-	}
-	_, ok := aptAppSpecs[it.Key]
-	return ok
+	return true
 }
 
 // 供独立模块（如 Docker 安装）向顶栏任务中心登记异步任务。
@@ -156,8 +155,9 @@ func runAppCmdLogged(key string, timeout time.Duration, cmd string) (string, err
 
 // aptUpdateWithFallback 先做标准软件源更新；若 Debian EOL 官方源失效，
 // 自动临时切换到 archive.debian.org 归档源（不改系统 /etc/apt/sources.list）。
+// keepSourceParts 为 true 时保留 /etc/apt/sources.list.d 中的第三方源（如 Sury PHP）。
 // 返回附加的 apt -o 参数，供后续 install/purge 使用。
-func aptUpdateWithFallback(key string) (string, error) {
+func aptUpdateWithFallback(key string, keepSourceParts bool) (string, error) {
 	out, err := runAppCmdLogged(key, 180*time.Second, "DEBIAN_FRONTEND=noninteractive apt-get update -qq")
 	if err == nil {
 		return "", nil
@@ -181,7 +181,11 @@ func aptUpdateWithFallback(key string) (string, error) {
 	if err := os.WriteFile(listPath, []byte(src), 0644); err != nil {
 		return "", fmt.Errorf("写入临时归档源失败：%s", err.Error())
 	}
-	opts := fmt.Sprintf("-o Dir::Etc::sourcelist=%s -o Dir::Etc::sourceparts=- -o Acquire::Check-Valid-Until=false", listPath)
+	sourceParts := "-"
+	if keepSourceParts {
+		sourceParts = "/etc/apt/sources.list.d"
+	}
+	opts := fmt.Sprintf("-o Dir::Etc::sourcelist=%s -o Dir::Etc::sourceparts=%s -o Acquire::Check-Valid-Until=false", listPath, sourceParts)
 	out2, err2 := runAppCmdLogged(key, 180*time.Second, "DEBIAN_FRONTEND=noninteractive apt-get "+opts+" update -qq")
 	if err2 != nil {
 		return "", fmt.Errorf("官方源与归档源均更新失败：官方源[%s]；归档源[%s]", stdErr, errorBrief(out2, err2))
@@ -193,21 +197,30 @@ func aptUpdateWithFallback(key string) (string, error) {
 func runAppInstaller(s *AppStore, t AppTask, clientIP string) {
 	switch t.Action {
 	case "install":
-		if t.Key == "fail2ban" {
+		switch {
+		case t.Key == "fail2ban":
 			installFail2ban(s, t, clientIP)
-		} else {
+		case isUniversalApp(t.Key):
+			installUniversalApp(s, t)
+		default:
 			installAptApp(s, t)
 		}
 	case "uninstall":
-		if t.Key == "fail2ban" {
+		switch {
+		case t.Key == "fail2ban":
 			uninstallFail2ban(s, t)
-		} else {
+		case isUniversalApp(t.Key):
+			uninstallUniversalApp(s, t)
+		default:
 			uninstallAptApp(s, t)
 		}
 	case "service":
-		if t.Key == "fail2ban" {
+		switch {
+		case t.Key == "fail2ban":
 			serviceFail2ban(s, t)
-		} else {
+		case isUniversalApp(t.Key):
+			serviceUniversalApp(s, t)
+		default:
 			serviceAptApp(s, t)
 		}
 	default:
@@ -222,7 +235,7 @@ func installAptApp(s *AppStore, t AppTask) {
 		return
 	}
 	s.updateTask(t.ID, "running", "正在更新软件包索引…")
-	opts, err := aptUpdateWithFallback(t.Key)
+	opts, err := aptUpdateWithFallback(t.Key, false)
 	if err != nil {
 		s.updateTask(t.ID, "failed", err.Error())
 		return
@@ -277,7 +290,7 @@ func uninstallAptApp(s *AppStore, t AppTask) {
 	if spec.Service != "" {
 		_, _ = runAppCmdLogged(t.Key, 60*time.Second, "systemctl disable --now "+spec.Service)
 	}
-	opts, err := aptUpdateWithFallback(t.Key)
+	opts, err := aptUpdateWithFallback(t.Key, false)
 	if err != nil {
 		s.updateTask(t.ID, "failed", err.Error())
 		return
@@ -320,7 +333,7 @@ func installFail2ban(s *AppStore, t AppTask, clientIP string) {
 	const jailPath = "/etc/fail2ban/jail.local"
 
 	s.updateTask(t.ID, "running", "正在更新软件包索引…")
-	opts, err := aptUpdateWithFallback(t.Key)
+	opts, err := aptUpdateWithFallback(t.Key, false)
 	if err != nil {
 		s.updateTask(t.ID, "failed", err.Error())
 		return
@@ -412,7 +425,7 @@ bantime = 1h
 func uninstallFail2ban(s *AppStore, t AppTask) {
 	s.updateTask(t.ID, "running", "正在停止并卸载 fail2ban…")
 	_, _ = runAppCmdLogged(t.Key, 60*time.Second, "systemctl disable --now fail2ban")
-	opts, err := aptUpdateWithFallback(t.Key)
+	opts, err := aptUpdateWithFallback(t.Key, false)
 	if err != nil {
 		s.updateTask(t.ID, "failed", err.Error())
 		return

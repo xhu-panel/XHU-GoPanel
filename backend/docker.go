@@ -93,7 +93,7 @@ func installDocker(s *AppStore, clientIP string) (AppTask, error) {
 
 func installDockerAsync(s *AppStore, t AppTask) {
 	s.updateTask(t.ID, "running", "正在更新软件包索引…")
-	opts, err := aptUpdateWithFallback(t.Key)
+	opts, err := aptUpdateWithFallback(t.Key, false)
 	if err != nil {
 		s.updateTask(t.ID, "failed", err.Error())
 		return
